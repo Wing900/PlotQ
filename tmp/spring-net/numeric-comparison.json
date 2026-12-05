@@ -1,0 +1,62 @@
+{
+  "method": "240 fixed steps from reset; positions only. Cold single-run CPU timings are diagnostic, not FPS or a browser benchmark.",
+  "rows": [
+    {
+      "n": 20,
+      "native": {
+        "n": 20,
+        "steps": 240,
+        "milliseconds": 2.0341,
+        "selected_y": 3.0968028641398906,
+        "sum_y": 1205.9572824769555
+      },
+      "node": {
+        "n": 20,
+        "steps": 240,
+        "milliseconds": 24.059399999999997,
+        "selected_y": 3.096802864139891,
+        "sum_y": 1205.9572824769552
+      },
+      "selected_y_difference": 4.440892098500626e-16,
+      "sum_y_difference": 2.2737367544323206e-13
+    },
+    {
+      "n": 50,
+      "native": {
+        "n": 50,
+        "steps": 240,
+        "milliseconds": 21.2257,
+        "selected_y": 3.001899625858785,
+        "sum_y": 7539.597083061111
+      },
+      "node": {
+        "n": 50,
+        "steps": 240,
+        "milliseconds": 103.65780000000001,
+        "selected_y": 3.0018996258587842,
+        "sum_y": 7539.597083061112
+      },
+      "selected_y_difference": 8.881784197001252e-16,
+      "sum_y_difference": 9.094947017729282e-13
+    },
+    {
+      "n": 100,
+      "native": {
+        "n": 100,
+        "steps": 240,
+        "milliseconds": 62.3436,
+        "selected_y": 2.971709238377274,
+        "sum_y": 30161.98467365341
+      },
+      "node": {
+        "n": 100,
+        "steps": 240,
+        "milliseconds": 401.248,
+        "selected_y": 2.9717092383772763,
+        "sum_y": 30161.98467365342
+      },
+      "selected_y_difference": 2.220446049250313e-15,
+      "sum_y_difference": 1.0913936421275139e-11
+    }
+  ]
+}

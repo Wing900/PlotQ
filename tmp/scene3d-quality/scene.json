@@ -1,0 +1,33 @@
+{
+  "size": [
+    1920,
+    1080
+  ],
+  "triangles": 20160,
+  "groups": [
+    {
+      "name": "torus",
+      "start": 0,
+      "count": 8960
+    },
+    {
+      "name": "winding tube",
+      "start": 8960,
+      "count": 8064
+    },
+    {
+      "name": "sphere",
+      "start": 17024,
+      "count": 3136
+    }
+  ],
+  "mesh_sha256": "800fd152c96fc6de815c69df699371742c4b90f4862d45d354112cd926a5ceff",
+  "light": [
+    -0.36,
+    -0.48,
+    0.8
+  ],
+  "shading": "per-face baked Lambert colors, identical across all renderers",
+  "geometry": "torus + winding tube + sphere",
+  "opaque": true
+}

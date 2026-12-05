@@ -1,0 +1,5588 @@
+{
+  "seconds": 57.63904166221619,
+  "capacity": 214749409280,
+  "used": 199789666304,
+  "free": 14959742976,
+  "method": "Logical file lengths, hidden files included. Hard links may be counted repeatedly; reparse points and inaccessible paths skipped. Folder totals are not allocated disk usage.",
+  "root_files": [
+    {
+      "path": "C:\\AMTAG.BIN",
+      "bytes": 1024
+    },
+    {
+      "path": "C:\\appverifUI.dll",
+      "bytes": 112496
+    },
+    {
+      "path": "C:\\DumpStack.log",
+      "bytes": 12288
+    },
+    {
+      "path": "C:\\DumpStack.log.tmp",
+      "bytes": 12288
+    },
+    {
+      "path": "C:\\install.log",
+      "bytes": 488
+    },
+    {
+      "path": "C:\\logUploaderSettings.ini",
+      "bytes": 108
+    },
+    {
+      "path": "C:\\logUploaderSettings_temp.ini",
+      "bytes": 108
+    },
+    {
+      "path": "C:\\swapfile.sys",
+      "bytes": 402653184
+    },
+    {
+      "path": "C:\\vfcompat.dll",
+      "bytes": 68120
+    }
+  ],
+  "rows": [
+    {
+      "path": "C:\\Users",
+      "bytes": 116059523767,
+      "files": 750809,
+      "directories": [
+        {
+          "path": "C:\\Users",
+          "bytes": 116059523767
+        },
+        {
+          "path": "C:\\Users\\曾艺彬",
+          "bytes": 115776232680
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\Wingflows-poems",
+          "bytes": 260792567
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\Wingflows-poems\\.next",
+          "bytes": 246798775
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\Wingflows-poems\\.next\\dev",
+          "bytes": 162023448
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\go",
+          "bytes": 2150475621
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\go\\pkg",
+          "bytes": 2020203877
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\go\\pkg\\mod",
+          "bytes": 2020203689
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\go\\pkg\\mod\\modernc.org",
+          "bytes": 237238256
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\go\\pkg\\mod\\modernc.org\\sqlite@v1.58.0",
+          "bytes": 150064840
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\go\\pkg\\mod\\google.golang.org",
+          "bytes": 426214142
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\go\\pkg\\mod\\google.golang.org\\api@v0.294.0",
+          "bytes": 399695337
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\go\\pkg\\mod\\golang.org",
+          "bytes": 450645840
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\go\\pkg\\mod\\golang.org\\x",
+          "bytes": 220571937
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\go\\pkg\\mod\\golang.org\\toolchain@v0.0.1-go1.27.4.windows-amd64",
+          "bytes": 230073903
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\go\\pkg\\mod\\github.com",
+          "bytes": 408551719
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\go\\pkg\\mod\\github.com\\u-root",
+          "bytes": 145739345
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\go\\pkg\\mod\\github.com\\u-root\\u-root@v0.15.1-0.20251208185023-2f8c7e763cf8",
+          "bytes": 145654440
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\go\\pkg\\mod\\github.com\\u-root\\u-root@v0.15.1-0.20251208185023-2f8c7e763cf8\\pkg",
+          "bytes": 140417573
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\go\\pkg\\mod\\cache",
+          "bytes": 452525383
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\go\\pkg\\mod\\cache\\download",
+          "bytes": 452525383
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\go\\pkg\\mod\\cache\\download\\github.com",
+          "bytes": 211408785
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\Downloads",
+          "bytes": 1790309549
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\Documents",
+          "bytes": 207645365
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\Documents\\Codex",
+          "bytes": 207637173
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\Documents\\Codex\\2026-05-11",
+          "bytes": 205528906
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\Documents\\Codex\\2026-05-11\\recordly-github-wing900",
+          "bytes": 205528906
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\Desktop",
+          "bytes": 1043921610
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\Desktop\\Wingflow",
+          "bytes": 232896837
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\Desktop\\Wingflow\\outputs",
+          "bytes": 159612826
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\Desktop\\Wingflow\\outputs\\01a16120-15d4-74e0-a47e-3e5edb3bb543",
+          "bytes": 159612826
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\Desktop\\Wingflow\\outputs\\01a16120-15d4-74e0-a47e-3e5edb3bb543\\presentations",
+          "bytes": 159612826
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\Desktop\\latex",
+          "bytes": 173294792
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData",
+          "bytes": 101150803017
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming",
+          "bytes": 11262871918
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\uv",
+          "bytes": 359202582
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\uv\\python",
+          "bytes": 330115361
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\uv\\python\\cpython-3.14.2+freethreaded-windows-x86_64-none",
+          "bytes": 190754383
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\Typora",
+          "bytes": 208636686
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\Typora\\typora-user-images",
+          "bytes": 158082554
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\Recordly",
+          "bytes": 705916873
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\Recordly\\recordings",
+          "bytes": 378699920
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\Recordly\\Cache",
+          "bytes": 260027521
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\Recordly\\Cache\\Cache_Data",
+          "bytes": 260027497
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\QQEX",
+          "bytes": 606248957
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\QQEX\\users",
+          "bytes": 486128747
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\QQEX\\users\\144115231301773013",
+          "bytes": 486128747
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\QQEX\\users\\144115231301773013\\Service Worker",
+          "bytes": 287975240
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\QQEX\\users\\144115231301773013\\Service Worker\\CacheStorage",
+          "bytes": 287110838
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\QQEX\\users\\144115231301773013\\Service Worker\\CacheStorage\\f340b808fafa9fa07eec310becde92c3437f580b",
+          "bytes": 287110838
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\QQEX\\users\\144115231301773013\\Cache",
+          "bytes": 160686499
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\QQEX\\users\\144115231301773013\\Cache\\Cache_Data",
+          "bytes": 160686475
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\QQ",
+          "bytes": 356815882
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\QQ\\qqex",
+          "bytes": 222786882
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\QQ\\qqex\\dynamic_package",
+          "bytes": 220286889
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\QQ\\qqex\\dynamic_package\\exMiniDocV2",
+          "bytes": 143663152
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\Open Design",
+          "bytes": 1286523922
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\Open Design\\launcher",
+          "bytes": 1286523369
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\Open Design\\launcher\\channels",
+          "bytes": 1286523369
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\Open Design\\launcher\\channels\\stable",
+          "bytes": 1286523369
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\Open Design\\launcher\\channels\\stable\\namespaces",
+          "bytes": 1286523369
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\Open Design\\launcher\\channels\\stable\\namespaces\\release-stable-win",
+          "bytes": 1286523369
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\Open Design\\launcher\\channels\\stable\\namespaces\\release-stable-win\\versions",
+          "bytes": 1286522913
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\Open Design\\launcher\\channels\\stable\\namespaces\\release-stable-win\\versions\\0.26.1",
+          "bytes": 1286522913
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\Open Design\\launcher\\channels\\stable\\namespaces\\release-stable-win\\versions\\0.26.1\\payload",
+          "bytes": 1286522670
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\Open Design\\launcher\\channels\\stable\\namespaces\\release-stable-win\\versions\\0.26.1\\payload\\resources",
+          "bytes": 926433397
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\Open Design\\launcher\\channels\\stable\\namespaces\\release-stable-win\\versions\\0.26.1\\payload\\resources\\open-design-web-standalone",
+          "bytes": 147072440
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\Open Design\\launcher\\channels\\stable\\namespaces\\release-stable-win\\versions\\0.26.1\\payload\\resources\\open-design",
+          "bytes": 359806160
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\Open Design\\launcher\\channels\\stable\\namespaces\\release-stable-win\\versions\\0.26.1\\payload\\resources\\open-design\\bin",
+          "bytes": 198619648
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\Open Design\\launcher\\channels\\stable\\namespaces\\release-stable-win\\versions\\0.26.1\\payload\\resources\\open-design\\bin\\libexec",
+          "bytes": 175490560
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\Open Design\\launcher\\channels\\stable\\namespaces\\release-stable-win\\versions\\0.26.1\\payload\\resources\\open-design\\bin\\libexec\\opencode",
+          "bytes": 175490560
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\Open Design\\launcher\\channels\\stable\\namespaces\\release-stable-win\\versions\\0.26.1\\payload\\resources\\app",
+          "bytes": 418545976
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\Open Design\\launcher\\channels\\stable\\namespaces\\release-stable-win\\versions\\0.26.1\\payload\\resources\\app\\node_modules",
+          "bytes": 399923318
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\Open Design\\launcher\\channels\\stable\\namespaces\\release-stable-win\\versions\\0.26.1\\payload\\resources\\app\\node_modules\\onnxruntime-node",
+          "bytes": 217911364
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\Open Design\\launcher\\channels\\stable\\namespaces\\release-stable-win\\versions\\0.26.1\\payload\\resources\\app\\node_modules\\onnxruntime-node\\bin",
+          "bytes": 217877301
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\Open Design\\launcher\\channels\\stable\\namespaces\\release-stable-win\\versions\\0.26.1\\payload\\resources\\app\\node_modules\\onnxruntime-node\\bin\\napi-v3",
+          "bytes": 217877301
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\npm",
+          "bytes": 2235165321
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\npm\\node_modules",
+          "bytes": 2235119560
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\npm\\node_modules\\wrangler",
+          "bytes": 176062759
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\npm\\node_modules\\wrangler\\node_modules",
+          "bytes": 160339808
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\npm\\node_modules\\pi-until-done",
+          "bytes": 151548574
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\npm\\node_modules\\pi-until-done\\node_modules",
+          "bytes": 149696304
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\npm\\node_modules\\deno",
+          "bytes": 232432787
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\npm\\node_modules\\bun",
+          "bytes": 172213753
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\npm\\node_modules\\bun\\bin",
+          "bytes": 172194573
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\npm\\node_modules\\@openai",
+          "bytes": 871125065
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\npm\\node_modules\\@openai\\codex",
+          "bytes": 518638961
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\npm\\node_modules\\@openai\\codex\\node_modules",
+          "bytes": 518625391
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\npm\\node_modules\\@openai\\codex\\node_modules\\@openai",
+          "bytes": 518625391
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\npm\\node_modules\\@openai\\codex\\node_modules\\@openai\\codex-win32-x64",
+          "bytes": 518625391
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\npm\\node_modules\\@openai\\codex\\node_modules\\@openai\\codex-win32-x64\\vendor",
+          "bytes": 518621546
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\npm\\node_modules\\@openai\\codex\\node_modules\\@openai\\codex-win32-x64\\vendor\\x86_64-pc-windows-msvc",
+          "bytes": 518621546
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\npm\\node_modules\\@openai\\codex\\node_modules\\@openai\\codex-win32-x64\\vendor\\x86_64-pc-windows-msvc\\bin",
+          "bytes": 466253920
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\npm\\node_modules\\@openai\\.codex-uQLO9vrx",
+          "bytes": 352486104
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\npm\\node_modules\\@openai\\.codex-uQLO9vrx\\node_modules",
+          "bytes": 352486104
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\npm\\node_modules\\@openai\\.codex-uQLO9vrx\\node_modules\\@openai",
+          "bytes": 352486104
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\npm\\node_modules\\@openai\\.codex-uQLO9vrx\\node_modules\\@openai\\codex-win32-x64",
+          "bytes": 352486104
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\npm\\node_modules\\@openai\\.codex-uQLO9vrx\\node_modules\\@openai\\codex-win32-x64\\vendor",
+          "bytes": 352486104
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\npm\\node_modules\\@openai\\.codex-uQLO9vrx\\node_modules\\@openai\\codex-win32-x64\\vendor\\x86_64-pc-windows-msvc",
+          "bytes": 352486104
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\npm\\node_modules\\@openai\\.codex-uQLO9vrx\\node_modules\\@openai\\codex-win32-x64\\vendor\\x86_64-pc-windows-msvc\\bin",
+          "bytes": 333479728
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\npm\\node_modules\\@earendil-works",
+          "bytes": 198767405
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\LarkShell",
+          "bytes": 737381935
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\LarkShell\\iron",
+          "bytes": 593804432
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\LarkShell\\iron\\users",
+          "bytes": 582425172
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\LarkShell\\iron\\users\\c2fa7845a6b953cf7a6fb67fe7561cb1",
+          "bytes": 582425172
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\LarkShell\\iron\\users\\c2fa7845a6b953cf7a6fb67fe7561cb1\\profile_main",
+          "bytes": 582425172
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\LarkShell\\iron\\users\\c2fa7845a6b953cf7a6fb67fe7561cb1\\profile_main\\Service Worker",
+          "bytes": 463893013
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\LarkShell\\iron\\users\\c2fa7845a6b953cf7a6fb67fe7561cb1\\profile_main\\Service Worker\\CacheStorage",
+          "bytes": 461439388
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\LarkShell\\iron\\users\\c2fa7845a6b953cf7a6fb67fe7561cb1\\profile_main\\Service Worker\\CacheStorage\\562439e96082cd503618fc1300fedace0f7c0f7c",
+          "bytes": 461439388
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\LarkShell\\iron\\users\\c2fa7845a6b953cf7a6fb67fe7561cb1\\profile_main\\Service Worker\\CacheStorage\\562439e96082cd503618fc1300fedace0f7c0f7c\\97bdf0fa-9e74-4269-9941-33ecae18869c",
+          "bytes": 308926817
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\JetBrains",
+          "bytes": 291402810
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\JetBrains\\PyCharmCE2023.3",
+          "bytes": 287695660
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\JetBrains\\PyCharmCE2023.3\\plugins",
+          "bytes": 287178225
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\JetBrains\\PyCharmCE2023.3\\plugins\\sonarlint-intellij",
+          "bytes": 220681754
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\JetBrains\\PyCharmCE2023.3\\plugins\\sonarlint-intellij\\omnisharp",
+          "bytes": 156491922
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\ichat",
+          "bytes": 452870324
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\ichat\\CefLocalStorage",
+          "bytes": 441086075
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\ichat\\CefLocalStorage\\Code Cache",
+          "bytes": 248507795
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\ichat\\CefLocalStorage\\Code Cache\\js",
+          "bytes": 248507795
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\ichat\\CefLocalStorage\\Cache",
+          "bytes": 191993736
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\com.lazytyper.desktop",
+          "bytes": 1209585211
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\com.lazytyper.desktop\\local-models",
+          "bytes": 1207508761
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\com.lazytyper.desktop\\local-models\\qwen3-asr",
+          "bytes": 1202534413
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\Codex",
+          "bytes": 299422578
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\Codex\\Partitions",
+          "bytes": 147557860
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\Codex\\Partitions\\codex-browser-app",
+          "bytes": 147557860
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\BIYOO",
+          "bytes": 138795071
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\BCUT",
+          "bytes": 395484381
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\BCUT\\mod",
+          "bytes": 381780296
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\BCUT\\mod\\bundle",
+          "bytes": 285954255
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\BCUT\\mod\\bundle\\game_ai_tag",
+          "bytes": 281069257
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\BCUT\\mod\\bundle\\game_ai_tag\\bcut_ocr_pro",
+          "bytes": 280994623
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\BCUT\\mod\\bundle\\game_ai_tag\\bcut_ocr_pro\\7",
+          "bytes": 280994623
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\BCUT\\mod\\bundle\\game_ai_tag\\bcut_ocr_pro\\7\\Release",
+          "bytes": 280988077
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\LocalLow",
+          "bytes": 318898413
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\LocalLow\\Intel",
+          "bytes": 272483474
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\LocalLow\\Intel\\ShaderCache",
+          "bytes": 272483474
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local",
+          "bytes": 89569032686
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Zed",
+          "bytes": 464083960
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Zed\\languages",
+          "bytes": 400384768
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\uv",
+          "bytes": 3147483986
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\uv\\cache",
+          "bytes": 3147483986
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\uv\\cache\\archive-v0",
+          "bytes": 3043047139
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\uv\\cache\\archive-v0\\cxzXfzH5oAWiP0XMLG3D-",
+          "bytes": 1109964670
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\uv\\cache\\archive-v0\\cxzXfzH5oAWiP0XMLG3D-\\tensorflow",
+          "bytes": 1108757568
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\uv\\cache\\archive-v0\\cxzXfzH5oAWiP0XMLG3D-\\tensorflow\\python",
+          "bytes": 915206192
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\uv\\cache\\archive-v0\\cxzXfzH5oAWiP0XMLG3D-\\tensorflow\\include",
+          "bytes": 161782271
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\uv\\cache\\archive-v0\\7wF-6xKZSrT1QeIKXrCf3",
+          "bytes": 475705791
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\uv\\cache\\archive-v0\\7wF-6xKZSrT1QeIKXrCf3\\torch",
+          "bytes": 471730177
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\uv\\cache\\archive-v0\\7wF-6xKZSrT1QeIKXrCf3\\torch\\lib",
+          "bytes": 373942626
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Tencent",
+          "bytes": 273880892
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Tencent\\QQGuild",
+          "bytes": 273682264
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Tencent\\QQGuild\\9.7.22-513",
+          "bytes": 273682264
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Temp",
+          "bytes": 22700517458
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Temp\\wsl-crashes",
+          "bytes": 233582592
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Temp\\gx-text-math-target",
+          "bytes": 4758790916
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Temp\\gx-text-math-target\\debug",
+          "bytes": 4758789346
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Temp\\gx-text-math-target\\debug\\incremental",
+          "bytes": 1320205815
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Temp\\gx-text-math-target\\debug\\incremental\\matplotlib_gx_core-3d7css1en1boc",
+          "bytes": 353679640
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Temp\\gx-text-math-target\\debug\\incremental\\matplotlib_gx_core-3d7css1en1boc\\s-hopsqjex9t-07dm7hl-1ckcyl10aufqv7vynkaoxg446",
+          "bytes": 353679640
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Temp\\gx-text-math-target\\debug\\incremental\\matplotlib_gx_core-29r1n5xkkq8ul",
+          "bytes": 148691652
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Temp\\gx-text-math-target\\debug\\incremental\\matplotlib_gx_core-1mlslbvr32uzd",
+          "bytes": 249083501
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Temp\\gx-text-math-target\\debug\\incremental\\matplotlib_gx_core-1mlslbvr32uzd\\s-hopocwto0y-1e092eq-50pgas8z4smmuyuny05gp6hb0",
+          "bytes": 249083501
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Temp\\gx-text-math-target\\debug\\incremental\\matplotlib_gx_core-0lhua04smooai",
+          "bytes": 201738864
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Temp\\gx-text-math-target\\debug\\incremental\\matplotlib_gx_core-0lhua04smooai\\s-hopoufjngy-1666f18-bjsgzmco76wn0ld7ab7728g9d",
+          "bytes": 201738864
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Temp\\gx-text-math-target\\debug\\deps",
+          "bytes": 3125232808
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Temp\\gx-text-math-target\\debug\\build",
+          "bytes": 137392153
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Temp\\gx-solo-geometry",
+          "bytes": 141321215
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Temp\\gx-scale-storage-target",
+          "bytes": 545603055
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Temp\\gx-scale-storage-target\\debug",
+          "bytes": 545601485
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Temp\\gx-scale-storage-target\\debug\\deps",
+          "bytes": 425881504
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Temp\\gx-scalar-selection-check",
+          "bytes": 319837548
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Temp\\gx-scalar-selection-check\\debug",
+          "bytes": 319835979
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Temp\\gx-scalar-selection-check\\debug\\deps",
+          "bytes": 154323579
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Temp\\gx-numeric-runtime",
+          "bytes": 1537984431
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Temp\\gx-numeric-runtime\\target",
+          "bytes": 1537984431
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Temp\\gx-numeric-runtime\\target\\release",
+          "bytes": 208142230
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Temp\\gx-numeric-runtime\\target\\release\\deps",
+          "bytes": 171810983
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Temp\\gx-numeric-runtime\\target\\debug",
+          "bytes": 1329840632
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Temp\\gx-numeric-runtime\\target\\debug\\deps",
+          "bytes": 1096663577
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Temp\\gx-numeric-diagnostics",
+          "bytes": 136790093
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Temp\\gx-logit-array-target",
+          "bytes": 1020821159
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Temp\\gx-logit-array-target\\debug",
+          "bytes": 1020819589
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Temp\\gx-logit-array-target\\debug\\deps",
+          "bytes": 818816215
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Temp\\gx-log-general-worktree",
+          "bytes": 147607671
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Temp\\gx-log-general-target",
+          "bytes": 1023909717
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Temp\\gx-log-general-target\\debug",
+          "bytes": 1023908147
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Temp\\gx-log-general-target\\debug\\deps",
+          "bytes": 820350022
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Temp\\gx-formatter-domain",
+          "bytes": 423048226
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Temp\\gx-facade-hover",
+          "bytes": 172055795
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Temp\\gx-facade-build",
+          "bytes": 200799122
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Temp\\gx-date-pattern-build",
+          "bytes": 686725359
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Temp\\gx-date-pattern-build\\release",
+          "bytes": 226809700
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Temp\\gx-date-pattern-build\\release\\deps",
+          "bytes": 168894607
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Temp\\gx-date-pattern-build\\debug",
+          "bytes": 459914090
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Temp\\gx-date-pattern-build\\debug\\deps",
+          "bytes": 355911471
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Temp\\gx-color-multi-target",
+          "bytes": 1811194140
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Temp\\gx-color-multi-target\\release",
+          "bytes": 368425178
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Temp\\gx-color-multi-target\\release\\deps",
+          "bytes": 307002128
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Temp\\gx-color-multi-target\\debug",
+          "bytes": 1442767393
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Temp\\gx-color-multi-target\\debug\\deps",
+          "bytes": 1215263855
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Temp\\gx-color-multi",
+          "bytes": 507087442
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Temp\\gx-clean-verify-cargo",
+          "bytes": 3220421367
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Temp\\gx-clean-verify-cargo\\release",
+          "bytes": 1053536046
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Temp\\gx-clean-verify-cargo\\release\\deps",
+          "bytes": 924863495
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Temp\\gx-clean-verify-cargo\\debug",
+          "bytes": 2166883752
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Temp\\gx-clean-verify-cargo\\debug\\deps",
+          "bytes": 2026475549
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Temp\\gx-clean-verify-cargo\\debug\\build",
+          "bytes": 134316504
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Temp\\gx-clean-acceptance",
+          "bytes": 169055648
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Temp\\gx-base-assignment-target",
+          "bytes": 980527456
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Temp\\gx-base-assignment-target\\debug",
+          "bytes": 980525886
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Temp\\gx-base-assignment-target\\debug\\deps",
+          "bytes": 776989046
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Temp\\gx-base-assignment-final",
+          "bytes": 136973098
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Temp\\gx-asinh-masked-target",
+          "bytes": 1214735030
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Temp\\gx-asinh-masked-target\\debug",
+          "bytes": 1214733460
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Temp\\gx-asinh-masked-target\\debug\\deps",
+          "bytes": 1054884152
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\QuarkCloudDrive",
+          "bytes": 286530482
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\QuarkCloudDrive\\User Data",
+          "bytes": 286530482
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Programs",
+          "bytes": 12509877068
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Programs\\recordly",
+          "bytes": 548523609
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Programs\\recordly\\resources",
+          "bytes": 221437057
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Programs\\Python",
+          "bytes": 1395081000
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Programs\\Python\\Python311",
+          "bytes": 1395081000
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Programs\\Python\\Python311\\Lib",
+          "bytes": 1357597034
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages",
+          "bytes": 1357597034
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Programs\\PlotKityCat",
+          "bytes": 135595653
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Programs\\Pebrel",
+          "bytes": 162523681
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Programs\\Obsidian",
+          "bytes": 327514015
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Programs\\Joplin",
+          "bytes": 208962677
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Programs\\Common",
+          "bytes": 134702502
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Programs\\CLIProxyAPI",
+          "bytes": 9496104754
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Programs\\CLIProxyAPI\\logs",
+          "bytes": 5841629934
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Programs\\CLIProxyAPI\\auths",
+          "bytes": 3568223841
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Programs\\CLIProxyAPI\\auths\\logs",
+          "bytes": 3568179157
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\PlotKityCat",
+          "bytes": 550128256
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\PlotKityCat\\runtime",
+          "bytes": 547494103
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\PlotKityCat\\runtime\\versions",
+          "bytes": 547494103
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\PlotKityCat\\runtime\\versions\\c8d6c3b3eae35cf7aa23826d5eff917b8ff63d858723a17c74df2e3d2281fee1",
+          "bytes": 547494103
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\PlotKityCat\\runtime\\versions\\c8d6c3b3eae35cf7aa23826d5eff917b8ff63d858723a17c74df2e3d2281fee1\\Lib",
+          "bytes": 490418504
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\PlotKityCat\\runtime\\versions\\c8d6c3b3eae35cf7aa23826d5eff917b8ff63d858723a17c74df2e3d2281fee1\\Lib\\site-packages",
+          "bytes": 475561542
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\pip",
+          "bytes": 281518562
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\pip\\cache",
+          "bytes": 281518562
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\pip\\cache\\http-v2",
+          "bytes": 144315506
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\pip\\cache\\http",
+          "bytes": 137096293
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Packages",
+          "bytes": 791018874
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Packages\\MicrosoftWindows.Client.WebExperience_cw5n1h2txyewy",
+          "bytes": 210551103
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Packages\\MicrosoftWindows.Client.WebExperience_cw5n1h2txyewy\\LocalState",
+          "bytes": 207528726
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Packages\\MicrosoftWindows.Client.WebExperience_cw5n1h2txyewy\\LocalState\\EBWebView",
+          "bytes": 206251938
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Packages\\MicrosoftWindows.Client.WebExperience_cw5n1h2txyewy\\LocalState\\EBWebView\\Default",
+          "bytes": 139465333
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Packages\\Microsoft.ZuneMusic_8wekyb3d8bbwe",
+          "bytes": 299793661
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Packages\\Microsoft.ZuneMusic_8wekyb3d8bbwe\\LocalCache",
+          "bytes": 295209233
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Packages\\Microsoft.ZuneMusic_8wekyb3d8bbwe\\LocalCache\\Image",
+          "bytes": 295209233
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\OpenAI",
+          "bytes": 989312044
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\OpenAI\\Codex",
+          "bytes": 989311701
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\OpenAI\\Codex\\bin",
+          "bytes": 989310544
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\OpenAI\\Codex\\bin\\958d608b5e0546a5",
+          "bytes": 239604528
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\OpenAI\\Codex\\bin\\7dea4a003bc76627",
+          "bytes": 263096720
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\npm-cache",
+          "bytes": 5808647716
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\npm-cache\\_npx",
+          "bytes": 1882745912
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\npm-cache\\_npx\\f7024718207b72fd",
+          "bytes": 188140762
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\npm-cache\\_npx\\f7024718207b72fd\\node_modules",
+          "bytes": 188080937
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\npm-cache\\_npx\\f7024718207b72fd\\node_modules\\@ast-grep",
+          "bytes": 148321553
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\npm-cache\\_npx\\8b377f6eec906bc4",
+          "bytes": 332127394
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\npm-cache\\_npx\\8b377f6eec906bc4\\node_modules",
+          "bytes": 332096423
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\npm-cache\\_npx\\8b377f6eec906bc4\\node_modules\\next",
+          "bytes": 184740295
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\npm-cache\\_npx\\8b377f6eec906bc4\\node_modules\\next\\dist",
+          "bytes": 184704263
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\npm-cache\\_npx\\47ababa9653307a4",
+          "bytes": 188140755
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\npm-cache\\_npx\\47ababa9653307a4\\node_modules",
+          "bytes": 188080937
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\npm-cache\\_npx\\47ababa9653307a4\\node_modules\\@ast-grep",
+          "bytes": 148321553
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\npm-cache\\_npx\\355575301275d472",
+          "bytes": 170714110
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\npm-cache\\_npx\\355575301275d472\\node_modules",
+          "bytes": 170667244
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\npm-cache\\_npx\\32026684e21afda6",
+          "bytes": 145098933
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\npm-cache\\_npx\\32026684e21afda6\\node_modules",
+          "bytes": 145051750
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\npm-cache\\_npx\\110f701c48e68d66",
+          "bytes": 255635777
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\npm-cache\\_npx\\110f701c48e68d66\\node_modules",
+          "bytes": 255536666
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\npm-cache\\_cacache",
+          "bytes": 3923597184
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\npm-cache\\_cacache\\content-v2",
+          "bytes": 3917581546
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\npm-cache\\_cacache\\content-v2\\sha512",
+          "bytes": 3917581546
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\npm-cache\\_cacache\\content-v2\\sha512\\d5",
+          "bytes": 164172346
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\npm-cache\\_cacache\\content-v2\\sha512\\d5\\92",
+          "bytes": 161768064
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\npm-cache\\_cacache\\content-v2\\sha512\\78",
+          "bytes": 190935176
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\npm-cache\\_cacache\\content-v2\\sha512\\78\\d9",
+          "bytes": 188506732
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\npm-cache\\_cacache\\content-v2\\sha512\\75",
+          "bytes": 168263363
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\npm-cache\\_cacache\\content-v2\\sha512\\75\\f9",
+          "bytes": 165053495
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Microsoft",
+          "bytes": 3198034471
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Microsoft\\WinGet",
+          "bytes": 683030302
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Microsoft\\WinGet\\Packages",
+          "bytes": 683030302
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe",
+          "bytes": 683030302
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-8.1-full_build",
+          "bytes": 683013918
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-8.1-full_build\\bin",
+          "bytes": 671389184
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Microsoft\\Windows",
+          "bytes": 311557768
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Microsoft\\Windows\\Fonts",
+          "bytes": 197914162
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Microsoft\\Office",
+          "bytes": 412635312
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Microsoft\\Office\\SolutionPackages",
+          "bytes": 138478655
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Microsoft\\Office\\16.0",
+          "bytes": 268875665
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Microsoft\\Office\\16.0\\Wef",
+          "bytes": 209601553
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Microsoft\\Office\\16.0\\Wef\\webview2",
+          "bytes": 209244503
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Microsoft\\Office\\16.0\\Wef\\webview2\\bbd24fe86d978b4e_LiveId",
+          "bytes": 169845541
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Microsoft\\Office\\16.0\\Wef\\webview2\\bbd24fe86d978b4e_LiveId\\2",
+          "bytes": 169845541
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Microsoft\\Office\\16.0\\Wef\\webview2\\bbd24fe86d978b4e_LiveId\\2\\EBWebView",
+          "bytes": 169845541
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Microsoft\\FontCache",
+          "bytes": 153331221
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Microsoft\\FontCache\\4",
+          "bytes": 153331221
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Microsoft\\FontCache\\4\\CloudFonts",
+          "bytes": 145811560
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Microsoft\\Edge",
+          "bytes": 1446375114
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Microsoft\\Edge\\User Data",
+          "bytes": 1446375114
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Microsoft\\Edge\\User Data\\ProvenanceData",
+          "bytes": 176781704
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Microsoft\\Edge\\User Data\\ProvenanceData\\2025.10.7.5",
+          "bytes": 176781704
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Microsoft\\Edge\\User Data\\Default",
+          "bytes": 965897622
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Microsoft\\Edge\\User Data\\Default\\IndexedDB",
+          "bytes": 136251076
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Microsoft\\Edge\\User Data\\Default\\Extensions",
+          "bytes": 462281836
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Microsoft\\Edge\\User Data\\Default\\Extensions\\pdffkfellgipmhklpdmokmckkkfcopbh",
+          "bytes": 164162520
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Microsoft\\Edge\\User Data\\Default\\Extensions\\pdffkfellgipmhklpdmokmckkkfcopbh\\5.5.3.35_0",
+          "bytes": 164162520
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Microsoft\\Edge\\User Data\\component_crx_cache",
+          "bytes": 197505308
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Lenovo",
+          "bytes": 156281037
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Lenovo\\devicecenter",
+          "bytes": 153694733
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\JianyingPro",
+          "bytes": 2347695858
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\JianyingPro\\User Data",
+          "bytes": 2347695858
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\JianyingPro\\User Data\\Log",
+          "bytes": 397973397
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\JianyingPro\\User Data\\Log\\mssdk_log",
+          "bytes": 394416621
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\JianyingPro\\User Data\\Log\\mssdk_log\\ParfaitLog",
+          "bytes": 394329782
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\JianyingPro\\User Data\\Log\\mssdk_log\\ParfaitLog\\ready",
+          "bytes": 394329782
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\JianyingPro\\User Data\\Log\\mssdk_log\\ParfaitLog\\ready\\3704",
+          "bytes": 394329782
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\JianyingPro\\User Data\\Log\\mssdk_log\\ParfaitLog\\ready\\3704\\10000",
+          "bytes": 394327130
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\JianyingPro\\User Data\\Cache",
+          "bytes": 1812247355
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\JianyingPro\\User Data\\Cache\\music",
+          "bytes": 156003764
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\JianyingPro\\User Data\\Cache\\image",
+          "bytes": 329787561
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\JianyingPro\\User Data\\Cache\\effect",
+          "bytes": 750510994
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\JianyingPro\\User Data\\Cache\\AITextTemplate",
+          "bytes": 221624847
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\JianyingPro\\User Data\\Cache\\AITextTemplate\\Resource",
+          "bytes": 221624847
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\io.github.clash-verge-rev.clash-verge-rev",
+          "bytes": 191781083
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\io.github.clash-verge-rev.clash-verge-rev\\EBWebView",
+          "bytes": 191781083
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\io.github.clash-verge-rev.clash-verge-rev\\EBWebView\\Default",
+          "bytes": 137439858
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\ima.copilot",
+          "bytes": 1001223831
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\ima.copilot\\User Data",
+          "bytes": 1001223831
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\ima.copilot\\User Data\\reshub",
+          "bytes": 459149721
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\ima.copilot\\User Data\\reshub\\reshub",
+          "bytes": 458953113
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\ima.copilot\\User Data\\reshub\\reshub\\924cd926ee",
+          "bytes": 458953113
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\ima.copilot\\User Data\\reshub\\reshub\\924cd926ee\\app",
+          "bytes": 458953113
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\ima.copilot\\User Data\\reshub\\reshub\\924cd926ee\\app\\online",
+          "bytes": 458953113
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\ima.copilot\\User Data\\Default",
+          "bytes": 406972788
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\ima.copilot\\User Data\\Default\\Extensions",
+          "bytes": 205059289
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\go-build",
+          "bytes": 1141177116
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Everything",
+          "bytes": 188855686
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Docker",
+          "bytes": 23306463805
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Docker\\wsl",
+          "bytes": 23269998592
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Docker\\wsl\\disk",
+          "bytes": 23160946688
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\cursor-agent",
+          "bytes": 781970177
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\cursor-agent\\versions",
+          "bytes": 781964977
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\cursor-agent\\versions\\2026.10.16-e3cb207",
+          "bytes": 262662578
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\cursor-agent\\versions\\2026.10.14-941492e",
+          "bytes": 261650511
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\cursor-agent\\versions\\2026.10.01-e373342",
+          "bytes": 257649861
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\com.lazytyper.desktop",
+          "bytes": 167432891
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\com.lazytyper.desktop\\EBWebView",
+          "bytes": 167432891
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Claude-3p",
+          "bytes": 775774367
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Claude-3p\\vm_bundles",
+          "bytes": 192297355
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Claude-3p\\vm_bundles\\claudevm.bundle",
+          "bytes": 192297355
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Claude-3p\\claude-code-vm",
+          "bytes": 247265927
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Claude-3p\\claude-code-vm\\2.1.121",
+          "bytes": 247265920
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Claude-3p\\claude-code",
+          "bytes": 253241504
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Claude-3p\\claude-code\\2.1.121",
+          "bytes": 253241504
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\BraveSoftware",
+          "bytes": 7142996533
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\BraveSoftware\\Brave-Browser",
+          "bytes": 7142996533
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\BraveSoftware\\Brave-Browser\\User Data",
+          "bytes": 7142996533
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\BraveSoftware\\Brave-Browser\\User Data\\screen_ai",
+          "bytes": 249036440
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\BraveSoftware\\Brave-Browser\\User Data\\Profile 1",
+          "bytes": 6134936817
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\BraveSoftware\\Brave-Browser\\User Data\\Profile 1\\Service Worker",
+          "bytes": 5049112218
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\BraveSoftware\\Brave-Browser\\User Data\\Profile 1\\Service Worker\\CacheStorage",
+          "bytes": 5042425005
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\BraveSoftware\\Brave-Browser\\User Data\\Profile 1\\Service Worker\\CacheStorage\\ff9eaecd7e557ee338d78bdf278c082c60110f2e",
+          "bytes": 1495013497
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\BraveSoftware\\Brave-Browser\\User Data\\Profile 1\\Service Worker\\CacheStorage\\ff9eaecd7e557ee338d78bdf278c082c60110f2e\\2b570514-0245-4d91-8541-4fd834ce8ebc",
+          "bytes": 1495013370
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\BraveSoftware\\Brave-Browser\\User Data\\Profile 1\\Service Worker\\CacheStorage\\f1fb727f93ac5170e6a932f2edf884e81287bf90",
+          "bytes": 3189557630
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\BraveSoftware\\Brave-Browser\\User Data\\Profile 1\\Service Worker\\CacheStorage\\f1fb727f93ac5170e6a932f2edf884e81287bf90\\cfeac4ba-aad3-49ae-aee4-278c978bf91d",
+          "bytes": 1214643373
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\BraveSoftware\\Brave-Browser\\User Data\\Profile 1\\Service Worker\\CacheStorage\\f1fb727f93ac5170e6a932f2edf884e81287bf90\\b0338596-c0f7-4031-8511-4432fd923fd8",
+          "bytes": 510566939
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\BraveSoftware\\Brave-Browser\\User Data\\Profile 1\\Service Worker\\CacheStorage\\f1fb727f93ac5170e6a932f2edf884e81287bf90\\3e32117d-2715-43b5-b34c-670fe0088878",
+          "bytes": 275985686
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\BraveSoftware\\Brave-Browser\\User Data\\Profile 1\\Service Worker\\CacheStorage\\f1fb727f93ac5170e6a932f2edf884e81287bf90\\1843952a-e2a5-4277-ad81-a2cd844651bb",
+          "bytes": 952836125
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\BraveSoftware\\Brave-Browser\\User Data\\Profile 1\\Service Worker\\CacheStorage\\bfd61b69db0fb35282b1f51c9f87bfffbebd8b5a",
+          "bytes": 210542281
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\BraveSoftware\\Brave-Browser\\User Data\\Profile 1\\Service Worker\\CacheStorage\\bfd61b69db0fb35282b1f51c9f87bfffbebd8b5a\\1c3449f3-2d23-42d8-ad71-a487f6561147",
+          "bytes": 210542039
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\BraveSoftware\\Brave-Browser\\User Data\\Profile 1\\IndexedDB",
+          "bytes": 417853195
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\BraveSoftware\\Brave-Browser\\User Data\\Profile 1\\IndexedDB\\https_zcn87845feim.feishu.cn_0.indexeddb.leveldb",
+          "bytes": 303046851
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\BraveSoftware\\Brave-Browser\\User Data\\Profile 1\\Code Cache",
+          "bytes": 318982409
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\BraveSoftware\\Brave-Browser\\User Data\\Profile 1\\Code Cache\\js",
+          "bytes": 188678857
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\BraveSoftware\\Brave-Browser\\User Data\\Profile 1\\Cache",
+          "bytes": 295362422
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\BraveSoftware\\Brave-Browser\\User Data\\Profile 1\\Cache\\Cache_Data",
+          "bytes": 295361706
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\BraveSoftware\\Brave-Browser\\User Data\\Default",
+          "bytes": 455205418
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\BraveSoftware\\Brave-Browser\\User Data\\Default\\Cache",
+          "bytes": 274599282
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\BraveSoftware\\Brave-Browser\\User Data\\Default\\Cache\\Cache_Data",
+          "bytes": 274599258
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\AppData\\Local\\BraveSoftware\\Brave-Browser\\User Data\\component_crx_cache",
+          "bytes": 160196932
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\.rustup",
+          "bytes": 2112504159
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\.rustup\\toolchains",
+          "bytes": 2112503999
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc",
+          "bytes": 760939792
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\lib",
+          "bytes": 386386922
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\lib\\rustlib",
+          "bytes": 386386922
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\lib\\rustlib\\x86_64-pc-windows-msvc",
+          "bytes": 281624320
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\lib\\rustlib\\x86_64-pc-windows-msvc\\bin",
+          "bytes": 158507520
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\.rustup\\toolchains\\stable-x86_64-pc-windows-msvc\\bin",
+          "bytes": 352402623
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\.rustup\\toolchains\\nightly-2026-08-31-x86_64-pc-windows-msvc",
+          "bytes": 621051394
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\.rustup\\toolchains\\nightly-2026-08-31-x86_64-pc-windows-msvc\\lib",
+          "bytes": 283418975
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\.rustup\\toolchains\\nightly-2026-08-31-x86_64-pc-windows-msvc\\lib\\rustlib",
+          "bytes": 283418975
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\.rustup\\toolchains\\nightly-2026-08-31-x86_64-pc-windows-msvc\\lib\\rustlib\\x86_64-pc-windows-msvc",
+          "bytes": 282162689
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\.rustup\\toolchains\\nightly-2026-08-31-x86_64-pc-windows-msvc\\lib\\rustlib\\x86_64-pc-windows-msvc\\bin",
+          "bytes": 158519808
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\.rustup\\toolchains\\nightly-2026-08-31-x86_64-pc-windows-msvc\\bin",
+          "bytes": 315519577
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\.rustup\\toolchains\\1.99.1-x86_64-pc-windows-msvc",
+          "bytes": 730512813
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\.rustup\\toolchains\\1.99.1-x86_64-pc-windows-msvc\\lib",
+          "bytes": 355959943
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\.rustup\\toolchains\\1.99.1-x86_64-pc-windows-msvc\\lib\\rustlib",
+          "bytes": 355959943
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\.rustup\\toolchains\\1.99.1-x86_64-pc-windows-msvc\\lib\\rustlib\\x86_64-pc-windows-msvc",
+          "bytes": 281624320
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\.rustup\\toolchains\\1.99.1-x86_64-pc-windows-msvc\\lib\\rustlib\\x86_64-pc-windows-msvc\\bin",
+          "bytes": 158507520
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\.rustup\\toolchains\\1.99.1-x86_64-pc-windows-msvc\\bin",
+          "bytes": 352402623
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\.pi",
+          "bytes": 1019956989
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\.pi\\agent",
+          "bytes": 1019956989
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\.pi\\agent\\sessions",
+          "bytes": 853544448
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\.pi\\agent\\sessions\\--D--projects-manimcat--",
+          "bytes": 144676384
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\.pi\\agent\\sessions\\--C--Users-曾艺彬--",
+          "bytes": 158475156
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\.pi\\agent\\git",
+          "bytes": 150060677
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\.pi\\agent\\git\\github.com",
+          "bytes": 150060663
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\.pi\\agent\\git\\github.com\\AlyusLabs",
+          "bytes": 150060663
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\.pi\\agent\\git\\github.com\\AlyusLabs\\pi-notify-agent",
+          "bytes": 150060663
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\.pi\\agent\\git\\github.com\\AlyusLabs\\pi-notify-agent\\node_modules",
+          "bytes": 149786897
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\.local",
+          "bytes": 1134472685
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\.local\\share",
+          "bytes": 479095695
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\.local\\share\\claude",
+          "bytes": 479095616
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\.local\\share\\claude\\versions",
+          "bytes": 479095616
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\.local\\bin",
+          "bytes": 655376112
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\.docker",
+          "bytes": 148569766
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\.codex",
+          "bytes": 2413523452
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\.codex\\sessions",
+          "bytes": 359489453
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\.codex\\sessions\\2026",
+          "bytes": 359489453
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\.codex\\sessions\\2026\\12",
+          "bytes": 323466354
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\.codex\\sessions\\2026\\12\\02",
+          "bytes": 227286545
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\.codex\\packages",
+          "bytes": 1155578423
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\.codex\\packages\\app-server-daemon",
+          "bytes": 1155578423
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\.codex\\packages\\app-server-daemon\\releases",
+          "bytes": 1155578306
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\.codex\\packages\\app-server-daemon\\releases\\0.174.0-x86_64-pc-windows-msvc",
+          "bytes": 565929185
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\.codex\\packages\\app-server-daemon\\releases\\0.174.0-x86_64-pc-windows-msvc\\bin",
+          "bytes": 531537808
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\.codex\\packages\\app-server-daemon\\releases\\0.173.0-x86_64-pc-windows-msvc",
+          "bytes": 589649121
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\.codex\\packages\\app-server-daemon\\releases\\0.173.0-x86_64-pc-windows-msvc\\bin",
+          "bytes": 552133008
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\.codex\\.sandbox-bin",
+          "bytes": 425252312
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\.cargo",
+          "bytes": 1743409088
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\.cargo\\registry",
+          "bytes": 1542545686
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\.cargo\\registry\\src",
+          "bytes": 1277618266
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\.cargo\\registry\\src\\index.crates.io-1949cf8c6b5b557f",
+          "bytes": 1277618266
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\.cargo\\registry\\cache",
+          "bytes": 185848214
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\.cargo\\registry\\cache\\index.crates.io-1949cf8c6b5b557f",
+          "bytes": 185848214
+        },
+        {
+          "path": "C:\\Users\\曾艺彬\\.cargo\\bin",
+          "bytes": 199065088
+        },
+        {
+          "path": "C:\\Users\\Bin",
+          "bytes": 149739747
+        },
+        {
+          "path": "C:\\Users\\Bin\\AppData",
+          "bytes": 145740612
+        }
+      ],
+      "largest_files": [
+        [
+          23160946688,
+          "C:\\Users\\曾艺彬\\AppData\\Local\\Docker\\wsl\\disk\\docker_data.vhdx",
+          1796359771.457338
+        ],
+        [
+          804748864,
+          "C:\\Users\\曾艺彬\\AppData\\Roaming\\com.lazytyper.desktop\\local-models\\qwen3-asr\\qwen3_asr_llm.q8_0.gguf",
+          1775051361.5710628
+        ],
+        [
+          687187456,
+          "C:\\Users\\曾艺彬\\AppData\\Local\\uv\\cache\\archive-v0\\cxzXfzH5oAWiP0XMLG3D-\\tensorflow\\python\\_pywrap_tensorflow_internal.pyd",
+          1791285243.6645708
+        ],
+        [
+          410906339,
+          "C:\\Users\\曾艺彬\\Downloads\\VID20261027092913.mp4",
+          1793064927.291553
+        ],
+        [
+          395463472,
+          "C:\\Users\\曾艺彬\\.codex\\packages\\app-server-daemon\\releases\\0.173.0-x86_64-pc-windows-msvc\\bin\\codex.exe",
+          1796175989.650811
+        ],
+        [
+          395463472,
+          "C:\\Users\\曾艺彬\\.codex\\.sandbox-bin\\codex.exe",
+          1796279962.731727
+        ],
+        [
+          385571120,
+          "C:\\Users\\曾艺彬\\AppData\\Roaming\\npm\\node_modules\\@openai\\codex\\node_modules\\@openai\\codex-win32-x64\\vendor\\x86_64-pc-windows-msvc\\bin\\codex.exe",
+          1795008124.504014
+        ],
+        [
+          377832240,
+          "C:\\Users\\曾艺彬\\.codex\\packages\\app-server-daemon\\releases\\0.174.0-x86_64-pc-windows-msvc\\bin\\codex.exe",
+          1796345889.930669
+        ],
+        [
+          333479728,
+          "C:\\Users\\曾艺彬\\AppData\\Roaming\\npm\\node_modules\\@openai\\.codex-uQLO9vrx\\node_modules\\@openai\\codex-win32-x64\\vendor\\x86_64-pc-windows-msvc\\bin\\codex.exe",
+          1791722085.0625603
+        ],
+        [
+          305887744,
+          "C:\\Users\\曾艺彬\\AppData\\Local\\uv\\cache\\archive-v0\\7wF-6xKZSrT1QeIKXrCf3\\torch\\lib\\torch_cpu.dll",
+          1791285222.5674644
+        ],
+        [
+          253518128,
+          "C:\\Users\\曾艺彬\\AppData\\Local\\OpenAI\\Codex\\bin\\7dea4a003bc76627\\codex.exe",
+          1780113916.641398
+        ],
+        [
+          253241504,
+          "C:\\Users\\曾艺彬\\AppData\\Local\\Claude-3p\\claude-code\\2.1.121\\claude.exe",
+          1777776456.8596041
+        ],
+        [
+          247736480,
+          "C:\\Users\\曾艺彬\\.local\\share\\claude\\versions\\2.1.287",
+          1791634193.0675917
+        ],
+        [
+          247736480,
+          "C:\\Users\\曾艺彬\\.local\\bin\\claude.exe.bak-20261010-204405",
+          1791636246.0759997
+        ],
+        [
+          247736480,
+          "C:\\Users\\曾艺彬\\.local\\bin\\claude.exe",
+          1791634193.0675917
+        ],
+        [
+          247265920,
+          "C:\\Users\\曾艺彬\\AppData\\Local\\Claude-3p\\claude-code-vm\\2.1.121\\claude",
+          1777776496.861873
+        ],
+        [
+          245812016,
+          "C:\\Users\\曾艺彬\\AppData\\Local\\OpenAI\\Codex\\bin\\codex.exe",
+          1778335171.863098
+        ],
+        [
+          239604528,
+          "C:\\Users\\曾艺彬\\AppData\\Local\\OpenAI\\Codex\\bin\\958d608b5e0546a5\\codex.exe",
+          1779944253.1089368
+        ],
+        [
+          235803138,
+          "C:\\Users\\曾艺彬\\Downloads\\VID20261017140244.mp4",
+          1792217099.4215493
+        ],
+        [
+          233582592,
+          "C:\\Users\\曾艺彬\\AppData\\Local\\Temp\\wsl-crashes\\wsl-crash-1796351011-11-_usr_bin_weston-11.dmp",
+          1796351012.4427707
+        ],
+        [
+          231359136,
+          "C:\\Users\\曾艺彬\\.local\\share\\claude\\versions\\2.1.193",
+          1783180228.3485444
+        ],
+        [
+          224875520,
+          "C:\\Users\\曾艺彬\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-8.1-full_build\\bin\\ffplay.exe",
+          1773713690.0
+        ],
+        [
+          223360000,
+          "C:\\Users\\曾艺彬\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-8.1-full_build\\bin\\ffmpeg.exe",
+          1773713690.0
+        ],
+        [
+          223153664,
+          "C:\\Users\\曾艺彬\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-8.1-full_build\\bin\\ffprobe.exe",
+          1773713690.0
+        ],
+        [
+          223003136,
+          "C:\\Users\\曾艺彬\\AppData\\Roaming\\Open Design\\launcher\\channels\\stable\\namespaces\\release-stable-win\\versions\\0.26.1\\payload\\Open Design.exe",
+          1792671156.5873144
+        ],
+        [
+          222935547,
+          "C:\\Users\\曾艺彬\\AppData\\Local\\Temp\\gx-text-math-target\\debug\\incremental\\matplotlib_gx_core-3d7css1en1boc\\s-hopsqjex9t-07dm7hl-1ckcyl10aufqv7vynkaoxg446\\query-cache.bin",
+          1796247588.157743
+        ],
+        [
+          218133784,
+          "C:\\Users\\曾艺彬\\AppData\\Local\\ima.copilot\\User Data\\reshub\\reshub\\924cd926ee\\app\\online\\ima-app-win_5630.exe",
+          1781682078.0113108
+        ],
+        [
+          217766168,
+          "C:\\Users\\曾艺彬\\AppData\\Local\\ima.copilot\\User Data\\reshub\\reshub\\924cd926ee\\app\\online\\ima-app-win_5560.exe",
+          1781085400.0224862
+        ],
+        [
+          214392480,
+          "C:\\Users\\曾艺彬\\AppData\\Roaming\\com.lazytyper.desktop\\local-models\\qwen3-asr\\mmproj-Qwen3-ASR-0.6B-Q8_0.gguf",
+          1795087052.1959124
+        ],
+        [
+          211156480,
+          "C:\\Users\\曾艺彬\\AppData\\Local\\Programs\\recordly\\Recordly.exe",
+          1777380062.0
+        ]
+      ],
+      "inaccessible": [
+        [
+          "C:\\Users\\曾艺彬\\AppData\\Roaming\\Open Design\\launcher\\channels\\stable\\namespaces\\release-stable-win\\versions\\0.26.1\\payload\\resources\\open-design-web-standalone\\node_modules\\.pnpm\\next@16.2.6_@opentelemetry+_674a6ee9ac889ca3d06fc8cc580243ea\\node_modules\\styled-jsx",
+          3
+        ],
+        [
+          "C:\\Users\\曾艺彬\\AppData\\Roaming\\Open Design\\launcher\\channels\\stable\\namespaces\\release-stable-win\\versions\\0.26.1\\payload\\resources\\open-design-web-standalone\\node_modules\\.pnpm\\next@16.2.6_@opentelemetry+_674a6ee9ac889ca3d06fc8cc580243ea\\node_modules\\react-dom",
+          3
+        ],
+        [
+          "C:\\Users\\曾艺彬\\AppData\\Roaming\\Open Design\\launcher\\channels\\stable\\namespaces\\release-stable-win\\versions\\0.26.1\\payload\\resources\\open-design-web-standalone\\node_modules\\.pnpm\\next@16.2.6_@opentelemetry+_674a6ee9ac889ca3d06fc8cc580243ea\\node_modules\\react\\umd",
+          3
+        ],
+        [
+          "C:\\Users\\曾艺彬\\AppData\\Roaming\\Open Design\\launcher\\channels\\stable\\namespaces\\release-stable-win\\versions\\0.26.1\\payload\\resources\\open-design-web-standalone\\node_modules\\.pnpm\\next@16.2.6_@opentelemetry+_674a6ee9ac889ca3d06fc8cc580243ea\\node_modules\\react\\node_modules",
+          3
+        ],
+        [
+          "C:\\Users\\曾艺彬\\AppData\\Roaming\\Open Design\\launcher\\channels\\stable\\namespaces\\release-stable-win\\versions\\0.26.1\\payload\\resources\\open-design-web-standalone\\node_modules\\.pnpm\\next@16.2.6_@opentelemetry+_674a6ee9ac889ca3d06fc8cc580243ea\\node_modules\\react\\cjs",
+          3
+        ],
+        [
+          "C:\\Users\\曾艺彬\\AppData\\Roaming\\Open Design\\launcher\\channels\\stable\\namespaces\\release-stable-win\\versions\\0.26.1\\payload\\resources\\open-design-web-standalone\\node_modules\\.pnpm\\next@16.2.6_@opentelemetry+_674a6ee9ac889ca3d06fc8cc580243ea\\node_modules\\next\\dist",
+          3
+        ],
+        [
+          "C:\\Users\\曾艺彬\\AppData\\Roaming\\Open Design\\launcher\\channels\\stable\\namespaces\\release-stable-win\\versions\\0.26.1\\payload\\resources\\open-design-web-standalone\\node_modules\\.pnpm\\next@16.2.6_@opentelemetry+_674a6ee9ac889ca3d06fc8cc580243ea\\node_modules\\@swc\\helpers",
+          3
+        ],
+        [
+          "C:\\Users\\曾艺彬\\AppData\\Roaming\\Open Design\\launcher\\channels\\stable\\namespaces\\release-stable-win\\versions\\0.26.1\\payload\\resources\\open-design-web-standalone\\node_modules\\.pnpm\\next@16.2.6_@opentelemetry+_674a6ee9ac889ca3d06fc8cc580243ea\\node_modules\\@opentelemetry",
+          3
+        ],
+        [
+          "C:\\Users\\曾艺彬\\AppData\\Roaming\\Open Design\\launcher\\channels\\stable\\namespaces\\release-stable-win\\versions\\0.26.1\\payload\\resources\\open-design-web-standalone\\node_modules\\.pnpm\\next@16.2.6_@opentelemetry+_674a6ee9ac889ca3d06fc8cc580243ea\\node_modules\\@next\\env",
+          3
+        ],
+        [
+          "C:\\Users\\曾艺彬\\AppData\\Roaming\\Open Design\\launcher\\channels\\stable\\namespaces\\release-stable-win\\versions\\0.26.1\\payload\\resources\\open-design-web-standalone\\node_modules\\.pnpm\\@opentelemetry+api@1.9.1\\node_modules\\@opentelemetry\\api\\build\\src\\trace\\internal",
+          3
+        ],
+        [
+          "C:\\Users\\曾艺彬\\AppData\\Roaming\\Open Design\\launcher\\channels\\stable\\namespaces\\release-stable-win\\versions\\0.26.1\\payload\\resources\\open-design-web-standalone\\node_modules\\.pnpm\\@opentelemetry+api@1.9.1\\node_modules\\@opentelemetry\\api\\build\\src\\diag\\internal",
+          3
+        ],
+        [
+          "C:\\Users\\曾艺彬\\AppData\\Roaming\\Open Design\\launcher\\channels\\stable\\namespaces\\release-stable-win\\versions\\0.26.1\\payload\\resources\\open-design-web-standalone\\node_modules\\.pnpm\\@opentelemetry+api@1.9.1\\node_modules\\@opentelemetry\\api\\build\\src\\baggage\\internal",
+          3
+        ],
+        [
+          "C:\\Users\\曾艺彬\\AppData\\Roaming\\Open Design\\launcher\\channels\\stable\\namespaces\\release-stable-win\\versions\\0.26.1\\payload\\resources\\open-design-web-standalone\\apps\\web\\node_modules\\next\\dist\\next-devtools\\dev-overlay\\components\\errors\\error-overlay-pagination",
+          3
+        ],
+        [
+          "C:\\Users\\曾艺彬\\AppData\\Roaming\\Open Design\\launcher\\channels\\stable\\namespaces\\release-stable-win\\versions\\0.26.1\\payload\\resources\\open-design-web-standalone\\apps\\web\\node_modules\\next\\dist\\next-devtools\\dev-overlay\\components\\errors\\error-overlay-footer\\error-feedback",
+          3
+        ],
+        [
+          "C:\\Users\\曾艺彬\\AppData\\Roaming\\Open Design\\launcher\\channels\\stable\\namespaces\\release-stable-win\\versions\\0.26.1\\payload\\resources\\open-design-web-standalone\\apps\\web\\node_modules\\next\\dist\\next-devtools\\dev-overlay\\components\\errors\\error-overlay-call-stack",
+          3
+        ],
+        [
+          "C:\\Users\\曾艺彬\\AppData\\Roaming\\Open Design\\launcher\\channels\\stable\\namespaces\\release-stable-win\\versions\\0.26.1\\payload\\resources\\open-design-web-standalone\\apps\\web\\node_modules\\next\\dist\\next-devtools\\dev-overlay\\components\\errors\\error-overlay-bottom-stack",
+          3
+        ],
+        [
+          "C:\\Users\\曾艺彬\\AppData\\Roaming\\Open Design\\launcher\\channels\\stable\\namespaces\\release-stable-win\\versions\\0.26.1\\payload\\resources\\open-design-web-standalone\\apps\\web\\node_modules\\next\\dist\\next-devtools\\dev-overlay\\components\\errors\\dev-tools-indicator\\dev-tools-info",
+          3
+        ],
+        [
+          "C:\\Users\\曾艺彬\\AppData\\Roaming\\Open Design\\launcher\\channels\\stable\\namespaces\\release-stable-win\\versions\\0.26.1\\payload\\resources\\open-design-web-standalone\\apps\\web\\node_modules\\next\\dist\\docs\\01-app\\03-api-reference\\03-file-conventions\\02-route-segment-config",
+          3
+        ],
+        [
+          "C:\\Users\\曾艺彬\\AppData\\Local\\claude-cli-nodejs\\Cache\\C--Users-----AppData-Local-Claude-3p-local-agent-mode-sessions-7c3361b6-adb2-4d73-84df-60520444286d-00000000-0000-4000-8000-000000000001-local-f0f36f84-195c-4637-9434-e01babd3d4e9-outputs\\mcp-logs-workspace",
+          3
+        ],
+        [
+          "C:\\Users\\曾艺彬\\AppData\\Local\\claude-cli-nodejs\\Cache\\C--Users-----AppData-Local-Claude-3p-local-agent-mode-sessions-7c3361b6-adb2-4d73-84df-60520444286d-00000000-0000-4000-8000-000000000001-local-cb331150-2523-40e9-b99b-c140d4ffd216-outputs\\mcp-logs-ddg-search",
+          3
+        ],
+        [
+          "C:\\Users\\曾艺彬\\AppData\\Local\\claude-cli-nodejs\\Cache\\C--Users-----AppData-Local-Claude-3p-local-agent-mode-sessions-7c3361b6-adb2-4d73-84df-60520444286d-00000000-0000-4000-8000-000000000001-local-648f7375-0110-4c44-a12d-4f990d8aa2a5-outputs\\mcp-logs-workspace",
+          3
+        ],
+        [
+          "C:\\Users\\曾艺彬\\AppData\\Local\\claude-cli-nodejs\\Cache\\C--Users-----AppData-Local-Claude-3p-local-agent-mode-sessions-7c3361b6-adb2-4d73-84df-60520444286d-00000000-0000-4000-8000-000000000001-local-648f7375-0110-4c44-a12d-4f990d8aa2a5-outputs\\mcp-logs-ddg-search",
+          3
+        ],
+        [
+          "C:\\Users\\曾艺彬\\AppData\\Local\\claude-cli-nodejs\\Cache\\C--Users-----AppData-Local-Claude-3p-local-agent-mode-sessions-7c3361b6-adb2-4d73-84df-60520444286d-00000000-0000-4000-8000-000000000001-local-4aa53f2c-c952-4528-bdab-3210ae08dc38-outputs\\mcp-logs-workspace",
+          3
+        ],
+        [
+          "C:\\Users\\曾艺彬\\AppData\\Local\\Claude-3p\\local-agent-mode-sessions\\7c3361b6-adb2-4d73-84df-60520444286d\\00000000-0000-4000-8000-000000000001\\local_f0f36f84-195c-4637-9434-e01babd3d4e9\\.claude\\projects\\C--Users-----AppData-Local-Claude-3p-local-agent-mode-sessions-7c3361b6-adb2-4d73-84df-60520444286d-00000000-0000-4000-8000-000000000001-local-f0f36f84-195c-4637-9434-e01babd3d4e9-outputs",
+          3
+        ],
+        [
+          "C:\\Users\\曾艺彬\\AppData\\Local\\Claude-3p\\local-agent-mode-sessions\\7c3361b6-adb2-4d73-84df-60520444286d\\00000000-0000-4000-8000-000000000001\\local_cb331150-2523-40e9-b99b-c140d4ffd216\\.claude\\projects\\C--Users-----AppData-Local-Claude-3p-local-agent-mode-sessions-7c3361b6-adb2-4d73-84df-60520444286d-00000000-0000-4000-8000-000000000001-local-cb331150-2523-40e9-b99b-c140d4ffd216-outputs",
+          3
+        ],
+        [
+          "C:\\Users\\曾艺彬\\AppData\\Local\\Claude-3p\\local-agent-mode-sessions\\7c3361b6-adb2-4d73-84df-60520444286d\\00000000-0000-4000-8000-000000000001\\local_648f7375-0110-4c44-a12d-4f990d8aa2a5\\.claude\\projects\\C--Users-----AppData-Local-Claude-3p-local-agent-mode-sessions-7c3361b6-adb2-4d73-84df-60520444286d-00000000-0000-4000-8000-000000000001-local-648f7375-0110-4c44-a12d-4f990d8aa2a5-outputs",
+          3
+        ],
+        [
+          "C:\\Users\\曾艺彬\\AppData\\Local\\Claude-3p\\local-agent-mode-sessions\\7c3361b6-adb2-4d73-84df-60520444286d\\00000000-0000-4000-8000-000000000001\\local_4aa53f2c-c952-4528-bdab-3210ae08dc38\\.claude\\projects\\C--Users-----AppData-Local-Claude-3p-local-agent-mode-sessions-7c3361b6-adb2-4d73-84df-60520444286d-00000000-0000-4000-8000-000000000001-local-4aa53f2c-c952-4528-bdab-3210ae08dc38-outputs",
+          3
+        ],
+        [
+          "C:\\Users\\曾艺彬\\AppData\\Local\\Claude-3p\\local-agent-mode-sessions\\7c3361b6-adb2-4d73-84df-60520444286d\\00000000-0000-4000-8000-000000000001\\local_1cd9d242-4d16-49a5-92bc-759e9a18d36e\\.claude\\projects\\C--Users-----AppData-Local-Claude-3p-local-agent-mode-sessions-7c3361b6-adb2-4d73-84df-60520444286d-00000000-0000-4000-8000-000000000001-local-1cd9d242-4d16-49a5-92bc-759e9a18d36e-outputs",
+          3
+        ],
+        [
+          "C:\\Users\\曾艺彬\\AppData\\Local\\Claude-3p\\local-agent-mode-sessions\\7c3361b6-adb2-4d73-84df-60520444286d\\00000000-0000-4000-8000-000000000001\\local_139f97e7-2c8a-4bc9-b8dc-0d46d9c9e49e\\.claude\\projects\\C--Users-----AppData-Local-Claude-3p-local-agent-mode-sessions-7c3361b6-adb2-4d73-84df-60520444286d-00000000-0000-4000-8000-000000000001-local-139f97e7-2c8a-4bc9-b8dc-0d46d9c9e49e-outputs",
+          3
+        ],
+        [
+          "C:\\Users\\CodexSandboxOffline",
+          5
+        ]
+      ],
+      "reparse_skipped": 199
+    },
+    {
+      "path": "C:\\Windows",
+      "bytes": 29137313030,
+      "files": 157990,
+      "directories": [
+        {
+          "path": "C:\\Windows",
+          "bytes": 29137313030
+        },
+        {
+          "path": "C:\\Windows\\WinSxS",
+          "bytes": 9190446555
+        },
+        {
+          "path": "C:\\Windows\\WinSxS\\amd64_windows-senseclient-service_31bf3856ad364e35_10.0.22621.3527_none_88010e570ad29ced",
+          "bytes": 256697693
+        },
+        {
+          "path": "C:\\Windows\\WinSxS\\amd64_userexperience-desktop_31bf3856ad364e35_10.0.22621.3593_none_0c399ac7e5e149ed",
+          "bytes": 262022584
+        },
+        {
+          "path": "C:\\Windows\\WinSxS\\amd64_userexperience-desktop_31bf3856ad364e35_10.0.22621.3593_none_0c399ac7e5e149ed\\CBS",
+          "bytes": 183544429
+        },
+        {
+          "path": "C:\\Windows\\WinSxS\\amd64_microsoft-edge-webview_31bf3856ad364e35_10.0.22621.3593_none_72d1c96606549b99",
+          "bytes": 757147672
+        },
+        {
+          "path": "C:\\Windows\\WinSxS\\amd64_microsoft-edge-webview_31bf3856ad364e35_10.0.22621.3593_none_72d1c96606549b99\\n",
+          "bytes": 199184081
+        },
+        {
+          "path": "C:\\Windows\\Temp",
+          "bytes": 2666158128
+        },
+        {
+          "path": "C:\\Windows\\Temp\\gx-scalar-dispatch",
+          "bytes": 169812259
+        },
+        {
+          "path": "C:\\Windows\\Temp\\agent-browser-chrome-13033ac7-1f41-44bd-899e-267cac5bf8e2",
+          "bytes": 1006020121
+        },
+        {
+          "path": "C:\\Windows\\Temp\\agent-browser-chrome-13033ac7-1f41-44bd-899e-267cac5bf8e2\\Default",
+          "bytes": 992650859
+        },
+        {
+          "path": "C:\\Windows\\Temp\\agent-browser-chrome-13033ac7-1f41-44bd-899e-267cac5bf8e2\\Default\\Service Worker",
+          "bytes": 760299562
+        },
+        {
+          "path": "C:\\Windows\\Temp\\agent-browser-chrome-13033ac7-1f41-44bd-899e-267cac5bf8e2\\Default\\Service Worker\\CacheStorage",
+          "bytes": 760248603
+        },
+        {
+          "path": "C:\\Windows\\Temp\\agent-browser-chrome-13033ac7-1f41-44bd-899e-267cac5bf8e2\\Default\\Service Worker\\CacheStorage\\8a5d845b094fcdf2632cdfa84b016e67c7a91c38",
+          "bytes": 760248603
+        },
+        {
+          "path": "C:\\Windows\\Temp\\agent-browser-chrome-13033ac7-1f41-44bd-899e-267cac5bf8e2\\Default\\Service Worker\\CacheStorage\\8a5d845b094fcdf2632cdfa84b016e67c7a91c38\\f81d99f3-f0e3-4279-b951-ce64168cde5e",
+          "bytes": 760248476
+        },
+        {
+          "path": "C:\\Windows\\Temp\\agent-browser-chrome-13033ac7-1f41-44bd-899e-267cac5bf8e2\\Default\\Cache",
+          "bytes": 172933394
+        },
+        {
+          "path": "C:\\Windows\\Temp\\agent-browser-chrome-13033ac7-1f41-44bd-899e-267cac5bf8e2\\Default\\Cache\\Cache_Data",
+          "bytes": 172933370
+        },
+        {
+          "path": "C:\\Windows\\SysWOW64",
+          "bytes": 1189907788
+        },
+        {
+          "path": "C:\\Windows\\SystemResources",
+          "bytes": 188371099
+        },
+        {
+          "path": "C:\\Windows\\SystemApps",
+          "bytes": 452427286
+        },
+        {
+          "path": "C:\\Windows\\SystemApps\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy",
+          "bytes": 186488059
+        },
+        {
+          "path": "C:\\Windows\\System32",
+          "bytes": 8314307235
+        },
+        {
+          "path": "C:\\Windows\\System32\\winevt",
+          "bytes": 437743616
+        },
+        {
+          "path": "C:\\Windows\\System32\\winevt\\Logs",
+          "bytes": 437743616
+        },
+        {
+          "path": "C:\\Windows\\System32\\Microsoft-Edge-WebView",
+          "bytes": 557963591
+        },
+        {
+          "path": "C:\\Windows\\System32\\DriverStore",
+          "bytes": 3618880948
+        },
+        {
+          "path": "C:\\Windows\\System32\\DriverStore\\FileRepository",
+          "bytes": 3617293882
+        },
+        {
+          "path": "C:\\Windows\\System32\\DriverStore\\FileRepository\\intcoed.inf_amd64_fa98a0d039ca4663",
+          "bytes": 144649091
+        },
+        {
+          "path": "C:\\Windows\\System32\\DriverStore\\FileRepository\\intcoed.inf_amd64_d7062aaa5ea58bcd",
+          "bytes": 144525887
+        },
+        {
+          "path": "C:\\Windows\\System32\\DriverStore\\FileRepository\\iigd_dch.inf_amd64_41d82e9a7c892f34",
+          "bytes": 1396161402
+        },
+        {
+          "path": "C:\\Windows\\System32\\DriverStore\\FileRepository\\elevocapo64ext.inf_amd64_3be48d5e06f9e17b",
+          "bytes": 323097892
+        },
+        {
+          "path": "C:\\Windows\\System32\\drivers",
+          "bytes": 423994388
+        },
+        {
+          "path": "C:\\Windows\\Microsoft.NET",
+          "bytes": 798763491
+        },
+        {
+          "path": "C:\\Windows\\Microsoft.NET\\Framework64",
+          "bytes": 317572088
+        },
+        {
+          "path": "C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319",
+          "bytes": 220480756
+        },
+        {
+          "path": "C:\\Windows\\Microsoft.NET\\Framework",
+          "bytes": 295640445
+        },
+        {
+          "path": "C:\\Windows\\Microsoft.NET\\Framework\\v4.0.30319",
+          "bytes": 206907856
+        },
+        {
+          "path": "C:\\Windows\\Microsoft.NET\\assembly",
+          "bytes": 185550958
+        },
+        {
+          "path": "C:\\Windows\\Microsoft.NET\\assembly\\GAC_MSIL",
+          "bytes": 135009394
+        },
+        {
+          "path": "C:\\Windows\\Installer",
+          "bytes": 1162088369
+        },
+        {
+          "path": "C:\\Windows\\Fonts",
+          "bytes": 701524403
+        },
+        {
+          "path": "C:\\Windows\\assembly",
+          "bytes": 3459314045
+        },
+        {
+          "path": "C:\\Windows\\assembly\\NativeImages_v4.0.30319_64",
+          "bytes": 1429634040
+        },
+        {
+          "path": "C:\\Windows\\assembly\\NativeImages_v4.0.30319_64\\Microsoft.Cbf18da00#",
+          "bytes": 207505264
+        },
+        {
+          "path": "C:\\Windows\\assembly\\NativeImages_v4.0.30319_64\\Microsoft.C1d3c2215#",
+          "bytes": 237551464
+        },
+        {
+          "path": "C:\\Windows\\assembly\\NativeImages_v4.0.30319_32",
+          "bytes": 1590268300
+        },
+        {
+          "path": "C:\\Windows\\assembly\\NativeImages_v4.0.30319_32\\Microsoft.Cbf18da00#",
+          "bytes": 162116976
+        },
+        {
+          "path": "C:\\Windows\\assembly\\NativeImages_v4.0.30319_32\\Microsoft.C1d3c2215#",
+          "bytes": 191399784
+        },
+        {
+          "path": "C:\\Windows\\assembly\\NativeImages_v2.0.50727_64",
+          "bytes": 183190528
+        }
+      ],
+      "largest_files": [
+        [
+          367669248,
+          "C:\\Windows\\Installer\\4da6b02e.msi",
+          1790774573.73706
+        ],
+        [
+          264048064,
+          "C:\\Windows\\WinSxS\\amd64_microsoft-edge-webview_31bf3856ad364e35_10.0.22621.3593_none_72d1c96606549b99\\msedge.dll",
+          1716098165.558467
+        ],
+        [
+          264048064,
+          "C:\\Windows\\System32\\Microsoft-Edge-WebView\\msedge.dll",
+          1716098165.558467
+        ],
+        [
+          196465576,
+          "C:\\Windows\\System32\\MRT.exe",
+          1716097098.5175927
+        ],
+        [
+          113164288,
+          "C:\\Windows\\Installer\\40dc07c6.msi",
+          1773818067.2217255
+        ],
+        [
+          89688576,
+          "C:\\Windows\\System32\\DriverStore\\FileRepository\\iigd_dch.inf_amd64_41d82e9a7c892f34\\igxess.dll",
+          1687196644.0
+        ],
+        [
+          87444749,
+          "C:\\Windows\\WinSxS\\amd64_microsoft-edge-webview_31bf3856ad364e35_10.0.22621.3593_none_72d1c96606549b99\\n\\msedge.dll",
+          1712874339.0
+        ],
+        [
+          85647872,
+          "C:\\Windows\\Temp\\hksi-publication-runtime\\tools\\rclone.exe",
+          1796122882.2278357
+        ],
+        [
+          84411904,
+          "C:\\Windows\\assembly\\NativeImages_v4.0.30319_64\\Microsoft.C8fd77a78#\\412200a37bd553f0b0fd141b3630ae0f\\Microsoft.CodeAnalysis.Workspaces.ni.dll",
+          1781534962.2057204
+        ],
+        [
+          81366600,
+          "C:\\Windows\\System32\\DriverStore\\FileRepository\\iigd_dch.inf_amd64_41d82e9a7c892f34\\libopencl-clang.so.9",
+          1687194720.0
+        ],
+        [
+          80645632,
+          "C:\\Windows\\assembly\\NativeImages_v4.0.30319_64\\Microsoft.Cdce0ec49#\\ea26771c1105ac35ffa379641fe64d7e\\Microsoft.CodeAnalysis.Features.ni.dll",
+          1781534900.5754921
+        ],
+        [
+          79185408,
+          "C:\\Windows\\assembly\\NativeImages_v4.0.30319_64\\Microsoft.C1d3c2215#\\8545c34e67ce7aa393210f2f12ed78d8\\Microsoft.CodeAnalysis.CSharp.ni.dll",
+          1781535045.5452535
+        ],
+        [
+          79185408,
+          "C:\\Windows\\assembly\\NativeImages_v4.0.30319_64\\Microsoft.C1d3c2215#\\7733d783fba7b04c487b26cd07af6627\\Microsoft.CodeAnalysis.CSharp.ni.dll",
+          1781593652.6765864
+        ],
+        [
+          79171584,
+          "C:\\Windows\\assembly\\NativeImages_v4.0.30319_64\\Microsoft.C1d3c2215#\\2c8e4f2cde32b01dd3f2b6d5741b21fd\\Microsoft.CodeAnalysis.CSharp.ni.dll",
+          1781534796.5860512
+        ],
+        [
+          70722784,
+          "C:\\Windows\\System32\\lxss\\tools\\kernel",
+          1618286776.0
+        ],
+        [
+          69166592,
+          "C:\\Windows\\assembly\\NativeImages_v4.0.30319_64\\Microsoft.Cbf18da00#\\ff49be0ed7b987182d26e7cc7d03f90c\\Microsoft.CodeAnalysis.ni.dll",
+          1781593710.162326
+        ],
+        [
+          69166592,
+          "C:\\Windows\\assembly\\NativeImages_v4.0.30319_64\\Microsoft.Cbf18da00#\\77c8a088bbec22180bcdca914de12e34\\Microsoft.CodeAnalysis.ni.dll",
+          1781535089.6603074
+        ],
+        [
+          69160448,
+          "C:\\Windows\\assembly\\NativeImages_v4.0.30319_64\\Microsoft.Cbf18da00#\\7b5c34a970eac4e0ace1bae9a8eb8149\\Microsoft.CodeAnalysis.ni.dll",
+          1781534858.9354243
+        ],
+        [
+          68984832,
+          "C:\\Windows\\Installer\\6b86d92.msi",
+          1756311219.8895829
+        ],
+        [
+          68147200,
+          "C:\\Windows\\System32\\DriverStore\\FileRepository\\iigd_dch.inf_amd64_41d82e9a7c892f34\\opencl-clang64.dll",
+          1687196680.0
+        ],
+        [
+          67050296,
+          "C:\\Windows\\System32\\DriverStore\\FileRepository\\iigd_dch.inf_amd64_41d82e9a7c892f34\\igc64.dll",
+          1687196508.0
+        ],
+        [
+          65841152,
+          "C:\\Windows\\assembly\\NativeImages_v4.0.30319_32\\Microsoft.C8fd77a78#\\60d8e1549ff0d2f660209ed543ebbeba\\Microsoft.CodeAnalysis.Workspaces.ni.dll",
+          1781535674.7068222
+        ],
+        [
+          63800320,
+          "C:\\Windows\\assembly\\NativeImages_v4.0.30319_32\\Microsoft.C1d3c2215#\\989615ef562176b95e63d40549b0a3a0\\Microsoft.CodeAnalysis.CSharp.ni.dll",
+          1781594147.8627646
+        ],
+        [
+          63799808,
+          "C:\\Windows\\assembly\\NativeImages_v4.0.30319_32\\Microsoft.C1d3c2215#\\f80f23a71a20b2add328a718f791157e\\Microsoft.CodeAnalysis.CSharp.ni.dll",
+          1781535900.9018
+        ],
+        [
+          63790592,
+          "C:\\Windows\\assembly\\NativeImages_v4.0.30319_32\\Microsoft.C1d3c2215#\\13d90b2a9a0cefbf47d391f6b882293e\\Microsoft.CodeAnalysis.CSharp.ni.dll",
+          1781535332.1975012
+        ],
+        [
+          62828544,
+          "C:\\Windows\\assembly\\NativeImages_v4.0.30319_32\\Microsoft.Cdce0ec49#\\2118917a774430b41a4a2ac51b1288e6\\Microsoft.CodeAnalysis.Features.ni.dll",
+          1781535546.2004285
+        ],
+        [
+          62242816,
+          "C:\\Windows\\Installer\\c06868.msi",
+          1777529917.259786
+        ],
+        [
+          60021040,
+          "C:\\Windows\\System32\\DriverStore\\FileRepository\\iigd_dch.inf_amd64_41d82e9a7c892f34\\igc32.dll",
+          1687196504.0
+        ],
+        [
+          57765965,
+          "C:\\Windows\\System32\\drivers\\RTAIODAT.DAT",
+          1698855636.0
+        ],
+        [
+          57765965,
+          "C:\\Windows\\System32\\DriverStore\\FileRepository\\hdxlvsst.inf_amd64_35514385ea238d56\\RTAIODAT.DAT",
+          1698855636.0
+        ]
+      ],
+      "inaccessible": [
+        [
+          "C:\\Windows\\WUModels",
+          5
+        ],
+        [
+          "C:\\Windows\\SysWOW64\\Tasks",
+          5
+        ],
+        [
+          "C:\\Windows\\SysWOW64\\sru",
+          5
+        ],
+        [
+          "C:\\Windows\\SysWOW64\\NetworkList",
+          5
+        ],
+        [
+          "C:\\Windows\\SysWOW64\\Msdtc",
+          5
+        ],
+        [
+          "C:\\Windows\\SysWOW64\\Configuration",
+          5
+        ],
+        [
+          "C:\\Windows\\SysWOW64\\config",
+          5
+        ],
+        [
+          "C:\\Windows\\SysWOW64\\Com\\dmp",
+          5
+        ],
+        [
+          "C:\\Windows\\SystemTemp",
+          5
+        ],
+        [
+          "C:\\Windows\\System32\\WebThreatDefSvc",
+          5
+        ],
+        [
+          "C:\\Windows\\System32\\WDI",
+          5
+        ],
+        [
+          "C:\\Windows\\System32\\wbem\\MOF",
+          5
+        ],
+        [
+          "C:\\Windows\\System32\\Tasks",
+          5
+        ],
+        [
+          "C:\\Windows\\System32\\sru",
+          5
+        ],
+        [
+          "C:\\Windows\\System32\\spool\\SERVERS",
+          5
+        ],
+        [
+          "C:\\Windows\\System32\\spool\\PRINTERS",
+          5
+        ],
+        [
+          "C:\\Windows\\System32\\SleepStudy",
+          5
+        ],
+        [
+          "C:\\Windows\\System32\\networklist",
+          5
+        ],
+        [
+          "C:\\Windows\\System32\\MsDtc",
+          5
+        ],
+        [
+          "C:\\Windows\\System32\\LogFiles\\WMI",
+          5
+        ],
+        [
+          "C:\\Windows\\System32\\ias",
+          5
+        ],
+        [
+          "C:\\Windows\\System32\\DriverState",
+          5
+        ],
+        [
+          "C:\\Windows\\System32\\drivers\\DriverData",
+          5
+        ],
+        [
+          "C:\\Windows\\System32\\Configuration",
+          5
+        ],
+        [
+          "C:\\Windows\\System32\\config",
+          5
+        ],
+        [
+          "C:\\Windows\\System32\\Com\\dmp",
+          5
+        ],
+        [
+          "C:\\Windows\\ServiceState",
+          5
+        ],
+        [
+          "C:\\Windows\\ServiceProfiles\\NetworkService",
+          5
+        ],
+        [
+          "C:\\Windows\\ServiceProfiles\\LocalService",
+          5
+        ],
+        [
+          "C:\\Windows\\security\\cap",
+          5
+        ],
+        [
+          "C:\\Windows\\security\\audit",
+          5
+        ],
+        [
+          "C:\\Windows\\Resources\\Themes\\aero\\VSCache",
+          5
+        ],
+        [
+          "C:\\Windows\\Provisioning\\Autopilot",
+          5
+        ],
+        [
+          "C:\\Windows\\Prefetch",
+          5
+        ],
+        [
+          "C:\\Windows\\PLA\\Templates",
+          5
+        ],
+        [
+          "C:\\Windows\\PLA\\Rules",
+          5
+        ],
+        [
+          "C:\\Windows\\PLA\\Reports",
+          5
+        ],
+        [
+          "C:\\Windows\\ModemLogs",
+          5
+        ],
+        [
+          "C:\\Windows\\Logs\\SystemRestore",
+          5
+        ],
+        [
+          "C:\\Windows\\LiveKernelReports",
+          5
+        ],
+        [
+          "C:\\Windows\\appcompat\\Programs",
+          5
+        ],
+        [
+          "C:\\Windows\\appcompat\\Backup",
+          5
+        ],
+        [
+          "C:\\Windows\\appcompat\\appraiser",
+          5
+        ]
+      ],
+      "reparse_skipped": 0
+    },
+    {
+      "path": "C:\\Program Files",
+      "bytes": 18809808154,
+      "files": 54781,
+      "directories": [
+        {
+          "path": "C:\\Program Files",
+          "bytes": 18809808154
+        },
+        {
+          "path": "C:\\Program Files\\WSL",
+          "bytes": 1224069730
+        },
+        {
+          "path": "C:\\Program Files\\WSL\\wslsettings",
+          "bytes": 240289412
+        },
+        {
+          "path": "C:\\Program Files\\PowerShell",
+          "bytes": 292277969
+        },
+        {
+          "path": "C:\\Program Files\\PowerShell\\7",
+          "bytes": 292277969
+        },
+        {
+          "path": "C:\\Program Files\\Microsoft OneDrive",
+          "bytes": 601453611
+        },
+        {
+          "path": "C:\\Program Files\\Microsoft OneDrive\\26.212.1029.0006",
+          "bytes": 541165517
+        },
+        {
+          "path": "C:\\Program Files\\Microsoft Office",
+          "bytes": 4869959178
+        },
+        {
+          "path": "C:\\Program Files\\Microsoft Office\\root",
+          "bytes": 4860423939
+        },
+        {
+          "path": "C:\\Program Files\\Microsoft Office\\root\\vfs",
+          "bytes": 2150492411
+        },
+        {
+          "path": "C:\\Program Files\\Microsoft Office\\root\\vfs\\ProgramFilesX86",
+          "bytes": 222407955
+        },
+        {
+          "path": "C:\\Program Files\\Microsoft Office\\root\\vfs\\ProgramFilesX64",
+          "bytes": 149118127
+        },
+        {
+          "path": "C:\\Program Files\\Microsoft Office\\root\\vfs\\ProgramFilesX64\\Microsoft Analysis Services",
+          "bytes": 149118127
+        },
+        {
+          "path": "C:\\Program Files\\Microsoft Office\\root\\vfs\\ProgramFilesX64\\Microsoft Analysis Services\\AS OLEDB",
+          "bytes": 149118127
+        },
+        {
+          "path": "C:\\Program Files\\Microsoft Office\\root\\vfs\\ProgramFilesX64\\Microsoft Analysis Services\\AS OLEDB\\140",
+          "bytes": 149118127
+        },
+        {
+          "path": "C:\\Program Files\\Microsoft Office\\root\\vfs\\ProgramFilesCommonX86",
+          "bytes": 282220843
+        },
+        {
+          "path": "C:\\Program Files\\Microsoft Office\\root\\vfs\\ProgramFilesCommonX86\\Microsoft Shared",
+          "bytes": 281875851
+        },
+        {
+          "path": "C:\\Program Files\\Microsoft Office\\root\\vfs\\ProgramFilesCommonX86\\Microsoft Shared\\OFFICE16",
+          "bytes": 266351296
+        },
+        {
+          "path": "C:\\Program Files\\Microsoft Office\\root\\vfs\\ProgramFilesCommonX64",
+          "bytes": 1200438430
+        },
+        {
+          "path": "C:\\Program Files\\Microsoft Office\\root\\vfs\\ProgramFilesCommonX64\\Microsoft Shared",
+          "bytes": 1199912038
+        },
+        {
+          "path": "C:\\Program Files\\Microsoft Office\\root\\vfs\\ProgramFilesCommonX64\\Microsoft Shared\\OFFICE16",
+          "bytes": 956177982
+        },
+        {
+          "path": "C:\\Program Files\\Microsoft Office\\root\\vfs\\ProgramFilesCommonX64\\Microsoft Shared\\OFFICE16\\DataModelv16",
+          "bytes": 186467266
+        },
+        {
+          "path": "C:\\Program Files\\Microsoft Office\\root\\vfs\\ProgramFilesCommonX64\\Microsoft Shared\\OFFICE16\\AI",
+          "bytes": 303643523
+        },
+        {
+          "path": "C:\\Program Files\\Microsoft Office\\root\\vfs\\Fonts",
+          "bytes": 236652340
+        },
+        {
+          "path": "C:\\Program Files\\Microsoft Office\\root\\vfs\\Fonts\\private",
+          "bytes": 236652340
+        },
+        {
+          "path": "C:\\Program Files\\Microsoft Office\\root\\Office16",
+          "bytes": 2540714798
+        },
+        {
+          "path": "C:\\Program Files\\Microsoft Office\\root\\Office16\\sdxs",
+          "bytes": 836875961
+        },
+        {
+          "path": "C:\\Program Files\\Microsoft Office\\root\\Office16\\ADDINS",
+          "bytes": 473331768
+        },
+        {
+          "path": "C:\\Program Files\\Microsoft Office\\root\\Office16\\ADDINS\\Microsoft Power Query for Excel Integrated",
+          "bytes": 361009874
+        },
+        {
+          "path": "C:\\Program Files\\Microsoft Office\\root\\Office16\\ADDINS\\Microsoft Power Query for Excel Integrated\\bin",
+          "bytes": 361009874
+        },
+        {
+          "path": "C:\\Program Files\\LazyTyper",
+          "bytes": 321932961
+        },
+        {
+          "path": "C:\\Program Files\\JetBrains",
+          "bytes": 1761902347
+        },
+        {
+          "path": "C:\\Program Files\\JetBrains\\PyCharm Community Edition 2023.3.2",
+          "bytes": 1761902347
+        },
+        {
+          "path": "C:\\Program Files\\JetBrains\\PyCharm Community Edition 2023.3.2\\plugins",
+          "bytes": 726261182
+        },
+        {
+          "path": "C:\\Program Files\\JetBrains\\PyCharm Community Edition 2023.3.2\\lib",
+          "bytes": 642057235
+        },
+        {
+          "path": "C:\\Program Files\\JetBrains\\PyCharm Community Edition 2023.3.2\\jbr",
+          "bytes": 374671982
+        },
+        {
+          "path": "C:\\Program Files\\JetBrains\\PyCharm Community Edition 2023.3.2\\jbr\\bin",
+          "bytes": 254753816
+        },
+        {
+          "path": "C:\\Program Files\\Google",
+          "bytes": 556514814
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome",
+          "bytes": 556514814
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application",
+          "bytes": 551790950
+        },
+        {
+          "path": "C:\\Program Files\\Google\\Chrome\\Application\\158.0.8127.89",
+          "bytes": 537278105
+        },
+        {
+          "path": "C:\\Program Files\\Go",
+          "bytes": 235603791
+        },
+        {
+          "path": "C:\\Program Files\\Git",
+          "bytes": 439311440
+        },
+        {
+          "path": "C:\\Program Files\\Git\\usr",
+          "bytes": 200171702
+        },
+        {
+          "path": "C:\\Program Files\\Git\\mingw64",
+          "bytes": 231253917
+        },
+        {
+          "path": "C:\\Program Files\\DoubaoIME",
+          "bytes": 919995451
+        },
+        {
+          "path": "C:\\Program Files\\DoubaoIME\\versions",
+          "bytes": 903484273
+        },
+        {
+          "path": "C:\\Program Files\\DoubaoIME\\versions\\v1.0.0.23",
+          "bytes": 621100550
+        },
+        {
+          "path": "C:\\Program Files\\DoubaoIME\\versions\\v1.0.0.23\\WebView2Runtime",
+          "bytes": 348578616
+        },
+        {
+          "path": "C:\\Program Files\\DoubaoIME\\versions\\v1.0.0.23\\WebView2Runtime\\legacy",
+          "bytes": 348578616
+        },
+        {
+          "path": "C:\\Program Files\\DoubaoIME\\versions\\v1.0.0.23\\files",
+          "bytes": 156344945
+        },
+        {
+          "path": "C:\\Program Files\\DoubaoIME\\versions\\v1.0.0.23\\files\\data",
+          "bytes": 156344945
+        },
+        {
+          "path": "C:\\Program Files\\DoubaoIME\\versions\\v1.0.0.23\\files\\data\\dict",
+          "bytes": 154653678
+        },
+        {
+          "path": "C:\\Program Files\\DoubaoIME\\versions\\v0.9.3.20",
+          "bytes": 282383723
+        },
+        {
+          "path": "C:\\Program Files\\DoubaoIME\\versions\\v0.9.3.20\\files",
+          "bytes": 183612162
+        },
+        {
+          "path": "C:\\Program Files\\DoubaoIME\\versions\\v0.9.3.20\\files\\data",
+          "bytes": 183612162
+        },
+        {
+          "path": "C:\\Program Files\\DoubaoIME\\versions\\v0.9.3.20\\files\\data\\dict",
+          "bytes": 181920895
+        },
+        {
+          "path": "C:\\Program Files\\dotnet",
+          "bytes": 491681704
+        },
+        {
+          "path": "C:\\Program Files\\dotnet\\shared",
+          "bytes": 490318636
+        },
+        {
+          "path": "C:\\Program Files\\dotnet\\shared\\Microsoft.WindowsDesktop.App",
+          "bytes": 275103380
+        },
+        {
+          "path": "C:\\Program Files\\dotnet\\shared\\Microsoft.NETCore.App",
+          "bytes": 215215256
+        },
+        {
+          "path": "C:\\Program Files\\Docker",
+          "bytes": 3981095165
+        },
+        {
+          "path": "C:\\Program Files\\Docker\\Docker",
+          "bytes": 3366117405
+        },
+        {
+          "path": "C:\\Program Files\\Docker\\Docker\\resources",
+          "bytes": 2962513375
+        },
+        {
+          "path": "C:\\Program Files\\Docker\\Docker\\resources\\wsl",
+          "bytes": 911671360
+        },
+        {
+          "path": "C:\\Program Files\\Docker\\Docker\\resources\\cli-plugins",
+          "bytes": 614977760
+        },
+        {
+          "path": "C:\\Program Files\\Docker\\Docker\\resources\\bin",
+          "bytes": 262112526
+        },
+        {
+          "path": "C:\\Program Files\\Docker\\Docker\\frontend",
+          "bytes": 358464503
+        },
+        {
+          "path": "C:\\Program Files\\Docker\\cli-plugins",
+          "bytes": 614977760
+        },
+        {
+          "path": "C:\\Program Files\\Common Files",
+          "bytes": 1470297690
+        },
+        {
+          "path": "C:\\Program Files\\Common Files\\microsoft shared",
+          "bytes": 280092300
+        },
+        {
+          "path": "C:\\Program Files\\Common Files\\microsoft shared\\ClickToRun",
+          "bytes": 219858873
+        },
+        {
+          "path": "C:\\Program Files\\Common Files\\Adobe",
+          "bytes": 1174309585
+        },
+        {
+          "path": "C:\\Program Files\\Common Files\\Adobe\\Plug-Ins",
+          "bytes": 200888280
+        },
+        {
+          "path": "C:\\Program Files\\Common Files\\Adobe\\Plug-Ins\\CC",
+          "bytes": 200888280
+        },
+        {
+          "path": "C:\\Program Files\\Common Files\\Adobe\\Plug-Ins\\CC\\File Formats",
+          "bytes": 200888280
+        },
+        {
+          "path": "C:\\Program Files\\Common Files\\Adobe\\CEP",
+          "bytes": 212327727
+        },
+        {
+          "path": "C:\\Program Files\\Common Files\\Adobe\\CEP\\extensions",
+          "bytes": 212327727
+        },
+        {
+          "path": "C:\\Program Files\\Common Files\\Adobe\\Adobe Photoshop (Beta)",
+          "bytes": 624576793
+        },
+        {
+          "path": "C:\\Program Files\\Common Files\\Adobe\\Adobe Photoshop (Beta)\\AddOnModules",
+          "bytes": 624576793
+        },
+        {
+          "path": "C:\\Program Files\\Common Files\\Adobe\\Adobe Photoshop (Beta)\\AddOnModules\\sensei_model_cache",
+          "bytes": 624576793
+        },
+        {
+          "path": "C:\\Program Files\\Common Files\\Adobe\\Adobe Photoshop (Beta)\\AddOnModules\\sensei_model_cache\\inpainting_ai",
+          "bytes": 624576793
+        },
+        {
+          "path": "C:\\Program Files\\Common Files\\Adobe\\Adobe Photoshop (Beta)\\AddOnModules\\sensei_model_cache\\inpainting_ai\\super_caf",
+          "bytes": 624576793
+        },
+        {
+          "path": "C:\\Program Files\\Common Files\\Adobe\\Adobe Photoshop (Beta)\\AddOnModules\\sensei_model_cache\\inpainting_ai\\super_caf\\Depthlab_v3_b3",
+          "bytes": 244496875
+        },
+        {
+          "path": "C:\\Program Files\\Common Files\\Adobe\\Adobe Photoshop (Beta)\\AddOnModules\\sensei_model_cache\\inpainting_ai\\super_caf\\CMGAN_Tiny_V3",
+          "bytes": 176846208
+        },
+        {
+          "path": "C:\\Program Files\\BraveSoftware",
+          "bytes": 1157370476
+        },
+        {
+          "path": "C:\\Program Files\\BraveSoftware\\Brave-Browser",
+          "bytes": 1157370476
+        },
+        {
+          "path": "C:\\Program Files\\BraveSoftware\\Brave-Browser\\Application",
+          "bytes": 1157370476
+        },
+        {
+          "path": "C:\\Program Files\\BraveSoftware\\Brave-Browser\\Application\\158.1.100.62",
+          "bytes": 1150564917
+        },
+        {
+          "path": "C:\\Program Files\\BraveSoftware\\Brave-Browser\\Application\\158.1.100.62\\Installer",
+          "bytes": 586177219
+        },
+        {
+          "path": "C:\\Program Files\\Audacity 4",
+          "bytes": 162771174
+        },
+        {
+          "path": "C:\\Program Files\\Audacity 4\\bin",
+          "bytes": 138528634
+        }
+      ],
+      "largest_files": [
+        [
+          797810688,
+          "C:\\Program Files\\Docker\\Docker\\resources\\wsl\\docker-wsl-cli.iso",
+          1769132970.013017
+        ],
+        [
+          758039040,
+          "C:\\Program Files\\WSL\\system.vhd",
+          1782380790.0
+        ],
+        [
+          752154624,
+          "C:\\Program Files\\Docker\\Docker\\resources\\docker-desktop.iso",
+          1769132960.828927
+        ],
+        [
+          571195939,
+          "C:\\Program Files\\BraveSoftware\\Brave-Browser\\Application\\158.1.100.62\\Installer\\chrome.7z",
+          1796234799.6471066
+        ],
+        [
+          340966992,
+          "C:\\Program Files\\BraveSoftware\\Brave-Browser\\Application\\158.1.100.62\\chrome.dll",
+          1796211057.253047
+        ],
+        [
+          313672344,
+          "C:\\Program Files\\Google\\Chrome\\Application\\158.0.8127.89\\chrome.dll",
+          1795336594.066427
+        ],
+        [
+          244495600,
+          "C:\\Program Files\\Common Files\\Adobe\\Adobe Photoshop (Beta)\\AddOnModules\\sensei_model_cache\\inpainting_ai\\super_caf\\Depthlab_v3_b3\\depth.data",
+          1690632921.545823
+        ],
+        [
+          240089032,
+          "C:\\Program Files\\DoubaoIME\\versions\\v1.0.0.23\\WebView2Runtime\\legacy\\msedge.dll",
+          1793928804.932518
+        ],
+        [
+          214863375,
+          "C:\\Program Files\\JetBrains\\PyCharm Community Edition 2023.3.2\\lib\\app-client.jar",
+          1702993860.0
+        ],
+        [
+          205682096,
+          "C:\\Program Files\\Docker\\Docker\\frontend\\Docker Desktop.exe",
+          1769132976.517346
+        ],
+        [
+          196791688,
+          "C:\\Program Files\\JetBrains\\PyCharm Community Edition 2023.3.2\\jbr\\bin\\libcef.dll",
+          1702996538.0
+        ],
+        [
+          194236848,
+          "C:\\Program Files\\Docker\\cli-plugins\\docker-scout.exe",
+          1769132987.2965035
+        ],
+        [
+          194236848,
+          "C:\\Program Files\\Docker\\Docker\\resources\\cli-plugins\\docker-scout.exe",
+          1769132987.2965035
+        ],
+        [
+          180244448,
+          "C:\\Program Files\\Common Files\\Adobe\\Plug-Ins\\CC\\File Formats\\Camera Raw.8bi",
+          1690422241.916286
+        ],
+        [
+          176845360,
+          "C:\\Program Files\\Common Files\\Adobe\\Adobe Photoshop (Beta)\\AddOnModules\\sensei_model_cache\\inpainting_ai\\super_caf\\CMGAN_Tiny_V3\\cmgan_tiny_gpu.data",
+          1690632919.9130363
+        ],
+        [
+          134740328,
+          "C:\\Program Files\\Microsoft OneDrive\\26.212.1029.0006\\OneDriveSetup.exe",
+          1795512060.118148
+        ],
+        [
+          132821424,
+          "C:\\Program Files\\Docker\\Docker\\resources\\com.docker.backend.exe",
+          1769132989.1010928
+        ],
+        [
+          127927920,
+          "C:\\Program Files\\JetBrains\\PyCharm Community Edition 2023.3.2\\plugins\\space\\lib\\space.jar",
+          1702993860.0
+        ],
+        [
+          111592784,
+          "C:\\Program Files\\Common Files\\Adobe\\Adobe Photoshop (Beta)\\AddOnModules\\sensei_model_cache\\inpainting_ai\\super_caf\\CMGAN_Tiny_SR\\cmgan_sr_2x_1024_shared_fft_tiny.data",
+          1690631091.1004333
+        ],
+        [
+          109051904,
+          "C:\\Program Files\\Docker\\Docker\\resources\\wsl\\ext4.vhdx",
+          1769132970.9351246
+        ],
+        [
+          106660224,
+          "C:\\Program Files\\Microsoft Office\\root\\Office16\\ADDINS\\Microsoft Power Query for Excel Integrated\\bin\\Microsoft.Mashup.Client.UI.dll",
+          1795413077.9170203
+        ],
+        [
+          101179904,
+          "C:\\Program Files\\WSL\\tools\\artifacts.vhd",
+          1785510498.0
+        ],
+        [
+          96887304,
+          "C:\\Program Files\\JetBrains\\PyCharm Community Edition 2023.3.2\\lib\\lib-client.jar",
+          1702993860.0
+        ],
+        [
+          92534088,
+          "C:\\Program Files\\nodejs\\node.exe",
+          1782195688.0
+        ],
+        [
+          90701744,
+          "C:\\Program Files\\Docker\\Docker\\resources\\com.docker.build.exe",
+          1769132990.3366172
+        ],
+        [
+          85660136,
+          "C:\\Program Files\\Microsoft Office\\root\\vfs\\ProgramFilesCommonX64\\Microsoft Shared\\OFFICE16\\DataModelv16\\msmdlocal_xl.dll",
+          1774669594.6799538
+        ],
+        [
+          84924928,
+          "C:\\Program Files\\LazyTyper\\lazytyper-llama-worker.exe",
+          1791770074.0
+        ],
+        [
+          84794984,
+          "C:\\Program Files\\Microsoft Office\\root\\vfs\\ProgramFilesX64\\Microsoft Analysis Services\\AS OLEDB\\140\\msmdlocal.dll",
+          1780035103.2918606
+        ],
+        [
+          83248920,
+          "C:\\Program Files\\Microsoft Office\\root\\vfs\\ProgramFilesCommonX64\\Microsoft Shared\\OFFICE16\\MSORES.DLL",
+          1795413639.7830408
+        ],
+        [
+          83248488,
+          "C:\\Program Files\\Microsoft Office\\root\\vfs\\ProgramFilesCommonX86\\Microsoft Shared\\OFFICE16\\MSORES.DLL",
+          1793236325.3233273
+        ]
+      ],
+      "inaccessible": [
+        [
+          "C:\\Program Files\\WindowsApps",
+          5
+        ]
+      ],
+      "reparse_skipped": 20
+    },
+    {
+      "path": "C:\\Program Files (x86)",
+      "bytes": 10786401656,
+      "files": 22014,
+      "directories": [
+        {
+          "path": "C:\\Program Files (x86)",
+          "bytes": 10786401656
+        },
+        {
+          "path": "C:\\Program Files (x86)\\Windows Kits",
+          "bytes": 1799605003
+        },
+        {
+          "path": "C:\\Program Files (x86)\\Windows Kits\\10",
+          "bytes": 1796265155
+        },
+        {
+          "path": "C:\\Program Files (x86)\\Windows Kits\\10\\References",
+          "bytes": 156422929
+        },
+        {
+          "path": "C:\\Program Files (x86)\\Windows Kits\\10\\References\\10.0.26100.0",
+          "bytes": 156422929
+        },
+        {
+          "path": "C:\\Program Files (x86)\\Windows Kits\\10\\References\\10.0.26100.0\\Windows.Foundation.UniversalApiContract",
+          "bytes": 134438844
+        },
+        {
+          "path": "C:\\Program Files (x86)\\Windows Kits\\10\\References\\10.0.26100.0\\Windows.Foundation.UniversalApiContract\\19.0.0.0",
+          "bytes": 134438844
+        },
+        {
+          "path": "C:\\Program Files (x86)\\Windows Kits\\10\\Lib",
+          "bytes": 804592816
+        },
+        {
+          "path": "C:\\Program Files (x86)\\Windows Kits\\10\\Lib\\10.0.26100.0",
+          "bytes": 804592816
+        },
+        {
+          "path": "C:\\Program Files (x86)\\Windows Kits\\10\\Lib\\10.0.26100.0\\um",
+          "bytes": 446196576
+        },
+        {
+          "path": "C:\\Program Files (x86)\\Windows Kits\\10\\Lib\\10.0.26100.0\\um\\arm64",
+          "bytes": 227743614
+        },
+        {
+          "path": "C:\\Program Files (x86)\\Windows Kits\\10\\Lib\\10.0.26100.0\\ucrt",
+          "bytes": 358141506
+        },
+        {
+          "path": "C:\\Program Files (x86)\\Windows Kits\\10\\Lib\\10.0.26100.0\\ucrt\\arm64",
+          "bytes": 183890472
+        },
+        {
+          "path": "C:\\Program Files (x86)\\Windows Kits\\10\\Include",
+          "bytes": 361474762
+        },
+        {
+          "path": "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0",
+          "bytes": 361474762
+        },
+        {
+          "path": "C:\\Program Files (x86)\\Windows Kits\\10\\Include\\10.0.26100.0\\winrt",
+          "bytes": 134844040
+        },
+        {
+          "path": "C:\\Program Files (x86)\\Windows Kits\\10\\bin",
+          "bytes": 259692387
+        },
+        {
+          "path": "C:\\Program Files (x86)\\Windows Kits\\10\\bin\\10.0.26100.0",
+          "bytes": 248944907
+        },
+        {
+          "path": "C:\\Program Files (x86)\\Tencent",
+          "bytes": 144907359
+        },
+        {
+          "path": "C:\\Program Files (x86)\\Microsoft Visual Studio",
+          "bytes": 137162548
+        },
+        {
+          "path": "C:\\Program Files (x86)\\Microsoft",
+          "bytes": 4575059785
+        },
+        {
+          "path": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView",
+          "bytes": 1208134317
+        },
+        {
+          "path": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application",
+          "bytes": 1208134317
+        },
+        {
+          "path": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.45",
+          "bytes": 1207081629
+        },
+        {
+          "path": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.45\\ResiliencyLinks",
+          "bytes": 202454369
+        },
+        {
+          "path": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.45\\ResiliencyLinks\\Locales",
+          "bytes": 143265352
+        },
+        {
+          "path": "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.45\\Locales",
+          "bytes": 143265352
+        },
+        {
+          "path": "C:\\Program Files (x86)\\Microsoft\\EdgeCore",
+          "bytes": 2051390056
+        },
+        {
+          "path": "C:\\Program Files (x86)\\Microsoft\\EdgeCore\\Optimized",
+          "bytes": 1025695028
+        },
+        {
+          "path": "C:\\Program Files (x86)\\Microsoft\\EdgeCore\\Optimized\\Locales",
+          "bytes": 143265352
+        },
+        {
+          "path": "C:\\Program Files (x86)\\Microsoft\\EdgeCore\\158.0.4370.45",
+          "bytes": 1025695028
+        },
+        {
+          "path": "C:\\Program Files (x86)\\Microsoft\\EdgeCore\\158.0.4370.45\\Locales",
+          "bytes": 143265352
+        },
+        {
+          "path": "C:\\Program Files (x86)\\Microsoft\\Edge",
+          "bytes": 1233869544
+        },
+        {
+          "path": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application",
+          "bytes": 1233869544
+        },
+        {
+          "path": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\158.0.4370.45",
+          "bytes": 1219540704
+        },
+        {
+          "path": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\158.0.4370.45\\ResiliencyLinks",
+          "bytes": 202454369
+        },
+        {
+          "path": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\158.0.4370.45\\ResiliencyLinks\\Locales",
+          "bytes": 143265352
+        },
+        {
+          "path": "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\158.0.4370.45\\Locales",
+          "bytes": 143265352
+        },
+        {
+          "path": "C:\\Program Files (x86)\\Lenovo",
+          "bytes": 2367466627
+        },
+        {
+          "path": "C:\\Program Files (x86)\\Lenovo\\SmartEngine",
+          "bytes": 387405027
+        },
+        {
+          "path": "C:\\Program Files (x86)\\Lenovo\\SmartEngine\\1.0.70.10091_0",
+          "bytes": 378077187
+        },
+        {
+          "path": "C:\\Program Files (x86)\\Lenovo\\SmartEngine\\1.0.70.10091_0\\plugins",
+          "bytes": 185123736
+        },
+        {
+          "path": "C:\\Program Files (x86)\\Lenovo\\PCManager",
+          "bytes": 1966416178
+        },
+        {
+          "path": "C:\\Program Files (x86)\\Lenovo\\PCManager\\5.1.30.9202_0",
+          "bytes": 658670603
+        },
+        {
+          "path": "C:\\Program Files (x86)\\Lenovo\\PCManager\\5.1.210.10222",
+          "bytes": 1286161591
+        },
+        {
+          "path": "C:\\Program Files (x86)\\Lenovo\\PCManager\\5.1.210.10222\\runtime",
+          "bytes": 332303081
+        },
+        {
+          "path": "C:\\Program Files (x86)\\Lenovo\\PCManager\\5.1.210.10222\\runtime\\cef",
+          "bytes": 298562033
+        },
+        {
+          "path": "C:\\Program Files (x86)\\Lenovo\\PCManager\\5.1.210.10222\\Modules",
+          "bytes": 142633701
+        },
+        {
+          "path": "C:\\Program Files (x86)\\Google",
+          "bytes": 581863794
+        },
+        {
+          "path": "C:\\Program Files (x86)\\Google\\GoogleUpdater",
+          "bytes": 572178650
+        },
+        {
+          "path": "C:\\Program Files (x86)\\Google\\GoogleUpdater\\crx_cache",
+          "bytes": 559016674
+        },
+        {
+          "path": "C:\\Program Files (x86)\\GeoGebra 5.2",
+          "bytes": 147285294
+        },
+        {
+          "path": "C:\\Program Files (x86)\\dotnet",
+          "bytes": 301023383
+        },
+        {
+          "path": "C:\\Program Files (x86)\\dotnet\\shared",
+          "bytes": 300204306
+        },
+        {
+          "path": "C:\\Program Files (x86)\\dotnet\\shared\\Microsoft.WindowsDesktop.App",
+          "bytes": 170367822
+        },
+        {
+          "path": "C:\\Program Files (x86)\\Common Files",
+          "bytes": 380860423
+        },
+        {
+          "path": "C:\\Program Files (x86)\\Common Files\\Adobe",
+          "bytes": 228210500
+        },
+        {
+          "path": "C:\\Program Files (x86)\\Common Files\\Adobe\\OOBE",
+          "bytes": 152889900
+        },
+        {
+          "path": "C:\\Program Files (x86)\\Common Files\\Adobe\\OOBE\\PDApp",
+          "bytes": 152889900
+        }
+      ],
+      "largest_files": [
+        [
+          536493850,
+          "C:\\Program Files (x86)\\Google\\GoogleUpdater\\crx_cache\\e244cdd5a9c29768e175045c84fe2c06349f42b238d27daf7ff2a06dec544d20",
+          1796162152.288757
+        ],
+        [
+          385818440,
+          "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\158.0.4370.45\\msedge.dll",
+          1795611285.2595513
+        ],
+        [
+          385818440,
+          "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.45\\msedge.dll",
+          1795611285.2595513
+        ],
+        [
+          385818440,
+          "C:\\Program Files (x86)\\Microsoft\\EdgeCore\\Optimized\\msedge.dll",
+          1795611285.2595513
+        ],
+        [
+          385818440,
+          "C:\\Program Files (x86)\\Microsoft\\EdgeCore\\158.0.4370.45\\msedge.dll",
+          1795611285.2595513
+        ],
+        [
+          243343176,
+          "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\158.0.4370.45\\msedge_renderer.dll",
+          1795611412.0151324
+        ],
+        [
+          243343176,
+          "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.45\\msedge_renderer.dll",
+          1795611412.0151324
+        ],
+        [
+          243343176,
+          "C:\\Program Files (x86)\\Microsoft\\EdgeCore\\Optimized\\msedge_renderer.dll",
+          1795611412.0151324
+        ],
+        [
+          243343176,
+          "C:\\Program Files (x86)\\Microsoft\\EdgeCore\\158.0.4370.45\\msedge_renderer.dll",
+          1795611412.0151324
+        ],
+        [
+          229041664,
+          "C:\\Program Files (x86)\\Lenovo\\PCManager\\5.1.210.10222\\runtime\\cef\\libcef.dll",
+          1782266166.676127
+        ],
+        [
+          199504720,
+          "C:\\Program Files (x86)\\Lenovo\\PCManager\\5.1.210.10222\\libcef.dll",
+          1782266163.9714565
+        ],
+        [
+          133978112,
+          "C:\\Program Files (x86)\\Lenovo\\PCManager\\5.1.30.9202_0\\libcef.dll",
+          1668409724.0
+        ],
+        [
+          94926438,
+          "C:\\Program Files (x86)\\GeoGebra 5.2\\jre\\lib\\modules",
+          1699946368.0
+        ],
+        [
+          89891698,
+          "C:\\Program Files (x86)\\Windows Kits\\10\\Lib\\10.0.26100.0\\ucrt\\arm64\\libucrtd.lib",
+          1769465946.0
+        ],
+        [
+          87758904,
+          "C:\\Program Files (x86)\\Lenovo\\SmartEngine\\1.0.70.10091_0\\plugins\\SEColorManagerPlugin\\Prism.dll",
+          1677839088.0
+        ],
+        [
+          87066288,
+          "C:\\Program Files (x86)\\Windows Kits\\10\\Lib\\10.0.26100.0\\ucrt\\arm64\\libucrt.lib",
+          1769465946.0
+        ],
+        [
+          58634055,
+          "C:\\Program Files (x86)\\Lenovo\\PCManager\\5.1.210.10222\\skin\\desktopassist\\modules.zip",
+          1792650017.4048781
+        ],
+        [
+          44183354,
+          "C:\\Program Files (x86)\\Windows Kits\\10\\Lib\\10.0.26100.0\\ucrt\\x64\\libucrtd.lib",
+          1769465934.0
+        ],
+        [
+          43336396,
+          "C:\\Program Files (x86)\\Windows Kits\\10\\Lib\\10.0.26100.0\\ucrt\\x64\\libucrt.lib",
+          1769465934.0
+        ],
+        [
+          40566660,
+          "C:\\Program Files (x86)\\Windows Kits\\10\\Lib\\10.0.26100.0\\ucrt\\x86\\libucrt.lib",
+          1769465898.0
+        ],
+        [
+          39788096,
+          "C:\\Program Files (x86)\\Windows Kits\\10\\Lib\\10.0.26100.0\\ucrt\\x86\\libucrtd.lib",
+          1769465898.0
+        ],
+        [
+          37616195,
+          "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\158.0.4370.45\\resources.pak",
+          1795601314.0
+        ],
+        [
+          37616195,
+          "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\158.0.4370.45\\ResiliencyLinks\\resources.pak.DATA",
+          1795601314.0
+        ],
+        [
+          37616195,
+          "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.45\\resources.pak",
+          1795601314.0
+        ],
+        [
+          37616195,
+          "C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.45\\ResiliencyLinks\\resources.pak.DATA",
+          1795601314.0
+        ],
+        [
+          37616195,
+          "C:\\Program Files (x86)\\Microsoft\\EdgeCore\\Optimized\\resources.pak",
+          1795601314.0
+        ],
+        [
+          37616195,
+          "C:\\Program Files (x86)\\Microsoft\\EdgeCore\\158.0.4370.45\\resources.pak",
+          1795601314.0
+        ],
+        [
+          33176448,
+          "C:\\Program Files (x86)\\Windows Kits\\10\\bin\\10.0.26100.0\\arm64\\dxcompiler.dll",
+          1769465950.0
+        ],
+        [
+          33176448,
+          "C:\\Program Files (x86)\\Windows Kits\\10\\Redist\\D3D\\arm64\\dxcompiler.dll",
+          1769465950.0
+        ],
+        [
+          30713556,
+          "C:\\Program Files (x86)\\Lenovo\\SmartEngine\\1.0.70.10091_0\\configs\\zh-sim\\xgb_model_text",
+          1677839088.0
+        ]
+      ],
+      "inaccessible": [],
+      "reparse_skipped": 4
+    },
+    {
+      "path": "C:\\$Recycle.Bin",
+      "bytes": 4763320019,
+      "files": 15965,
+      "directories": [
+        {
+          "path": "C:\\$Recycle.Bin",
+          "bytes": 4763320019
+        },
+        {
+          "path": "C:\\$Recycle.Bin\\S-1-5-21-1150391568-4076511721-3238677444-1001",
+          "bytes": 4763320019
+        },
+        {
+          "path": "C:\\$Recycle.Bin\\S-1-5-21-1150391568-4076511721-3238677444-1001\\$RWEU279",
+          "bytes": 238180120
+        },
+        {
+          "path": "C:\\$Recycle.Bin\\S-1-5-21-1150391568-4076511721-3238677444-1001\\$RWEU279\\media",
+          "bytes": 172746844
+        },
+        {
+          "path": "C:\\$Recycle.Bin\\S-1-5-21-1150391568-4076511721-3238677444-1001\\$RWEU279\\media\\videos",
+          "bytes": 170186462
+        },
+        {
+          "path": "C:\\$Recycle.Bin\\S-1-5-21-1150391568-4076511721-3238677444-1001\\$RWEU279\\media\\videos\\subs",
+          "bytes": 161682073
+        },
+        {
+          "path": "C:\\$Recycle.Bin\\S-1-5-21-1150391568-4076511721-3238677444-1001\\$RWEU279\\media\\videos\\subs\\720p30",
+          "bytes": 161682073
+        },
+        {
+          "path": "C:\\$Recycle.Bin\\S-1-5-21-1150391568-4076511721-3238677444-1001\\$RTA7SQ6",
+          "bytes": 146477401
+        },
+        {
+          "path": "C:\\$Recycle.Bin\\S-1-5-21-1150391568-4076511721-3238677444-1001\\$RG8ILOO",
+          "bytes": 224138740
+        },
+        {
+          "path": "C:\\$Recycle.Bin\\S-1-5-21-1150391568-4076511721-3238677444-1001\\$RG8ILOO\\desktop_process_archive",
+          "bytes": 180977670
+        },
+        {
+          "path": "C:\\$Recycle.Bin\\S-1-5-21-1150391568-4076511721-3238677444-1001\\$REUS0X9",
+          "bytes": 331366715
+        },
+        {
+          "path": "C:\\$Recycle.Bin\\S-1-5-21-1150391568-4076511721-3238677444-1001\\$REUS0X9\\.venv",
+          "bytes": 204011908
+        },
+        {
+          "path": "C:\\$Recycle.Bin\\S-1-5-21-1150391568-4076511721-3238677444-1001\\$REUS0X9\\.venv\\Lib",
+          "bytes": 203268375
+        },
+        {
+          "path": "C:\\$Recycle.Bin\\S-1-5-21-1150391568-4076511721-3238677444-1001\\$REUS0X9\\.venv\\Lib\\site-packages",
+          "bytes": 203268375
+        },
+        {
+          "path": "C:\\$Recycle.Bin\\S-1-5-21-1150391568-4076511721-3238677444-1001\\$RAI3NL6",
+          "bytes": 174810873
+        },
+        {
+          "path": "C:\\$Recycle.Bin\\S-1-5-21-1150391568-4076511721-3238677444-1001\\$RAI3NL6\\02_source_code",
+          "bytes": 151352730
+        },
+        {
+          "path": "C:\\$Recycle.Bin\\S-1-5-21-1150391568-4076511721-3238677444-1001\\$R5USA16",
+          "bytes": 1593666050
+        },
+        {
+          "path": "C:\\$Recycle.Bin\\S-1-5-21-1150391568-4076511721-3238677444-1001\\$R5USA16\\out",
+          "bytes": 1489415020
+        },
+        {
+          "path": "C:\\$Recycle.Bin\\S-1-5-21-1150391568-4076511721-3238677444-1001\\$R5USA16\\out\\frames",
+          "bytes": 1461963831
+        }
+      ],
+      "largest_files": [
+        [
+          199313367,
+          "C:\\$Recycle.Bin\\S-1-5-21-1150391568-4076511721-3238677444-1001\\$R4B5UKK.mp4",
+          1792216447.1843603
+        ],
+        [
+          170350064,
+          "C:\\$Recycle.Bin\\S-1-5-21-1150391568-4076511721-3238677444-1001\\$REBYMLE.mp4",
+          1794281940.2251158
+        ],
+        [
+          156995747,
+          "C:\\$Recycle.Bin\\S-1-5-21-1150391568-4076511721-3238677444-1001\\$RUZF952.mp4",
+          1794280461.9105532
+        ],
+        [
+          151919972,
+          "C:\\$Recycle.Bin\\S-1-5-21-1150391568-4076511721-3238677444-1001\\$R5LCGLW.mp4",
+          1794280025.7870903
+        ],
+        [
+          135788207,
+          "C:\\$Recycle.Bin\\S-1-5-21-1150391568-4076511721-3238677444-1001\\$RWETLJF.mp4",
+          1794282040.471669
+        ],
+        [
+          115115756,
+          "C:\\$Recycle.Bin\\S-1-5-21-1150391568-4076511721-3238677444-1001\\$R70CHT8.mp4",
+          1794281450.030977
+        ],
+        [
+          114548633,
+          "C:\\$Recycle.Bin\\S-1-5-21-1150391568-4076511721-3238677444-1001\\$RGCD6DD.mp4",
+          1794281079.400136
+        ],
+        [
+          111278124,
+          "C:\\$Recycle.Bin\\S-1-5-21-1150391568-4076511721-3238677444-1001\\$RW1UZ3H.mp4",
+          1794282721.6173327
+        ],
+        [
+          97366108,
+          "C:\\$Recycle.Bin\\S-1-5-21-1150391568-4076511721-3238677444-1001\\$RH54BJB.mp4",
+          1794282520.3407295
+        ],
+        [
+          82076269,
+          "C:\\$Recycle.Bin\\S-1-5-21-1150391568-4076511721-3238677444-1001\\$RWEU279\\media\\videos\\subs\\720p30\\subs.mov",
+          1791273010.3898504
+        ],
+        [
+          55880192,
+          "C:\\$Recycle.Bin\\S-1-5-21-1150391568-4076511721-3238677444-1001\\$REUS0X9\\.venv\\Lib\\site-packages\\manimgx\\_engine.pyd",
+          1792236244.9004343
+        ],
+        [
+          55140521,
+          "C:\\$Recycle.Bin\\S-1-5-21-1150391568-4076511721-3238677444-1001\\$RA7WAIE.mp4",
+          1794280079.3925254
+        ],
+        [
+          52228595,
+          "C:\\$Recycle.Bin\\S-1-5-21-1150391568-4076511721-3238677444-1001\\$RAI3NL6\\02_source_code\\case_005\\source_snapshot\\.git\\objects\\pack\\pack-98cdd4cd92e6d3f4a480dac52229fa99b9770e64.pack",
+          1790828409.0097246
+        ],
+        [
+          52102656,
+          "C:\\$Recycle.Bin\\S-1-5-21-1150391568-4076511721-3238677444-1001\\.002d0000000e9707c5f305d6a694a4b8",
+          1794849682.0
+        ],
+        [
+          49222274,
+          "C:\\$Recycle.Bin\\S-1-5-21-1150391568-4076511721-3238677444-1001\\$REUS0X9\\manimgx\\.git\\objects\\pack\\pack-cc4f61535d14fbf377159192db3477090b632883.pack",
+          1792236175.8568678
+        ],
+        [
+          48890745,
+          "C:\\$Recycle.Bin\\S-1-5-21-1150391568-4076511721-3238677444-1001\\$R38TP20.mp4",
+          1794281245.8806572
+        ],
+        [
+          38494922,
+          "C:\\$Recycle.Bin\\S-1-5-21-1150391568-4076511721-3238677444-1001\\$RUVPKXQ.mp4",
+          1794281341.2003248
+        ],
+        [
+          32682580,
+          "C:\\$Recycle.Bin\\S-1-5-21-1150391568-4076511721-3238677444-1001\\$REUS0X9\\manimgx\\fonts\\manimgx-fonts-cjk\\src\\manimgx_fonts_cjk\\NotoSansCJK-VF.otf.ttc",
+          1792236176.799679
+        ],
+        [
+          32682580,
+          "C:\\$Recycle.Bin\\S-1-5-21-1150391568-4076511721-3238677444-1001\\$REUS0X9\\.venv\\Lib\\site-packages\\manimgx_fonts_cjk\\NotoSansCJK-VF.otf.ttc",
+          1792236243.0255797
+        ],
+        [
+          28086764,
+          "C:\\$Recycle.Bin\\S-1-5-21-1150391568-4076511721-3238677444-1001\\$RGC8IBZ\\literature\\dall-e-3.pdf",
+          1791014267.6019113
+        ],
+        [
+          25484800,
+          "C:\\$Recycle.Bin\\S-1-5-21-1150391568-4076511721-3238677444-1001\\.00490000000d90f7de5adb17c25ed391",
+          1785594925.3686488
+        ],
+        [
+          25484800,
+          "C:\\$Recycle.Bin\\S-1-5-21-1150391568-4076511721-3238677444-1001\\.00240000000d90eede5adb17c25ed391",
+          1785594906.7024271
+        ],
+        [
+          22274872,
+          "C:\\$Recycle.Bin\\S-1-5-21-1150391568-4076511721-3238677444-1001\\$REUS0X9\\.venv\\Lib\\site-packages\\manimgx\\dxcompiler.dll",
+          1792236248.279885
+        ],
+        [
+          21220873,
+          "C:\\$Recycle.Bin\\S-1-5-21-1150391568-4076511721-3238677444-1001\\$RX68W7A.zip",
+          1793092273.4785833
+        ],
+        [
+          20875776,
+          "C:\\$Recycle.Bin\\S-1-5-21-1150391568-4076511721-3238677444-1001\\$RTA7SQ6\\mafs-slope\\node_modules\\@rolldown\\binding-win32-x64-msvc\\rolldown-binding.win32-x64-msvc.node",
+          1788579918.0410137
+        ],
+        [
+          20589056,
+          "C:\\$Recycle.Bin\\S-1-5-21-1150391568-4076511721-3238677444-1001\\$REUS0X9\\.venv\\Lib\\site-packages\\numpy.libs\\libscipy_openblas64_-ed4f167a5330424524f45258e7ca2c8d.dll",
+          1792236236.0147448
+        ],
+        [
+          20478332,
+          "C:\\$Recycle.Bin\\S-1-5-21-1150391568-4076511721-3238677444-1001\\$RG8ILOO\\desktop_process_archive\\曾艺彬-看见未来学会学习-精简版.pptx",
+          1792814016.975284
+        ],
+        [
+          19699713,
+          "C:\\$Recycle.Bin\\S-1-5-21-1150391568-4076511721-3238677444-1001\\$RHCAL6D.pdf",
+          1790556036.7130482
+        ],
+        [
+          18988242,
+          "C:\\$Recycle.Bin\\S-1-5-21-1150391568-4076511721-3238677444-1001\\$ROLB1C1.pptx",
+          1792816895.1277943
+        ],
+        [
+          18714687,
+          "C:\\$Recycle.Bin\\S-1-5-21-1150391568-4076511721-3238677444-1001\\$RQX2JZO.pptx",
+          1792817345.880568
+        ]
+      ],
+      "inaccessible": [
+        [
+          "C:\\$Recycle.Bin\\S-1-5-18",
+          5
+        ]
+      ],
+      "reparse_skipped": 0
+    },
+    {
+      "path": "C:\\ProgramData",
+      "bytes": 3844869505,
+      "files": 24455,
+      "directories": [
+        {
+          "path": "C:\\ProgramData",
+          "bytes": 3844869505
+        },
+        {
+          "path": "C:\\ProgramData\\曾艺彬",
+          "bytes": 339367592
+        },
+        {
+          "path": "C:\\ProgramData\\曾艺彬\\GeoGebra_Calculator",
+          "bytes": 339362326
+        },
+        {
+          "path": "C:\\ProgramData\\曾艺彬\\GeoGebra_Calculator\\app-6.0.783",
+          "bytes": 239247048
+        },
+        {
+          "path": "C:\\ProgramData\\Package Cache",
+          "bytes": 510222014
+        },
+        {
+          "path": "C:\\ProgramData\\Microsoft",
+          "bytes": 612445493
+        },
+        {
+          "path": "C:\\ProgramData\\Microsoft\\Windows Defender",
+          "bytes": 367792435
+        },
+        {
+          "path": "C:\\ProgramData\\Microsoft\\Windows Defender\\Definition Updates",
+          "bytes": 239925328
+        },
+        {
+          "path": "C:\\ProgramData\\Microsoft\\Windows Defender\\Definition Updates\\{0967613F-DBF8-4668-9F84-5E6CDA68CC88}",
+          "bytes": 221709960
+        },
+        {
+          "path": "C:\\ProgramData\\Lenovo",
+          "bytes": 2033817299
+        },
+        {
+          "path": "C:\\ProgramData\\Lenovo\\UserGuide",
+          "bytes": 340846265
+        },
+        {
+          "path": "C:\\ProgramData\\Lenovo\\UserGuide\\UserGuide_html",
+          "bytes": 340846265
+        },
+        {
+          "path": "C:\\ProgramData\\Lenovo\\Udc",
+          "bytes": 223057196
+        },
+        {
+          "path": "C:\\ProgramData\\Lenovo\\Udc\\DB",
+          "bytes": 216592472
+        },
+        {
+          "path": "C:\\ProgramData\\Lenovo\\devicecenter",
+          "bytes": 1020309952
+        },
+        {
+          "path": "C:\\ProgramData\\Lenovo\\devicecenter\\extends",
+          "bytes": 393137155
+        },
+        {
+          "path": "C:\\ProgramData\\Lenovo\\devicecenter\\extends\\modules",
+          "bytes": 358015479
+        },
+        {
+          "path": "C:\\ProgramData\\Lenovo\\devicecenter\\extends\\modules\\desktopmainframe",
+          "bytes": 324772537
+        },
+        {
+          "path": "C:\\ProgramData\\Lenovo\\devicecenter\\cicada",
+          "bytes": 391430160
+        },
+        {
+          "path": "C:\\ProgramData\\Huorong",
+          "bytes": 135663710
+        },
+        {
+          "path": "C:\\ProgramData\\Huorong\\Sysdiag",
+          "bytes": 135663710
+        }
+      ],
+      "largest_files": [
+        [
+          198629640,
+          "C:\\ProgramData\\Lenovo\\devicecenter\\cicada\\FAEC91E5AAC4C43D4FB3E59980963C01.exe",
+          1748414174.2760603
+        ],
+        [
+          192800520,
+          "C:\\ProgramData\\Lenovo\\devicecenter\\cicada\\BBB63A64D8777C9F1CEA15DCEBB0A9CC.exe",
+          1734080969.159519
+        ],
+        [
+          136663976,
+          "C:\\ProgramData\\Microsoft\\Windows Defender\\Definition Updates\\{0967613F-DBF8-4668-9F84-5E6CDA68CC88}\\mpasbase.vdm",
+          1775870849.2009
+        ],
+        [
+          121910624,
+          "C:\\ProgramData\\曾艺彬\\GeoGebra_Calculator\\app-6.0.783\\GeoGebraCalculator.exe",
+          1705545758.4341345
+        ],
+        [
+          120918016,
+          "C:\\ProgramData\\Lenovo\\Udc\\DB\\1118F4A1-5F72-4175-8CCD-36F64DBE5133_ItemEvent.sqlite3",
+          1796359654.6610441
+        ],
+        [
+          98551265,
+          "C:\\ProgramData\\曾艺彬\\GeoGebra_Calculator\\packages\\GeoGebra_Calculator-6.0.783-full.nupkg",
+          1686618104.0
+        ],
+        [
+          82964480,
+          "C:\\ProgramData\\Lenovo\\Udc\\DB\\FBCCBF01-BCB0-41B3-A360-2E8387AF6711_ItemEvent.sqlite3",
+          1796357440.0716095
+        ],
+        [
+          61969864,
+          "C:\\ProgramData\\Microsoft\\Windows Defender\\Definition Updates\\{0967613F-DBF8-4668-9F84-5E6CDA68CC88}\\mpavbase.vdm",
+          1775870866.5771456
+        ],
+        [
+          54881173,
+          "C:\\ProgramData\\Package Cache\\{7D4D186C-70F0-6990-1792-DAA557B1E010}v10.1.26100.7705\\Installers\\78fa3c824c2c48bd4a49ab5969adaaf7.cab",
+          1781532411.689128
+        ],
+        [
+          33554432,
+          "C:\\ProgramData\\Huorong\\Sysdiag\\scenter\\scenter.db",
+          1796269874.3007665
+        ],
+        [
+          32793626,
+          "C:\\ProgramData\\Package Cache\\{2C37C218-88FF-9E58-0151-1AF693535792}v10.1.26100.7705\\Installers\\3e2f7be479e3679d700ce0782e4cc318.cab",
+          1781532413.8251088
+        ],
+        [
+          28758016,
+          "C:\\ProgramData\\Microsoft\\ClickToRun\\ProductReleases\\73DF0CDE-0DF9-48DE-B057-353189B43A6E\\operations.db",
+          1795920869.202134
+        ],
+        [
+          27927506,
+          "C:\\ProgramData\\Package Cache\\{4C150435-9153-456C-C0BE-497D89513B18}v10.1.26100.7705\\Installers\\b82881a61b7477bd4eb5de2cd5037fe2.cab",
+          1781532410.4890537
+        ],
+        [
+          27764279,
+          "C:\\ProgramData\\Package Cache\\{7D4D186C-70F0-6990-1792-DAA557B1E010}v10.1.26100.7705\\Installers\\a1e2a83aa8a71c48c742eeaff6e71928.cab",
+          1781532411.1587756
+        ],
+        [
+          26146004,
+          "C:\\ProgramData\\Package Cache\\{7D4D186C-70F0-6990-1792-DAA557B1E010}v10.1.26100.7705\\Installers\\6ee7bbee8435130a869cf971694fd9e2.cab",
+          1781532411.4525752
+        ],
+        [
+          23588864,
+          "C:\\ProgramData\\Microsoft\\ClickToRun\\ProductReleases\\501EC172-4B3C-4646-AB06-482B580AED33\\operations.db",
+          1796006937.3305316
+        ],
+        [
+          22282240,
+          "C:\\ProgramData\\Lenovo\\LeAppStore\\AEmuCache\\787AA61477C8CF5CF32096A9DBA75B68.tmp",
+          1691646051.7318976
+        ],
+        [
+          22108688,
+          "C:\\ProgramData\\Huorong\\Sysdiag\\Quarantine\\3B386117310AD4D91636DE890C3771852ACC9113",
+          1778342298.8620932
+        ],
+        [
+          20316069,
+          "C:\\ProgramData\\Lenovo\\devicecenter\\extends\\modules\\desktopmainframe\\2.51\\h5\\guid\\guid.mp4",
+          1779251906.0
+        ],
+        [
+          20316069,
+          "C:\\ProgramData\\Lenovo\\devicecenter\\extends\\modules\\desktopmainframe\\2.47\\h5\\guid\\guid.mp4",
+          1763604868.0
+        ],
+        [
+          20316069,
+          "C:\\ProgramData\\Lenovo\\devicecenter\\extends\\modules\\desktopmainframe\\2.44\\h5\\guid\\guid.mp4",
+          1751603786.0
+        ],
+        [
+          20316069,
+          "C:\\ProgramData\\Lenovo\\devicecenter\\extends\\modules\\desktopmainframe\\2.34\\h5\\guid\\guid.mp4",
+          1747739022.0
+        ],
+        [
+          19078824,
+          "C:\\ProgramData\\Lenovo\\SmartEngine\\driverbackup\\Wlan101\\Netwfw10.dat",
+          1658339462.0
+        ],
+        [
+          18797577,
+          "C:\\ProgramData\\Package Cache\\{4C150435-9153-456C-C0BE-497D89513B18}v10.1.26100.7705\\Installers\\68de71e3e2fb9941ee5b7c77500c0508.cab",
+          1781532410.3933122
+        ],
+        [
+          18745734,
+          "C:\\ProgramData\\Package Cache\\{4C150435-9153-456C-C0BE-497D89513B18}v10.1.26100.7705\\Installers\\69661e20556b3ca9456b946c2c881ddd.cab",
+          1781532410.1769383
+        ],
+        [
+          18215368,
+          "C:\\ProgramData\\Microsoft\\Windows Defender\\Definition Updates\\{0967613F-DBF8-4668-9F84-5E6CDA68CC88}\\mpengine.dll",
+          1774898015.0
+        ],
+        [
+          18215368,
+          "C:\\ProgramData\\Microsoft\\Windows Defender\\Definition Updates\\StableEngineEtwLocation\\mpengine_etw.dll",
+          1774898015.0
+        ],
+        [
+          17952592,
+          "C:\\ProgramData\\Microsoft\\VisualStudio\\Packages\\_Instances\\50890bc9\\catalog.json",
+          1781532229.3911648
+        ],
+        [
+          17952592,
+          "C:\\ProgramData\\Microsoft\\VisualStudio\\Packages\\_Channels\\fda3735c\\catalog.json",
+          1781532229.3911648
+        ],
+        [
+          17448464,
+          "C:\\ProgramData\\Huorong\\Sysdiag\\Quarantine\\B0BC49511AD80CED67866EF6E024CD5D0EDE9FC5",
+          1777536285.288436
+        ]
+      ],
+      "inaccessible": [
+        [
+          "C:\\ProgramData\\WindowsHolographicDevices",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Packages",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows Defender\\Support",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows Defender\\Scans",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows Defender\\Quarantine",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows Defender\\Payloads",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows Defender\\Network Inspection System",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows Defender\\LocalCopy",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows Defender\\Features",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows Defender\\DLPCache",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows Defender\\Clean Store",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WindowsApps",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\wfp",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\Temp\\d68f42ce-4a74-4c87-bdcd-9fcc5d933d67",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\Temp\\c8e0d581-dcaf-42a1-8dfd-9d731be26807",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\Temp\\a4d18e34-7562-4dc3-86ec-2a5f3b9dcff9",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\Temp\\987787c5-5304-4c90-b929-97d63d23eaf7",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\Temp\\62394712-3660-4288-9672-d97db597c958",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\Temp\\39ab85e5-1adf-443f-b229-60e4261aad2b",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\Temp\\1968f322-01e8-44ba-83e9-aef0f9d66490",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\Temp\\1104f030-1761-4465-ae90-13c3a91c2dea",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\Temp\\0864eae9-1542-4669-821e-eafb3c6b532f",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\NonCritical_Update;_c6bdc78dd4c764adacd7e068396486dd18d24_00000000_bc66200f-7674-46bb-8ba2-b11b6ecaf051",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\NonCritical_Update;_c6bdc78dd4c764adacd7e068396486dd18d24_00000000_59e56834-cac0-49f2-9eb2-35d24c0767b8",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\NonCritical_Update;_c6bdc78dd4c764adacd7e068396486dd18d24_00000000_4a80de91-273d-48c2-8cc5-636bc67e01d1",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\NonCritical_Update;_c6bdc78dd4c764adacd7e068396486dd18d24_00000000_3d802f9b-a7e6-493a-8a7e-2c6efdfd9365",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\NonCritical_Update;_c6bdc78dd4c764adacd7e068396486dd18d24_00000000_3a403b76-08c0-44c3-a328-7f0740150c4b",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\NonCritical_Update;_c6bdc78dd4c764adacd7e068396486dd18d24_00000000_1cd5a9f6-d6d0-4b21-ac7d-7550dae7db8f",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\NonCritical_Update;_c6bdc78dd4c764adacd7e068396486dd18d24_00000000_0b718a17-c66c-4a98-8e2b-f704e5ca6aaa",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\NonCritical_Update;_3be2b2905cf2a3c9e32228bf2733d5421d4a552_00000000_502cf9b7-de97-46f9-90cf-db2fe006929f",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\NonCritical_Update;ScanForUp_eaaee913e0b8eabcba30ce2d5c314735869b4848_00000000_88485e21-4c41-44d8-8fde-9dc02ca0de4a",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\NonCritical_Update;ScanForUp_ea469925f9dff88b9f19458cd45561def9d2fe_00000000_bbc9b3d7-15bf-4674-851c-edb031b7cb5b",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\NonCritical_Update;ScanForUp_ea469925f9dff88b9f19458cd45561def9d2fe_00000000_4682413b-d177-4793-aa93-6906d70cfe35",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\NonCritical_Update;ScanForUp_c37dd48370ae45ca9f2f59d66256dadc198a78b_00000000_83eb6021-e762-4b73-af23-1440215d0dcc",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\NonCritical_Update;ScanForUp_c37dd48370ae45ca9f2f59d66256dadc198a78b_00000000_6c2758c7-42b6-4d4e-87bf-7dc5a5db41bd",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\NonCritical_Update;ScanForUp_c37dd48370ae45ca9f2f59d66256dadc198a78b_00000000_074c4cc3-48cd-48a1-9019-a71b38b1358b",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\NonCritical_Update;ScanForUp_ad37e38f86b1f7e0ac696533b7f206142b81bf_00000000_cbdd8b4f-cd8e-47a9-b37e-2afc5f224a90",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\NonCritical_Update;ScanForUp_ad37e38f86b1f7e0ac696533b7f206142b81bf_00000000_c680bb65-e95b-4cc5-b3d8-bd0af06d473c",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\NonCritical_Update;ScanForUp_a8f7fdaaa95a0496168a55a4c609f985a920_00000000_dde2865a-4347-48be-878f-7f219a7c67c5",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\NonCritical_Update;ScanForUp_9e6e0fffad592ec457ef1d07fc0f145794e6f3b_00000000_d9805df2-93a8-4b9c-aa7a-6b01ccc29e44",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\NonCritical_Update;ScanForUp_9e6e0fffad592ec457ef1d07fc0f145794e6f3b_00000000_742dc2f8-f995-4473-9006-3bd59a990787",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\NonCritical_Update;ScanForUp_9e6e0fffad592ec457ef1d07fc0f145794e6f3b_00000000_715488f8-5ed9-4928-bdad-293dfce7b0a7",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\NonCritical_Update;ScanForUp_9e6e0fffad592ec457ef1d07fc0f145794e6f3b_00000000_2f5704dc-97c4-41d2-909f-3f8d8977f015",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\NonCritical_Update;ScanForUp_9795808c77b3831fbd2f484155a8fab388d37a5f_00000000_b4be0b49-4dfe-44b6-a5f4-f7751016b9b7",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\NonCritical_Update;ScanForUp_923b5924d7cfba591bf7e84736283246db2188e_00000000_92b56b5e-3547-4568-85de-f68cf968606f",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\NonCritical_Update;ScanForUp_923b5924d7cfba591bf7e84736283246db2188e_00000000_033b03b0-3e89-47c1-901a-963814565ba2",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\NonCritical_Update;ScanForUp_8fddbd221343039cdb7c6090f92038b5f8d5ed_00000000_6f3ede33-6587-46af-af60-4382ed1949cf",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\NonCritical_Update;ScanForUp_6a5b0d288992c7acb90acfd6aaeb8e8baac7a26_00000000_c4c92167-dc77-4fb1-84ed-b6ca3ae2c0a8",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\NonCritical_Update;ScanForUp_64eb125bd3267ef6af07ed36af0b9ded346a143_00000000_a54f1b09-2662-42bb-b1d3-c8eec44c1d3b",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\NonCritical_Update;ScanForUp_6477ae5d46da55f1cfb8584cfde93faea46f6896_00000000_bbb361e7-2b7e-4cb7-a067-c6bb5172e4f4",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\NonCritical_Update;ScanForUp_6477ae5d46da55f1cfb8584cfde93faea46f6896_00000000_88f778ee-8240-4a22-a920-475517aa04b4",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\NonCritical_Update;ScanForUp_540a89a7724fe73749ecfbf567e647b4e0c596_00000000_b046f879-1979-4b4d-a0d0-2560ba03292a",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\NonCritical_Update;ScanForUp_4e4ef32438b1e59e42d831b8feada33f1645c9ef_00000000_1b2dcbb5-25e2-4c7c-beef-7739c48f312a",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\NonCritical_Update;ScanForUp_42ab0f146a7d59340d5f74a1f14316f5c52dcd5_00000000_a2484388-d9d1-4537-bc4f-6dff21fa05bd",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\NonCritical_Update;ScanForUp_3a4cc9a499dd8b4421d9e56ed5ea4bf0a73bcf_00000000_3a30ffbe-a170-4a74-9172-fb38f7ca2657",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\NonCritical_Update;ScanForUp_3a4cc9a499dd8b4421d9e56ed5ea4bf0a73bcf_00000000_151f6374-46ce-4bda-bd47-44f61fb686ea",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\NonCritical_Update;ScanForUp_32a2d9335f69beaea3afb6be522fccca5e719_00000000_ff912291-2317-4028-b1af-afb5ca47dc4c",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\NonCritical_Update;ScanForUp_32a2d9335f69beaea3afb6be522fccca5e719_00000000_61a1c4ec-c6db-4284-a6f2-e10f1fb89f90",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\NonCritical_Update;ScanForUp_2debd44134f5502d417f9e36d91c38f66df82ceb_00000000_5354b07f-06bc-4dc9-b791-8b3c0824e874",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\NonCritical_Update;ScanForUp_2cb358b5743b2f229c689b89ae8b8a948cdf457_00000000_93e9e516-a7ef-4ed7-87b4-ad8ecc227a00",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\NonCritical_Update;ScanForUp_2cb358b5743b2f229c689b89ae8b8a948cdf457_00000000_723c0f95-2414-442e-8d57-1f28f535d479",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\NonCritical_Update;ScanForUp_2c8819a51a985072e917355aba1185fa32b6e63_00000000_148c98c5-d2fe-4b8f-a585-05cfc315837e",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\NonCritical_Update;ScanForUp_1cdecb91fafd6dc95e1bd6dd677ea20ff17e247_00000000_682feb9f-a785-4f21-9517-e2945fbd5e0d",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\NonCritical_Update;ScanForUp_1a3ae56769567f319ea14240fc966f8542c594_00000000_0f1143f2-a25c-4c42-91d1-edd3d73164c2",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\NonCritical_Acquisition;Narr_d688612ce6e5df07d6dee84f89e6d17ca1ad3d_00000000_c9aee8f9-85ef-4568-8892-28b9dd5f456d",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\NonCritical_Acquisition;Narr_d688612ce6e5df07d6dee84f89e6d17ca1ad3d_00000000_7894aaa5-1e5c-44ad-8225-9d18a8eaa325",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\NonCritical_Acquisition;Narr_d688612ce6e5df07d6dee84f89e6d17ca1ad3d_00000000_760fe061-1d28-47f4-9c88-8ecdb1bc4056",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\NonCritical_Acquisition;Narr_d688612ce6e5df07d6dee84f89e6d17ca1ad3d_00000000_2a6cab2c-69fe-4680-9194-9e2beb4dee7e",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\NonCritical_Acquisition;Narr_b1db579b2371b4fd83cd37e2de4cf7cd7b77e23_00000000_cab_15e44c08-84d9-466f-945f-5612a4a65dd7",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\NonCritical_Acquisition;Narr_b1db579b2371b4fd83cd37e2de4cf7cd7b77e23_00000000_299ec8c3-f237-480b-b513-885937527a4a",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\NonCritical_Acquisition;Narr_4989c56ae917c5ede4b3b97c7de90821f12b482_00000000_cab_f2cd1abc-cd5f-46fb-b7ea-0680f3e47ac7",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\NonCritical_Acquisition;Narr_4989c56ae917c5ede4b3b97c7de90821f12b482_00000000_331d2304-5ba4-4b51-aca6-a9b3da606a43",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\NonCritical_Acquisition;Narr_3b42f4fcfcecb3dd9dc2d28b7e6030b35d723f22_00000000_6571b7a4-9a5b-4ef9-9ba3-d6c67ee23005",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\NonCritical_10.0.22621.3527_ea2b8caf523417589c6586b934ea7e68cee0772e_00000000_df40d144-3614-4a94-8ba7-44acde84a892",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\NonCritical_10.0.22621.3527_692f1b8ff0396d18e1d3a39460482ac9b273f695_00000000_81a4e980-28f9-46ca-8652-6ed3a4696cab",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\NonCritical_10.0.22621.3527_3eae65f6c68c139f85ebe38292e52a43e4f86d0_00000000_6bb24210-aa25-452c-a970-d4443facdd24",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\NonCritical_0_9b8c163c34a1417c6c6ee8e1442f31b6dc52b88_00000000_cab_eda1c8fd-9cfc-48fd-bdeb-95fb10a3c78a",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\Kernel_15f_c4464f7b9d56336a899a40e9d5e2c8173ebab9_00000000_cab_08067806-b4fc-45b7-b910-420016901308",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\AppHang_windows.immersiv_2f1d52c64bd78bea0b79c8174ab79adf67f718_06ae74d7_7f08f46a-71bb-49e1-84cc-c04061e0e1fe",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\AppCrash_svchost.exe_Winm_ffdaa57f418ff3958c736ddd087716d3a61d1_0b6fd34d_eea17c61-5407-44b6-9d0b-d39cc75e83a8",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\AppCrash_svchost.exe_Winm_ffdaa57f418ff3958c736ddd087716d3a61d1_0b6fd34d_df10a17b-ae25-4908-9cc4-0e7758b75b60",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\AppCrash_svchost.exe_Winm_ffdaa57f418ff3958c736ddd087716d3a61d1_0b6fd34d_a7e11ddc-0632-42e6-a5a8-bcc1ee18f15d",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\AppCrash_svchost.exe_Winm_ffdaa57f418ff3958c736ddd087716d3a61d1_0b6fd34d_2f0dcf82-46f0-484f-abd8-d81e8ab64c28",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\AppCrash_svchost.exe_Winm_ff6a50f4862626decd24e1d0ea3f8ab62ace3c13_0b6fd34d_78bc0ef6-9b0e-4fc2-9195-43dad682351e",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\AppCrash_svchost.exe_Winm_fe551421e7628aeb57276513341cfe1ad0ac14ae_0b6fd34d_7c45f7bb-00d7-421f-aae3-880ebdc4db1c",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\AppCrash_svchost.exe_Winm_f7746bb360afaa1031e9b0c85381c2fffbb6af2e_0b6fd34d_7d825fb6-e1b6-4314-b003-1d2509ecf640",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\AppCrash_svchost.exe_Winm_f5382b6b904999c6fac719dde66bce3d8478fea_0b6fd34d_755e3c5a-f89a-4400-8f22-40c55fa0248c",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\AppCrash_svchost.exe_Winm_f5382b6b904999c6fac719dde66bce3d8478fea_0b6fd34d_67be4591-6a4b-40ba-a405-d07e018eb912",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\AppCrash_svchost.exe_Winm_f5382b6b904999c6fac719dde66bce3d8478fea_0b6fd34d_115de967-6d6a-4bff-b015-bb402b031ad7",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\AppCrash_svchost.exe_Winm_f49e7ad32138ea2c2206b315cda79aa82981ceb_0b6fd34d_be115802-ee30-4ba1-840e-10fc47c57cc3",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\AppCrash_svchost.exe_Winm_f49e7ad32138ea2c2206b315cda79aa82981ceb_0b6fd34d_37e90abc-3a29-4a28-9cfc-cd8c04e8956f",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\AppCrash_svchost.exe_Winm_f49ca92a72e992dcd43f2189582a75086f4ba2d_0b6fd34d_f67f714e-56da-4ce4-9a79-cf18e6fca43d",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\AppCrash_svchost.exe_Winm_f49ca92a72e992dcd43f2189582a75086f4ba2d_0b6fd34d_a61c0cf3-50c9-4202-9661-9f9ed00d409e",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\AppCrash_svchost.exe_Winm_f44611f4558442e8ff8aef28188672bc8615dfa6_0b6fd34d_65e247a4-57a3-4c43-a25d-6833f10cc9e7",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\AppCrash_svchost.exe_Winm_f44611f4558442e8ff8aef28188672bc8615dfa6_0b6fd34d_5a96a7df-7110-4b14-b2da-b77cda7bf112",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\AppCrash_svchost.exe_Winm_f41fc1d5232447a02f0479fa1f65ba5bac49185_0b6fd34d_b8fd4c92-1e38-4d76-903a-7d784819fee1",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\AppCrash_svchost.exe_Winm_f41fc1d5232447a02f0479fa1f65ba5bac49185_0b6fd34d_7ff3367e-5c54-49a5-8f1b-7f9d9b691383",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\AppCrash_svchost.exe_Winm_f30e169eaf39bb598357c7f1363abf790b1f8_0b6fd34d_b0fbf9aa-2488-4288-b0ef-e5c3a39475e0",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\AppCrash_svchost.exe_Winm_f2f8e084c550c1de241bdceab39feddf4bd2f310_0b6fd34d_e30cf0ae-04a7-4a67-985d-71a765cec7b5",
+          5
+        ],
+        [
+          "C:\\ProgramData\\Microsoft\\Windows\\WER\\ReportArchive\\AppCrash_svchost.exe_Winm_f2f8e084c550c1de241bdceab39feddf4bd2f310_0b6fd34d_010c0dca-4d57-4444-bebe-a73ccfbefebe",
+          5
+        ]
+      ],
+      "reparse_skipped": 12
+    },
+    {
+      "path": "C:\\projects",
+      "bytes": 603032854,
+      "files": 8488,
+      "directories": [
+        {
+          "path": "C:\\projects",
+          "bytes": 603032854
+        },
+        {
+          "path": "C:\\projects\\w64devkit",
+          "bytes": 603032854
+        },
+        {
+          "path": "C:\\projects\\w64devkit\\w64devkit",
+          "bytes": 603032854
+        },
+        {
+          "path": "C:\\projects\\w64devkit\\w64devkit\\lib",
+          "bytes": 179369760
+        },
+        {
+          "path": "C:\\projects\\w64devkit\\w64devkit\\bin",
+          "bytes": 160552687
+        }
+      ],
+      "largest_files": [
+        [
+          41011864,
+          "C:\\projects\\w64devkit\\w64devkit\\libexec\\gcc\\x86_64-w64-mingw32\\16.1.0\\cc1plus.exe",
+          1785631522.9286695
+        ],
+        [
+          39363224,
+          "C:\\projects\\w64devkit\\w64devkit\\libexec\\gcc\\x86_64-w64-mingw32\\16.1.0\\f951.exe",
+          1785631522.9286695
+        ],
+        [
+          38491800,
+          "C:\\projects\\w64devkit\\w64devkit\\libexec\\gcc\\x86_64-w64-mingw32\\16.1.0\\cc1.exe",
+          1785631522.9286695
+        ],
+        [
+          21824664,
+          "C:\\projects\\w64devkit\\w64devkit\\bin\\ctest.exe",
+          1785631522.9286695
+        ],
+        [
+          20683920,
+          "C:\\projects\\w64devkit\\w64devkit\\bin\\cpack.exe",
+          1785631522.9286695
+        ],
+        [
+          20197016,
+          "C:\\projects\\w64devkit\\w64devkit\\bin\\cmake.exe",
+          1785631522.9286695
+        ],
+        [
+          19844248,
+          "C:\\projects\\w64devkit\\w64devkit\\bin\\ccmake.exe",
+          1785631522.9286695
+        ],
+        [
+          11572888,
+          "C:\\projects\\w64devkit\\w64devkit\\bin\\gdb.exe",
+          1785631522.9286695
+        ],
+        [
+          8246412,
+          "C:\\projects\\w64devkit\\w64devkit\\lib\\libonecoreuap_apiset.a",
+          1785631522.9286695
+        ],
+        [
+          8149848,
+          "C:\\projects\\w64devkit\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.1.0\\libstdc++.a",
+          1785631522.9286695
+        ],
+        [
+          6932112,
+          "C:\\projects\\w64devkit\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.1.0\\libgcc.a",
+          1785631522.9286695
+        ],
+        [
+          6894948,
+          "C:\\projects\\w64devkit\\w64devkit\\lib\\libonecore.a",
+          1785631522.9286695
+        ],
+        [
+          6847802,
+          "C:\\projects\\w64devkit\\w64devkit\\include\\mshtml.h",
+          1785631522.9286695
+        ],
+        [
+          6299010,
+          "C:\\projects\\w64devkit\\w64devkit\\lib\\libwindowscoreheadless_apiset.a",
+          1785631522.9286695
+        ],
+        [
+          6108820,
+          "C:\\projects\\w64devkit\\w64devkit\\lib\\libnanosrv.a",
+          1785631522.9286695
+        ],
+        [
+          5943420,
+          "C:\\projects\\w64devkit\\w64devkit\\lib\\gcc\\x86_64-w64-mingw32\\16.1.0\\libgfortran.a",
+          1785631522.9286695
+        ],
+        [
+          5487144,
+          "C:\\projects\\w64devkit\\w64devkit\\include\\mshtml.idl",
+          1785631522.9286695
+        ],
+        [
+          5193624,
+          "C:\\projects\\w64devkit\\w64devkit\\lib\\libonecore_apiset.a",
+          1785631522.9286695
+        ],
+        [
+          4300356,
+          "C:\\projects\\w64devkit\\w64devkit\\lib\\libwindowsapp.a",
+          1785631522.9286695
+        ],
+        [
+          4281286,
+          "C:\\projects\\w64devkit\\w64devkit\\lib\\libmincore.a",
+          1785631522.9286695
+        ],
+        [
+          4101478,
+          "C:\\projects\\w64devkit\\w64devkit\\lib\\libwsmsvc.a",
+          1785631522.9286695
+        ],
+        [
+          3696280,
+          "C:\\projects\\w64devkit\\w64devkit\\bin\\cmcldeps.exe",
+          1785631522.9286695
+        ],
+        [
+          3695256,
+          "C:\\projects\\w64devkit\\w64devkit\\share\\vim\\vim64.dll",
+          1785631522.9286695
+        ],
+        [
+          3655320,
+          "C:\\projects\\w64devkit\\w64devkit\\bin\\ccache.exe",
+          1785631522.9286695
+        ],
+        [
+          2667160,
+          "C:\\projects\\w64devkit\\w64devkit\\bin\\objdump.exe",
+          1785631522.9286695
+        ],
+        [
+          2444440,
+          "C:\\projects\\w64devkit\\w64devkit\\bin\\x86_64-w64-mingw32-c++.exe",
+          1785631522.9286695
+        ],
+        [
+          2444440,
+          "C:\\projects\\w64devkit\\w64devkit\\bin\\g++.exe",
+          1785631522.9286695
+        ],
+        [
+          2443416,
+          "C:\\projects\\w64devkit\\w64devkit\\bin\\gfortran.exe",
+          1785631522.9286695
+        ],
+        [
+          2441880,
+          "C:\\projects\\w64devkit\\w64devkit\\bin\\cpp.exe",
+          1785631522.9286695
+        ],
+        [
+          2440344,
+          "C:\\projects\\w64devkit\\w64devkit\\bin\\gcc.exe",
+          1785631522.9286695
+        ]
+      ],
+      "inaccessible": [],
+      "reparse_skipped": 0
+    },
+    {
+      "path": "C:\\tmp",
+      "bytes": 121232668,
+      "files": 1062,
+      "directories": [],
+      "largest_files": [
+        [
+          63340544,
+          "C:\\tmp\\cc_History",
+          1795017920.0140421
+        ],
+        [
+          6929725,
+          "C:\\tmp\\resume-skills-install\\.git\\objects\\pack\\pack-40fa32e188ba4b5a3648a7998e9ada3c28c9ded6.pack",
+          1786492544.548502
+        ],
+        [
+          2647903,
+          "C:\\tmp\\f1.html",
+          1793604801.393061
+        ],
+        [
+          2212070,
+          "C:\\tmp\\upl\\04.pdf",
+          1789894529.2347581
+        ],
+        [
+          1912455,
+          "C:\\tmp\\resume-skills-install\\skills\\resume-master\\assets\\template_refs\\pdf\\极客风尚.pdf",
+          1786492544.7373693
+        ],
+        [
+          1872358,
+          "C:\\tmp\\resume-skills-install\\skills\\resume-master\\assets\\template_refs\\pdf\\极简纯白.pdf",
+          1786492544.74689
+        ],
+        [
+          1866951,
+          "C:\\tmp\\resume-skills-install\\skills\\resume-master\\assets\\template_refs\\pdf\\沉稳双栏.pdf",
+          1786492544.7555726
+        ],
+        [
+          1786283,
+          "C:\\tmp\\ol-stab\\records.jsonl",
+          1790337097.8940392
+        ],
+        [
+          1766122,
+          "C:\\tmp\\manimcat-agent-refactor\\task11c4-build-20261003002526\\assets\\index-BD9gfokE.js",
+          1790987131.4680974
+        ],
+        [
+          1441246,
+          "C:\\tmp\\resume-skills-install\\skills\\resume-master\\assets\\template_refs\\pdf\\典雅酒红.pdf",
+          1786492544.7208788
+        ],
+        [
+          1433497,
+          "C:\\tmp\\resume-skills-install\\skills\\resume-master\\assets\\template_refs\\pdf\\清新蓝灰.pdf",
+          1786492544.7555726
+        ],
+        [
+          1239552,
+          "C:\\tmp\\hough_work\\frame_297.png",
+          1786270442.6969724
+        ],
+        [
+          1155913,
+          "C:\\tmp\\hough_work\\lines_result.png",
+          1786270442.7195897
+        ],
+        [
+          1127354,
+          "C:\\tmp\\sp_2.png",
+          1795510202.7656126
+        ],
+        [
+          1068260,
+          "C:\\tmp\\sp_4.png",
+          1795510202.9524567
+        ],
+        [
+          925189,
+          "C:\\tmp\\sp_3.png",
+          1795510202.8569443
+        ],
+        [
+          883486,
+          "C:\\tmp\\sp_1.png",
+          1795510202.6691298
+        ],
+        [
+          851968,
+          "C:\\tmp\\cc_Web_Data",
+          1795017920.0180216
+        ],
+        [
+          810644,
+          "C:\\tmp\\aistudio-headless-20260815.tar.gz",
+          1786765822.7589314
+        ],
+        [
+          787242,
+          "C:\\tmp\\sp_5.png",
+          1795510203.0401697
+        ],
+        [
+          747367,
+          "C:\\tmp\\resume-image-001.png",
+          1787918399.7941957
+        ],
+        [
+          716574,
+          "C:\\tmp\\resume-skills-install\\skills\\resume-master\\assets\\template_refs\\images\\沉稳双栏.png",
+          1786492544.7043781
+        ],
+        [
+          682974,
+          "C:\\tmp\\sp_0.png",
+          1795510202.580096
+        ],
+        [
+          681951,
+          "C:\\tmp\\resume-skills-install\\skills\\resume-master\\assets\\template_refs\\images\\典雅酒红.png",
+          1786492544.6887033
+        ],
+        [
+          649952,
+          "C:\\tmp\\resume-skills-install\\skills\\resume-master\\assets\\template_refs\\images\\清新蓝灰.png",
+          1786492544.7208788
+        ],
+        [
+          639775,
+          "C:\\tmp\\resume-skills-install\\skills\\resume-master\\assets\\template_refs\\images\\极简纯白.png",
+          1786492544.7043781
+        ],
+        [
+          633986,
+          "C:\\tmp\\resume-skills-install\\skills\\resume-master\\assets\\template_refs\\images\\极客风尚.png",
+          1786492544.6887033
+        ],
+        [
+          630641,
+          "C:\\tmp\\manimcat-agent-refactor\\task11c4-logs\\phaseA2-test-frontend.log",
+          1790986970.9961958
+        ],
+        [
+          524656,
+          "C:\\tmp\\resume-edge-profile\\Default\\Cache\\Cache_Data\\index",
+          1787916126.0717144
+        ],
+        [
+          524289,
+          "C:\\tmp\\art1.html",
+          1793605372.0109377
+        ]
+      ],
+      "inaccessible": [],
+      "reparse_skipped": 0
+    },
+    {
+      "path": "C:\\temp",
+      "bytes": 109357048,
+      "files": 273,
+      "directories": [],
+      "largest_files": [
+        [
+          1834217,
+          "C:\\temp\\xie_research\\pdf_pages\\page_001.png",
+          1784439756.5742178
+        ],
+        [
+          1441989,
+          "C:\\temp\\xie_research\\pdf_pages\\page_011.png",
+          1784439916.6571176
+        ],
+        [
+          1397955,
+          "C:\\temp\\xie_research\\pdf_pages\\page_005.png",
+          1784439852.804175
+        ],
+        [
+          1345354,
+          "C:\\temp\\xie_research\\pdf_pages\\page_006.png",
+          1784439852.9579034
+        ],
+        [
+          1245895,
+          "C:\\temp\\cathead.png",
+          1784302452.9585238
+        ],
+        [
+          1194525,
+          "C:\\temp\\xie_research\\pdf_pages\\page_008.png",
+          1784439853.2456791
+        ],
+        [
+          1189050,
+          "C:\\temp\\xie_research\\pdf_pages\\page_009.png",
+          1784439853.3826857
+        ],
+        [
+          1120606,
+          "C:\\temp\\xie_research\\pdf_pages\\page_164.png",
+          1784441473.3010714
+        ],
+        [
+          1087682,
+          "C:\\temp\\xie_research\\pdf_pages\\page_010.png",
+          1784439853.521338
+        ],
+        [
+          1011599,
+          "C:\\temp\\xie_research\\pdf_pages\\page_004.png",
+          1784439852.6608963
+        ],
+        [
+          981110,
+          "C:\\temp\\xie_research\\pdf_pages\\page_165.png",
+          1784441473.4945414
+        ],
+        [
+          927682,
+          "C:\\temp\\xie_research\\pdf_pages\\page_002.png",
+          1784439756.7397425
+        ],
+        [
+          919117,
+          "C:\\temp\\xie_research\\pdf_pages\\page_166.png",
+          1784441473.6558723
+        ],
+        [
+          812883,
+          "C:\\temp\\xie_research\\pdf_pages\\page_052.png",
+          1784440390.9520233
+        ],
+        [
+          795540,
+          "C:\\temp\\xie_research\\pdf_pages\\page_168.png",
+          1784441473.9490838
+        ],
+        [
+          794524,
+          "C:\\temp\\xie_research\\pdf_pages\\page_107.png",
+          1784440397.6452394
+        ],
+        [
+          792218,
+          "C:\\temp\\xie_research\\pdf_pages\\page_167.png",
+          1784441473.7994823
+        ],
+        [
+          786500,
+          "C:\\temp\\xie_research\\pdf_pages\\page_056.png",
+          1784440391.480337
+        ],
+        [
+          777938,
+          "C:\\temp\\xie_research\\pdf_pages\\page_156.png",
+          1784441472.2907553
+        ],
+        [
+          767262,
+          "C:\\temp\\xie_research\\pdf_pages\\page_170.png",
+          1784441474.2294683
+        ],
+        [
+          766798,
+          "C:\\temp\\xie_research\\pdf_pages\\page_169.png",
+          1784441474.0739398
+        ],
+        [
+          763430,
+          "C:\\temp\\xie_research\\pdf_pages\\page_007.png",
+          1784439853.0790226
+        ],
+        [
+          743785,
+          "C:\\temp\\xie_research\\pdf_pages\\page_066.png",
+          1784440392.716907
+        ],
+        [
+          733350,
+          "C:\\temp\\xie_research\\pdf_pages\\page_163.png",
+          1784441473.1050768
+        ],
+        [
+          724820,
+          "C:\\temp\\xie_research\\pdf_pages\\page_053.png",
+          1784440391.0889654
+        ],
+        [
+          719086,
+          "C:\\temp\\xie_research\\pdf_pages\\page_051.png",
+          1784440390.8052282
+        ],
+        [
+          711952,
+          "C:\\temp\\xie_research\\pdf_pages\\page_162.png",
+          1784441472.9713962
+        ],
+        [
+          702323,
+          "C:\\temp\\xie_research\\pdf_pages\\page_078.png",
+          1784440394.2217507
+        ],
+        [
+          698880,
+          "C:\\temp\\xie_research\\pdf_pages\\page_075.png",
+          1784440393.8493476
+        ],
+        [
+          698406,
+          "C:\\temp\\xie_research\\pdf_pages\\page_070.png",
+          1784440393.226537
+        ]
+      ],
+      "inaccessible": [],
+      "reparse_skipped": 0
+    },
+    {
+      "path": "C:\\gradle-8.13",
+      "bytes": 93373037,
+      "files": 312,
+      "directories": [],
+      "largest_files": [
+        [
+          8324412,
+          "C:\\gradle-8.13\\lib\\plugins\\bcprov-jdk18on-1.78.1.jar",
+          1740832316.1998293
+        ],
+        [
+          8053888,
+          "C:\\gradle-8.13\\lib\\groovy-3.0.22.jar",
+          1740832313.5274026
+        ],
+        [
+          3217803,
+          "C:\\gradle-8.13\\lib\\plugins\\gradle-dependency-management-8.13.jar",
+          1740832315.8064692
+        ],
+        [
+          3085805,
+          "C:\\gradle-8.13\\lib\\gradle-core-8.13.jar",
+          1740832312.2860966
+        ],
+        [
+          3064567,
+          "C:\\gradle-8.13\\lib\\kotlin-reflect-2.0.21.jar",
+          1740832314.203644
+        ],
+        [
+          3041591,
+          "C:\\gradle-8.13\\lib\\guava-32.1.2-jre.jar",
+          1740832313.291781
+        ],
+        [
+          2849142,
+          "C:\\gradle-8.13\\lib\\plugins\\org.eclipse.jgit-5.13.3.202401111512-r.jar",
+          1740832316.5298004
+        ],
+        [
+          2304360,
+          "C:\\gradle-8.13\\lib\\ant-1.10.15.jar",
+          1740832312.5370739
+        ],
+        [
+          1808861,
+          "C:\\gradle-8.13\\lib\\fastutil-8.5.2-min.jar",
+          1740832313.1658926
+        ],
+        [
+          1747660,
+          "C:\\gradle-8.13\\lib\\kotlin-stdlib-2.0.21.jar",
+          1740832314.266041
+        ],
+        [
+          1637611,
+          "C:\\gradle-8.13\\lib\\jackson-databind-2.16.1.jar",
+          1740832313.652948
+        ],
+        [
+          1602167,
+          "C:\\gradle-8.13\\lib\\gradle-kotlin-dsl-8.13.jar",
+          1740832312.0200791
+        ],
+        [
+          1576626,
+          "C:\\gradle-8.13\\lib\\groovy-console-3.0.22.jar",
+          1740832313.3231504
+        ],
+        [
+          1476653,
+          "C:\\gradle-8.13\\lib\\kotlinx-coroutines-core-jvm-1.6.4.jar",
+          1740832314.8163354
+        ],
+        [
+          1433862,
+          "C:\\gradle-8.13\\lib\\gradle-fileevents-0.2.7.jar",
+          1740832313.1835637
+        ],
+        [
+          1420782,
+          "C:\\gradle-8.13\\lib\\gradle-declarative-dsl-core-8.13.jar",
+          1740832313.7473395
+        ],
+        [
+          1405631,
+          "C:\\gradle-8.13\\lib\\plugins\\ivy-2.5.2.jar",
+          1740832316.4042902
+        ],
+        [
+          1403561,
+          "C:\\gradle-8.13\\lib\\gradle-model-core-8.13.jar",
+          1740832312.3959167
+        ],
+        [
+          1279139,
+          "C:\\gradle-8.13\\lib\\plugins\\aws-java-sdk-s3-1.12.780.jar",
+          1740832316.0420854
+        ],
+        [
+          1204022,
+          "C:\\gradle-8.13\\lib\\javaparser-core-3.17.0.jar",
+          1740832314.596343
+        ],
+        [
+          1100668,
+          "C:\\gradle-8.13\\lib\\plugins\\gradle-configuration-cache-8.13.jar",
+          1740832315.602043
+        ],
+        [
+          1079377,
+          "C:\\gradle-8.13\\lib\\commons-compress-1.26.1.jar",
+          1740832312.929825
+        ],
+        [
+          1062195,
+          "C:\\gradle-8.13\\lib\\kotlinx-metadata-jvm-0.5.0.jar",
+          1740832314.7688408
+        ],
+        [
+          1059551,
+          "C:\\gradle-8.13\\lib\\plugins\\aws-java-sdk-core-1.12.780.jar",
+          1740832316.1060863
+        ],
+        [
+          923338,
+          "C:\\gradle-8.13\\lib\\plugins\\sshd-core-2.12.1.jar",
+          1740832316.466807
+        ],
+        [
+          920205,
+          "C:\\gradle-8.13\\lib\\plugins\\sshd-common-2.12.1.jar",
+          1740832316.4984953
+        ],
+        [
+          785639,
+          "C:\\gradle-8.13\\lib\\httpclient-4.5.14.jar",
+          1740832312.9454489
+        ],
+        [
+          760919,
+          "C:\\gradle-8.13\\lib\\plugins\\aws-java-sdk-kms-1.12.780.jar",
+          1740832316.0577245
+        ],
+        [
+          716796,
+          "C:\\gradle-8.13\\lib\\plugins\\gradle-core-serialization-codecs-8.13.jar",
+          1740832315.617684
+        ],
+        [
+          705135,
+          "C:\\gradle-8.13\\lib\\plugins\\bcutil-jdk18on-1.78.1.jar",
+          1740832316.1369429
+        ]
+      ],
+      "inaccessible": [],
+      "reparse_skipped": 0
+    },
+    {
+      "path": "C:\\outputs",
+      "bytes": 37618762,
+      "files": 97,
+      "directories": [],
+      "largest_files": [
+        [
+          1985091,
+          "C:\\outputs\\manual-20261010班会-presentations\\source-media\\unz\\ppt\\media\\image5.png",
+          315504000.0
+        ],
+        [
+          1916686,
+          "C:\\outputs\\manual-20261010班会-presentations\\source-media\\unz\\ppt\\media\\image6.png",
+          315504000.0
+        ],
+        [
+          1804652,
+          "C:\\outputs\\manual-20261010班会-presentations\\source-media\\unz\\ppt\\media\\image4.png",
+          315504000.0
+        ],
+        [
+          1726836,
+          "C:\\outputs\\manual-20261010班会-presentations\\source-media\\unz\\ppt\\media\\image14.png",
+          315504000.0
+        ],
+        [
+          1618255,
+          "C:\\outputs\\manual-20261010班会-presentations\\source-media\\unz\\ppt\\media\\image15.png",
+          315504000.0
+        ],
+        [
+          1550207,
+          "C:\\outputs\\manual-20261010班会-presentations\\source-media\\unz\\ppt\\media\\image1.png",
+          315504000.0
+        ],
+        [
+          1511307,
+          "C:\\outputs\\manual-20261010班会-presentations\\source-render\\slide-06.png",
+          1791629900.8426654
+        ],
+        [
+          1507817,
+          "C:\\outputs\\manual-20261010班会-presentations\\source-media\\unz\\ppt\\media\\image9.png",
+          315504000.0
+        ],
+        [
+          1496404,
+          "C:\\outputs\\manual-20261010班会-presentations\\source-render\\slide-05.png",
+          1791629900.6850257
+        ],
+        [
+          1482249,
+          "C:\\outputs\\manual-20261010班会-presentations\\source-media\\unz\\ppt\\media\\image13.png",
+          315504000.0
+        ],
+        [
+          1452551,
+          "C:\\outputs\\manual-20261010班会-presentations\\source-media\\unz\\ppt\\media\\image8.png",
+          315504000.0
+        ],
+        [
+          1417775,
+          "C:\\outputs\\manual-20261010班会-presentations\\source-media\\unz\\ppt\\media\\image10.png",
+          315504000.0
+        ],
+        [
+          1413121,
+          "C:\\outputs\\manual-20261010班会-presentations\\source-render\\slide-04.png",
+          1791629900.5242014
+        ],
+        [
+          1360645,
+          "C:\\outputs\\manual-20261010班会-presentations\\source-media\\unz\\ppt\\media\\image12.png",
+          315504000.0
+        ],
+        [
+          1296954,
+          "C:\\outputs\\manual-20261010班会-presentations\\source-media\\unz\\ppt\\media\\image2.png",
+          315504000.0
+        ],
+        [
+          1207760,
+          "C:\\outputs\\manual-20261010班会-presentations\\source-render\\slide-14.png",
+          1791629901.8677523
+        ],
+        [
+          1170553,
+          "C:\\outputs\\manual-20261010班会-presentations\\source-render\\slide-08.png",
+          1791629901.0877154
+        ],
+        [
+          1108000,
+          "C:\\outputs\\manual-20261010班会-presentations\\source-media\\unz\\ppt\\media\\image3.png",
+          315504000.0
+        ],
+        [
+          1091831,
+          "C:\\outputs\\manual-20261010班会-presentations\\source-media\\unz\\ppt\\media\\image7.png",
+          315504000.0
+        ],
+        [
+          1089040,
+          "C:\\outputs\\manual-20261010班会-presentations\\source-media\\unz\\ppt\\media\\image11.png",
+          315504000.0
+        ],
+        [
+          972961,
+          "C:\\outputs\\manual-20261010班会-presentations\\source-render\\slide-15.png",
+          1791629901.9891374
+        ],
+        [
+          939364,
+          "C:\\outputs\\manual-20261010班会-presentations\\source-render\\slide-01.png",
+          1791629900.1330698
+        ],
+        [
+          933878,
+          "C:\\outputs\\manual-20261010班会-presentations\\source-render\\slide-13.png",
+          1791629901.7375898
+        ],
+        [
+          897008,
+          "C:\\outputs\\manual-20261010班会-presentations\\source-render\\slide-10.png",
+          1791629901.3517013
+        ],
+        [
+          880345,
+          "C:\\outputs\\manual-20261010班会-presentations\\source-render\\slide-09.png",
+          1791629901.2152684
+        ],
+        [
+          855581,
+          "C:\\outputs\\manual-20261010班会-presentations\\source-render\\slide-12.png",
+          1791629901.612116
+        ],
+        [
+          827361,
+          "C:\\outputs\\manual-20261010班会-presentations\\source-render\\slide-02.png",
+          1791629900.257539
+        ],
+        [
+          714175,
+          "C:\\outputs\\manual-20261010班会-presentations\\source-render\\slide-03.png",
+          1791629900.3810518
+        ],
+        [
+          633652,
+          "C:\\outputs\\manual-20261010班会-presentations\\source-render\\slide-11.png",
+          1791629901.4747968
+        ],
+        [
+          607333,
+          "C:\\outputs\\manual-20261010班会-presentations\\source-render\\slide-07.png",
+          1791629900.957599
+        ]
+      ],
+      "inaccessible": [],
+      "reparse_skipped": 0
+    },
+    {
+      "path": "C:\\libjpeg-turbo64",
+      "bytes": 7156545,
+      "files": 40,
+      "directories": [],
+      "largest_files": [
+        [
+          1959486,
+          "C:\\libjpeg-turbo64\\lib\\turbojpeg-static.lib",
+          1782842692.0
+        ],
+        [
+          1311164,
+          "C:\\libjpeg-turbo64\\lib\\jpeg-static.lib",
+          1782842692.0
+        ],
+        [
+          1244672,
+          "C:\\libjpeg-turbo64\\bin\\turbojpeg.dll",
+          1782842692.0
+        ],
+        [
+          738304,
+          "C:\\libjpeg-turbo64\\bin\\jpeg62.dll",
+          1782842690.0
+        ],
+        [
+          248832,
+          "C:\\libjpeg-turbo64\\bin\\tjbench.exe",
+          1782842692.0
+        ],
+        [
+          202240,
+          "C:\\libjpeg-turbo64\\bin\\rdjpgcom.exe",
+          1782842692.0
+        ],
+        [
+          185856,
+          "C:\\libjpeg-turbo64\\bin\\cjpeg.exe",
+          1782842692.0
+        ],
+        [
+          181722,
+          "C:\\libjpeg-turbo64\\doc\\libjpeg.txt",
+          1782840342.0
+        ],
+        [
+          166912,
+          "C:\\libjpeg-turbo64\\bin\\wrjpgcom.exe",
+          1782842692.0
+        ],
+        [
+          152064,
+          "C:\\libjpeg-turbo64\\bin\\djpeg.exe",
+          1782842692.0
+        ],
+        [
+          127813,
+          "C:\\libjpeg-turbo64\\include\\turbojpeg.h",
+          1782840342.0
+        ],
+        [
+          70297,
+          "C:\\libjpeg-turbo64\\classes\\turbojpeg-jna.jar",
+          1782842692.0
+        ],
+        [
+          58880,
+          "C:\\libjpeg-turbo64\\bin\\jpegtran.exe",
+          1782842692.0
+        ],
+        [
+          57017,
+          "C:\\libjpeg-turbo64\\include\\jpeglib.h",
+          1782840342.0
+        ],
+        [
+          54384,
+          "C:\\libjpeg-turbo64\\doc\\structure.txt",
+          1782840342.0
+        ],
+        [
+          51403,
+          "C:\\libjpeg-turbo64\\doc\\usage.txt",
+          1782840342.0
+        ],
+        [
+          47435,
+          "C:\\libjpeg-turbo64\\uninstall_3.2.0.exe",
+          1789635035.309831
+        ],
+        [
+          40209,
+          "C:\\libjpeg-turbo64\\doc\\jna\\TJ.java",
+          1782840342.0
+        ],
+        [
+          30306,
+          "C:\\libjpeg-turbo64\\lib\\jpeg.lib",
+          1782842690.0
+        ],
+        [
+          24835,
+          "C:\\libjpeg-turbo64\\doc\\example.c",
+          1782840342.0
+        ],
+        [
+          18097,
+          "C:\\libjpeg-turbo64\\doc\\README.md",
+          1782840342.0
+        ],
+        [
+          17270,
+          "C:\\libjpeg-turbo64\\lib\\turbojpeg.lib",
+          1782842690.0
+        ],
+        [
+          16741,
+          "C:\\libjpeg-turbo64\\doc\\jna\\TJTran.java",
+          1782840342.0
+        ],
+        [
+          16499,
+          "C:\\libjpeg-turbo64\\include\\jerror.h",
+          1782840342.0
+        ],
+        [
+          16379,
+          "C:\\libjpeg-turbo64\\doc\\jna\\TJDecomp.java",
+          1782840342.0
+        ],
+        [
+          15473,
+          "C:\\libjpeg-turbo64\\doc\\tjtran.c",
+          1782840342.0
+        ],
+        [
+          15011,
+          "C:\\libjpeg-turbo64\\include\\jmorecfg.h",
+          1782840342.0
+        ],
+        [
+          14935,
+          "C:\\libjpeg-turbo64\\doc\\jna\\TJComp.java",
+          1782840342.0
+        ],
+        [
+          14886,
+          "C:\\libjpeg-turbo64\\doc\\tjdecomp.c",
+          1782840342.0
+        ],
+        [
+          14253,
+          "C:\\libjpeg-turbo64\\doc\\tjcomp.c",
+          1782840342.0
+        ]
+      ],
+      "inaccessible": [],
+      "reparse_skipped": 0
+    },
+    {
+      "path": "C:\\Kaoshi",
+      "bytes": 13705,
+      "files": 1,
+      "directories": [],
+      "largest_files": [
+        [
+          13705,
+          "C:\\Kaoshi\\doc\\24000654.docx",
+          1540559974.0
+        ]
+      ],
+      "inaccessible": [],
+      "reparse_skipped": 0
+    },
+    {
+      "path": "C:\\d",
+      "bytes": 3720,
+      "files": 1,
+      "directories": [],
+      "largest_files": [
+        [
+          3720,
+          "C:\\d\\rive_rebuild.go",
+          1784035422.1807294
+        ]
+      ],
+      "inaccessible": [],
+      "reparse_skipped": 0
+    },
+    {
+      "path": "C:\\c",
+      "bytes": 3217,
+      "files": 1,
+      "directories": [],
+      "largest_files": [
+        [
+          3217,
+          "C:\\c\\Users\\曾艺彬\\Desktop\\Quizzy\\ocr_batch.py",
+          1784471283.4798582
+        ]
+      ],
+      "inaccessible": [],
+      "reparse_skipped": 0
+    },
+    {
+      "path": "C:\\MyCommands",
+      "bytes": 54,
+      "files": 1,
+      "directories": [],
+      "largest_files": [
+        [
+          54,
+          "C:\\MyCommands\\vscode.bat",
+          1777543216.8689878
+        ]
+      ],
+      "inaccessible": [],
+      "reparse_skipped": 1
+    },
+    {
+      "path": "C:\\gowork",
+      "bytes": 0,
+      "files": 0,
+      "directories": [],
+      "largest_files": [],
+      "inaccessible": [],
+      "reparse_skipped": 0
+    },
+    {
+      "path": "C:\\Config.Msi",
+      "bytes": 0,
+      "files": 0,
+      "directories": [],
+      "largest_files": [],
+      "inaccessible": [
+        [
+          "C:\\Config.Msi",
+          5
+        ]
+      ],
+      "reparse_skipped": 0
+    },
+    {
+      "path": "C:\\OneDriveTemp",
+      "bytes": 0,
+      "files": 0,
+      "directories": [],
+      "largest_files": [],
+      "inaccessible": [],
+      "reparse_skipped": 0
+    },
+    {
+      "path": "C:\\PerfLogs",
+      "bytes": 0,
+      "files": 0,
+      "directories": [],
+      "largest_files": [],
+      "inaccessible": [],
+      "reparse_skipped": 0
+    },
+    {
+      "path": "C:\\Recovery",
+      "bytes": 0,
+      "files": 0,
+      "directories": [],
+      "largest_files": [],
+      "inaccessible": [
+        [
+          "C:\\Recovery",
+          5
+        ]
+      ],
+      "reparse_skipped": 0
+    },
+    {
+      "path": "C:\\SDKTemp",
+      "bytes": 0,
+      "files": 1,
+      "directories": [],
+      "largest_files": [
+        [
+          0,
+          "C:\\SDKTemp\\SDK.ini",
+          1719982947.1673598
+        ]
+      ],
+      "inaccessible": [],
+      "reparse_skipped": 0
+    },
+    {
+      "path": "C:\\System Volume Information",
+      "bytes": 0,
+      "files": 0,
+      "directories": [],
+      "largest_files": [],
+      "inaccessible": [
+        [
+          "C:\\System Volume Information",
+          5
+        ]
+      ],
+      "reparse_skipped": 0
+    },
+    {
+      "path": "C:\\user",
+      "bytes": 0,
+      "files": 0,
+      "directories": [],
+      "largest_files": [],
+      "inaccessible": [],
+      "reparse_skipped": 0
+    }
+  ]
+}

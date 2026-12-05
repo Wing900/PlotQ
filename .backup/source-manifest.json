@@ -1,0 +1,3526 @@
+[
+  {
+    "path": "tmp\\em-lab\\cache-age-audit.json",
+    "bytes": 2567
+  },
+  {
+    "path": "tmp\\em-lab\\cache-age-audit.py",
+    "bytes": 2602
+  },
+  {
+    "path": "tmp\\em-lab\\capture-window.ps1",
+    "bytes": 1262
+  },
+  {
+    "path": "tmp\\em-lab\\Cargo.lock",
+    "bytes": 65178
+  },
+  {
+    "path": "tmp\\em-lab\\Cargo.toml",
+    "bytes": 308
+  },
+  {
+    "path": "tmp\\em-lab\\cleanup-c-gx-cpa.ps1",
+    "bytes": 5098
+  },
+  {
+    "path": "tmp\\em-lab\\cleanup-plan.json",
+    "bytes": 614415
+  },
+  {
+    "path": "tmp\\em-lab\\disk-audit.json",
+    "bytes": 430123
+  },
+  {
+    "path": "tmp\\em-lab\\disk-audit.py",
+    "bytes": 2461
+  },
+  {
+    "path": "tmp\\em-lab\\disk-full-audit.json",
+    "bytes": 201788
+  },
+  {
+    "path": "tmp\\em-lab\\disk-full-audit.py",
+    "bytes": 3755
+  },
+  {
+    "path": "tmp\\em-lab\\disk-misc-audit.json",
+    "bytes": 38706
+  },
+  {
+    "path": "tmp\\em-lab\\disk-misc-audit.py",
+    "bytes": 3106
+  },
+  {
+    "path": "tmp\\em-lab\\gx.png",
+    "bytes": 81704
+  },
+  {
+    "path": "tmp\\em-lab\\MODEL.md",
+    "bytes": 1999
+  },
+  {
+    "path": "tmp\\em-lab\\preview.py",
+    "bytes": 5080
+  },
+  {
+    "path": "tmp\\em-lab\\preview.svg",
+    "bytes": 50888
+  },
+  {
+    "path": "tmp\\em-lab\\README.md",
+    "bytes": 1941
+  },
+  {
+    "path": "tmp\\em-lab\\src\\main.rs",
+    "bytes": 23015
+  },
+  {
+    "path": "tmp\\em-lab\\src\\physics.rs",
+    "bytes": 5864
+  },
+  {
+    "path": "tmp\\em-lab\\src\\preview.rs",
+    "bytes": 730
+  },
+  {
+    "path": "tmp\\experiment-sketch\\address.txt",
+    "bytes": 23
+  },
+  {
+    "path": "tmp\\experiment-sketch\\drawing.json",
+    "bytes": 22674
+  },
+  {
+    "path": "tmp\\experiment-sketch\\drawing.png",
+    "bytes": 135708
+  },
+  {
+    "path": "tmp\\experiment-sketch\\index.html",
+    "bytes": 6327
+  },
+  {
+    "path": "tmp\\experiment-sketch\\server.py",
+    "bytes": 1904
+  },
+  {
+    "path": "tmp\\math-interaction\\agg_worker.py",
+    "bytes": 4920
+  },
+  {
+    "path": "tmp\\math-interaction\\analyze.py",
+    "bytes": 4332
+  },
+  {
+    "path": "tmp\\math-interaction\\cameras.json",
+    "bytes": 86940
+  },
+  {
+    "path": "tmp\\math-interaction\\chromium-finish.txt",
+    "bytes": 299
+  },
+  {
+    "path": "tmp\\math-interaction\\common.py",
+    "bytes": 1060
+  },
+  {
+    "path": "tmp\\math-interaction\\compare.py",
+    "bytes": 6139
+  },
+  {
+    "path": "tmp\\math-interaction\\comparison.png",
+    "bytes": 130855
+  },
+  {
+    "path": "tmp\\math-interaction\\image-check.json",
+    "bytes": 233
+  },
+  {
+    "path": "tmp\\math-interaction\\index.html",
+    "bytes": 2190
+  },
+  {
+    "path": "tmp\\math-interaction\\REPORT.md",
+    "bytes": 6185
+  },
+  {
+    "path": "tmp\\math-interaction\\source-hashes.json",
+    "bytes": 785
+  },
+  {
+    "path": "tmp\\math-interaction\\web-standalone.html",
+    "bytes": 93923
+  },
+  {
+    "path": "tmp\\math-interaction\\web.html",
+    "bytes": 9722
+  },
+  {
+    "path": "tmp\\math-interaction\\fence-pilot\\agg.png",
+    "bytes": 178099
+  },
+  {
+    "path": "tmp\\math-interaction\\fence-pilot\\gx.png",
+    "bytes": 219309
+  },
+  {
+    "path": "tmp\\math-interaction\\fence-pilot\\webgl.png",
+    "bytes": 336785
+  },
+  {
+    "path": "tmp\\math-interaction\\formal\\agg.png",
+    "bytes": 178099
+  },
+  {
+    "path": "tmp\\math-interaction\\formal\\gx.png",
+    "bytes": 219309
+  },
+  {
+    "path": "tmp\\math-interaction\\formal\\webgl.png",
+    "bytes": 336785
+  },
+  {
+    "path": "tmp\\math-interaction\\pilot\\agg.png",
+    "bytes": 178099
+  },
+  {
+    "path": "tmp\\math-interaction\\pilot\\gx.png",
+    "bytes": 219309
+  },
+  {
+    "path": "tmp\\math-interaction\\pilot\\webgl.png",
+    "bytes": 336785
+  },
+  {
+    "path": "tmp\\raster-quality\\agg-4x-area-reference.png",
+    "bytes": 372709
+  },
+  {
+    "path": "tmp\\raster-quality\\agg-phase0.png",
+    "bytes": 367368
+  },
+  {
+    "path": "tmp\\raster-quality\\agg-phase1.png",
+    "bytes": 367572
+  },
+  {
+    "path": "tmp\\raster-quality\\agg-phase2.png",
+    "bytes": 368061
+  },
+  {
+    "path": "tmp\\raster-quality\\agg-phase3.png",
+    "bytes": 367379
+  },
+  {
+    "path": "tmp\\raster-quality\\agg-vs-gx-400.png",
+    "bytes": 12469
+  },
+  {
+    "path": "tmp\\raster-quality\\analyze.py",
+    "bytes": 7347
+  },
+  {
+    "path": "tmp\\raster-quality\\browser-metadata.json",
+    "bytes": 838
+  },
+  {
+    "path": "tmp\\raster-quality\\browser.html",
+    "bytes": 5748
+  },
+  {
+    "path": "tmp\\raster-quality\\canvas-phase0.png",
+    "bytes": 458360
+  },
+  {
+    "path": "tmp\\raster-quality\\canvas-phase1.png",
+    "bytes": 459448
+  },
+  {
+    "path": "tmp\\raster-quality\\canvas-phase2.png",
+    "bytes": 458384
+  },
+  {
+    "path": "tmp\\raster-quality\\canvas-phase3.png",
+    "bytes": 459565
+  },
+  {
+    "path": "tmp\\raster-quality\\capture_svg.py",
+    "bytes": 1012
+  },
+  {
+    "path": "tmp\\raster-quality\\compare-angles-400.png",
+    "bytes": 42136
+  },
+  {
+    "path": "tmp\\raster-quality\\compare-curves-400.png",
+    "bytes": 27644
+  },
+  {
+    "path": "tmp\\raster-quality\\compare-dash_join-400.png",
+    "bytes": 26228
+  },
+  {
+    "path": "tmp\\raster-quality\\compare-dense-400.png",
+    "bytes": 170875
+  },
+  {
+    "path": "tmp\\raster-quality\\compare-text-400.png",
+    "bytes": 28175
+  },
+  {
+    "path": "tmp\\raster-quality\\compare-thin-400.png",
+    "bytes": 15284
+  },
+  {
+    "path": "tmp\\raster-quality\\font.json",
+    "bytes": 103
+  },
+  {
+    "path": "tmp\\raster-quality\\font.ttf",
+    "bytes": 756072
+  },
+  {
+    "path": "tmp\\raster-quality\\gx-phase0-adapter.txt",
+    "bytes": 317
+  },
+  {
+    "path": "tmp\\raster-quality\\gx-phase0.png",
+    "bytes": 160073
+  },
+  {
+    "path": "tmp\\raster-quality\\gx-phase1-adapter.txt",
+    "bytes": 317
+  },
+  {
+    "path": "tmp\\raster-quality\\gx-phase1.png",
+    "bytes": 161328
+  },
+  {
+    "path": "tmp\\raster-quality\\gx-phase2-adapter.txt",
+    "bytes": 317
+  },
+  {
+    "path": "tmp\\raster-quality\\gx-phase2.png",
+    "bytes": 160891
+  },
+  {
+    "path": "tmp\\raster-quality\\gx-phase3-adapter.txt",
+    "bytes": 317
+  },
+  {
+    "path": "tmp\\raster-quality\\gx-phase3.png",
+    "bytes": 160747
+  },
+  {
+    "path": "tmp\\raster-quality\\index.html",
+    "bytes": 3374
+  },
+  {
+    "path": "tmp\\raster-quality\\initial-thin-crop.png",
+    "bytes": 9077
+  },
+  {
+    "path": "tmp\\raster-quality\\LICENSE_DEJAVU.txt",
+    "bytes": 4913
+  },
+  {
+    "path": "tmp\\raster-quality\\metrics.json",
+    "bytes": 25680
+  },
+  {
+    "path": "tmp\\raster-quality\\overview.png",
+    "bytes": 652899
+  },
+  {
+    "path": "tmp\\raster-quality\\pixi-source.json",
+    "bytes": 170
+  },
+  {
+    "path": "tmp\\raster-quality\\pixi.min.js",
+    "bytes": 709288
+  },
+  {
+    "path": "tmp\\raster-quality\\prepare.py",
+    "bytes": 4939
+  },
+  {
+    "path": "tmp\\raster-quality\\REPORT.md",
+    "bytes": 4851
+  },
+  {
+    "path": "tmp\\raster-quality\\scene.json",
+    "bytes": 815551
+  },
+  {
+    "path": "tmp\\raster-quality\\server.py",
+    "bytes": 895
+  },
+  {
+    "path": "tmp\\raster-quality\\source.svg",
+    "bytes": 1705123
+  },
+  {
+    "path": "tmp\\raster-quality\\summary.json",
+    "bytes": 2689
+  },
+  {
+    "path": "tmp\\raster-quality\\svg-capture.html",
+    "bytes": 1702
+  },
+  {
+    "path": "tmp\\raster-quality\\svg-dom-lcd-phase0.png",
+    "bytes": 348028
+  },
+  {
+    "path": "tmp\\raster-quality\\svg-dom-lcd-phase1.png",
+    "bytes": 348016
+  },
+  {
+    "path": "tmp\\raster-quality\\svg-dom-lcd-phase2.png",
+    "bytes": 347980
+  },
+  {
+    "path": "tmp\\raster-quality\\svg-dom-lcd-phase3.png",
+    "bytes": 348522
+  },
+  {
+    "path": "tmp\\raster-quality\\svg-dom-phase0.json",
+    "bytes": 158
+  },
+  {
+    "path": "tmp\\raster-quality\\svg-dom-phase1.json",
+    "bytes": 158
+  },
+  {
+    "path": "tmp\\raster-quality\\svg-dom-phase2.json",
+    "bytes": 158
+  },
+  {
+    "path": "tmp\\raster-quality\\svg-dom-phase3.json",
+    "bytes": 158
+  },
+  {
+    "path": "tmp\\raster-quality\\svg-image-font-diagnostic-phase0.png",
+    "bytes": 458096
+  },
+  {
+    "path": "tmp\\raster-quality\\svg-image-font-diagnostic-phase1.png",
+    "bytes": 459134
+  },
+  {
+    "path": "tmp\\raster-quality\\svg-image-font-diagnostic-phase2.png",
+    "bytes": 458190
+  },
+  {
+    "path": "tmp\\raster-quality\\svg-image-font-diagnostic-phase3.png",
+    "bytes": 459178
+  },
+  {
+    "path": "tmp\\raster-quality\\svg-phase0.png",
+    "bytes": 350053
+  },
+  {
+    "path": "tmp\\raster-quality\\svg-phase1.png",
+    "bytes": 350293
+  },
+  {
+    "path": "tmp\\raster-quality\\svg-phase2.png",
+    "bytes": 350061
+  },
+  {
+    "path": "tmp\\raster-quality\\svg-phase3.png",
+    "bytes": 350831
+  },
+  {
+    "path": "tmp\\raster-quality\\text-large-inspect.png",
+    "bytes": 211144
+  },
+  {
+    "path": "tmp\\raster-quality\\webgl-phase0.png",
+    "bytes": 254629
+  },
+  {
+    "path": "tmp\\raster-quality\\webgl-phase1.png",
+    "bytes": 254687
+  },
+  {
+    "path": "tmp\\raster-quality\\webgl-phase2.png",
+    "bytes": 254272
+  },
+  {
+    "path": "tmp\\raster-quality\\webgl-phase3.png",
+    "bytes": 254658
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\.rustc_info.json",
+    "bytes": 1393
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\allocator-api2-82ff33a9d09dec4b\\lib-allocator_api2.json",
+    "bytes": 443
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\allocator-api2-88189e168f7fd0a6\\lib-allocator_api2.json",
+    "bytes": 445
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\arrayvec-06b84fa12cc89745\\lib-arrayvec.json",
+    "bytes": 408
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\arrayvec-184c4705d05337a6\\lib-arrayvec.json",
+    "bytes": 407
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\autocfg-61309a194933c3d0\\lib-autocfg.json",
+    "bytes": 351
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\autocfg-920f6638c89f1618\\lib-autocfg.json",
+    "bytes": 351
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\bit-set-209d81a4d8c8e229\\lib-bit_set.json",
+    "bytes": 528
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\bit-set-2ba141c1371deacd\\lib-bit_set.json",
+    "bytes": 530
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\bit-vec-9a186b2cf66b3e92\\lib-bit_vec.json",
+    "bytes": 470
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\bit-vec-f115642bb8da302b\\lib-bit_vec.json",
+    "bytes": 469
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\bitflags-36c5d7f0a158651e\\lib-bitflags.json",
+    "bytes": 438
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\bitflags-d11d3ac4459018a0\\lib-bitflags.json",
+    "bytes": 437
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\block-buffer-1fa98b4250f01732\\lib-block_buffer.json",
+    "bytes": 424
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\block-buffer-743f65f8619057db\\lib-block_buffer.json",
+    "bytes": 423
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\bytemuck-30bd286e385d9a90\\lib-bytemuck.json",
+    "bytes": 1053
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\bytemuck-e9b7be9def22500e\\lib-bytemuck.json",
+    "bytes": 1054
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\bytemuck_derive-22a4ba31881140ff\\lib-bytemuck_derive.json",
+    "bytes": 541
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\bytemuck_derive-b75cd17ec8956396\\lib-bytemuck_derive.json",
+    "bytes": 543
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\cfg-if-379e943260a3f896\\lib-cfg_if.json",
+    "bytes": 380
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\cfg-if-c018c11f20c985c5\\lib-cfg_if.json",
+    "bytes": 379
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\cfg_aliases-27f80810913a85a6\\lib-cfg_aliases.json",
+    "bytes": 359
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\cfg_aliases-f22d2c593d3b3335\\lib-cfg_aliases.json",
+    "bytes": 358
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\codespan-reporting-2e6764c76f4c46b1\\lib-codespan_reporting.json",
+    "bytes": 516
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\codespan-reporting-e29a297b4f594ea2\\lib-codespan_reporting.json",
+    "bytes": 516
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\core_maths-0201a3960e01411d\\lib-core_maths.json",
+    "bytes": 410
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\core_maths-d069b145fb8affc0\\lib-core_maths.json",
+    "bytes": 409
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\cosmic-text-85c7c0379310f4e4\\lib-cosmic_text.json",
+    "bytes": 1678
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\cosmic-text-cb5c90e5ecbf0c57\\lib-cosmic_text.json",
+    "bytes": 1680
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\cpufeatures-2d29fe3b110f644a\\lib-cpufeatures.json",
+    "bytes": 359
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\cpufeatures-9e63a96cc44bb510\\lib-cpufeatures.json",
+    "bytes": 358
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\crypto-common-23fb092e2d7317f6\\lib-crypto_common.json",
+    "bytes": 529
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\crypto-common-8230b798818e18d7\\lib-crypto_common.json",
+    "bytes": 530
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\cursor-icon-59ac2f53cdfbb507\\lib-cursor_icon.json",
+    "bytes": 430
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\cursor-icon-de33c6335583af43\\lib-cursor_icon.json",
+    "bytes": 431
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\digest-588644f2cf638fa8\\lib-digest.json",
+    "bytes": 682
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\digest-7b9b8a8ef0264c8b\\lib-digest.json",
+    "bytes": 683
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\document-features-3897598c15791777\\lib-document_features.json",
+    "bytes": 463
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\document-features-5fb90aaa713f1c07\\lib-document_features.json",
+    "bytes": 464
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\dpi-778f3569a7fe4777\\lib-dpi.json",
+    "bytes": 403
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\dpi-8ffade8cfad41924\\lib-dpi.json",
+    "bytes": 404
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\earcut-fe24f6d9b239c648\\lib-earcut.json",
+    "bytes": 410
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\equivalent-6c3583f4d952c89e\\lib-equivalent.json",
+    "bytes": 356
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\equivalent-95e78223e853571a\\lib-equivalent.json",
+    "bytes": 355
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\foldhash-64a34cb60cb8002f\\lib-foldhash.json",
+    "bytes": 385
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\foldhash-c553a6c785880af0\\lib-foldhash.json",
+    "bytes": 386
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\font-types-32db871a88e93986\\lib-font_types.json",
+    "bytes": 468
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\font-types-58df5792467ac315\\lib-font_types.json",
+    "bytes": 469
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\font-types-d57d5cead2b372c2\\lib-font_types.json",
+    "bytes": 470
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\font-types-da71ac4e27c3c788\\lib-font_types.json",
+    "bytes": 469
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\fontdb-c710abe67399664e\\lib-fontdb.json",
+    "bytes": 812
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\fontdb-e66a92e69ae4d9f8\\lib-fontdb.json",
+    "bytes": 810
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\generic-array-2668365f8970938a\\run-build-script-build-script-build.json",
+    "bytes": 255
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\generic-array-43188d889b80cc83\\build-script-build-script-build.json",
+    "bytes": 499
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\generic-array-5c3cd4786ea8196a\\lib-generic_array.json",
+    "bytes": 547
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\generic-array-c8795b7ad7be0d8e\\lib-generic_array.json",
+    "bytes": 546
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\generic-array-e95baea65303d41c\\run-build-script-build-script-build.json",
+    "bytes": 257
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\generic-array-f24dcffdc29e1702\\build-script-build-script-build.json",
+    "bytes": 499
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\gpu-allocator-8617c6f287dd6489\\lib-gpu_allocator.json",
+    "bytes": 765
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\gpu-allocator-9945efa61cbf872c\\lib-gpu_allocator.json",
+    "bytes": 765
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\gx-app-6284c671e5c43e0b\\lib-gx_app.json",
+    "bytes": 475
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\gx-em-lab-37ae78374ade3964\\bin-gx-electromagnet.json",
+    "bytes": 473
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\gx-em-lab-37ae78374ade3964\\bin-gx-em-lab.json",
+    "bytes": 466
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\gx-raster-quality-d4aff3cab8a044e0\\bin-gx-raster-quality.json",
+    "bytes": 501
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\gx-raster-quality-d4aff3cab8a044e0\\bin-math_wave.json",
+    "bytes": 548
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\gx-raster-quality-d4aff3cab8a044e0\\bin-scene3d.json",
+    "bytes": 489
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\gx-spring-net-693bec7596b70ce8\\bin-gx-spring-net.json",
+    "bytes": 474
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\half-a79220fb186efd2a\\lib-half.json",
+    "bytes": 697
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\half-f6d1a5ef98cc42d8\\lib-half.json",
+    "bytes": 696
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\harfrust-6a9d6c1b57d0beb2\\lib-harfrust.json",
+    "bytes": 680
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\harfrust-d541881c163afb8c\\lib-harfrust.json",
+    "bytes": 681
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\hashbrown-0910bad920cdea9f\\lib-hashbrown.json",
+    "bytes": 838
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\hashbrown-0e7ff00c41b48e44\\lib-hashbrown.json",
+    "bytes": 650
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\hashbrown-0ede15d5c6c737cc\\lib-hashbrown.json",
+    "bytes": 651
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\hashbrown-51e8313fe1b9ba46\\lib-hashbrown.json",
+    "bytes": 842
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\indexmap-0b8ba800c1ac24ac\\lib-indexmap.json",
+    "bytes": 586
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\indexmap-8ca73526cfbe77db\\lib-indexmap.json",
+    "bytes": 586
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\itoa-6c9beba155c8078a\\lib-itoa.json",
+    "bytes": 357
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\libloading-541cc829d33b562a\\lib-libloading.json",
+    "bytes": 421
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\libloading-d3b364907727de04\\lib-libloading.json",
+    "bytes": 420
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\libm-10578353c3ada8f5\\build-script-build-script-build.json",
+    "bytes": 522
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\libm-15b5e7f064f543f1\\build-script-build-script-build.json",
+    "bytes": 523
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\libm-73b5f1a6bd442287\\run-build-script-build-script-build.json",
+    "bytes": 342
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\libm-999a54b84a0e691f\\lib-libm.json",
+    "bytes": 569
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\libm-9dfb07742023c6d4\\lib-libm.json",
+    "bytes": 569
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\libm-e04568e8d265ab11\\run-build-script-build-script-build.json",
+    "bytes": 343
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\linebender_resource_handle-2429a0a9fdbaa361\\lib-linebender_resource_handle.json",
+    "bytes": 428
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\linebender_resource_handle-527c1e186dd18e0a\\lib-linebender_resource_handle.json",
+    "bytes": 427
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\litrs-ca790508f419b0a5\\lib-litrs.json",
+    "bytes": 399
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\litrs-ec496e07c820c8d7\\lib-litrs.json",
+    "bytes": 399
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\lock_api-40f6998fbd5f222c\\lib-lock_api.json",
+    "bytes": 525
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\lock_api-ed4404db5cf71306\\lib-lock_api.json",
+    "bytes": 525
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\log-0615f68ca0860ed4\\lib-log.json",
+    "bytes": 849
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\log-7587d25a3c12a305\\lib-log.json",
+    "bytes": 848
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\matplotlib-gx-core-370135cc01596b81\\lib-matplotlib_gx_core.json",
+    "bytes": 863
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\matplotlib-gx-core-82c9040a6f4dd310\\lib-matplotlib_gx_core.json",
+    "bytes": 988
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\matplotlib-gx-core-c29c52666a6a173b\\lib-matplotlib_gx_core.json",
+    "bytes": 887
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\memchr-a2f23cd0c351d48b\\lib-memchr.json",
+    "bytes": 466
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\memmap2-5148a5d2a32e5948\\lib-memmap2.json",
+    "bytes": 372
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\memmap2-b20f0b4e2c5c3c80\\lib-memmap2.json",
+    "bytes": 371
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\naga-2060d44dc06b9059\\build-script-build-script-build.json",
+    "bytes": 743
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\naga-587e00e918b5d863\\lib-naga.json",
+    "bytes": 1690
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\naga-b1ea41b5171be870\\build-script-build-script-build.json",
+    "bytes": 742
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\naga-c0415690bebea417\\run-build-script-build-script-build.json",
+    "bytes": 255
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\naga-c049a136e07b5496\\lib-naga.json",
+    "bytes": 1690
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\naga-f2146695f9a2742a\\run-build-script-build-script-build.json",
+    "bytes": 256
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\naga-types-29e5cb692d0c6036\\lib-naga_types.json",
+    "bytes": 661
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\naga-types-b7a1694442f29d40\\lib-naga_types.json",
+    "bytes": 662
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\num-traits-40d1fbc0e68e7780\\lib-num_traits.json",
+    "bytes": 550
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\num-traits-4534953c144470bf\\run-build-script-build-script-build.json",
+    "bytes": 334
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\num-traits-a3086dadb01aed32\\build-script-build-script-build.json",
+    "bytes": 503
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\num-traits-abbb0275c79f55a3\\lib-num_traits.json",
+    "bytes": 527
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\num-traits-bc0a89f83ba736fb\\run-build-script-build-script-build.json",
+    "bytes": 334
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\num-traits-bc1fa0048d16064e\\build-script-build-script-build.json",
+    "bytes": 481
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\once_cell-1e69bb55e8ed6d5c\\lib-once_cell.json",
+    "bytes": 518
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\once_cell-ed6a14609c7c1ac2\\lib-once_cell.json",
+    "bytes": 519
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\ordered-float-09f39e6b879c7e3c\\lib-ordered_float.json",
+    "bytes": 765
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\ordered-float-702e651a8ff1f401\\lib-ordered_float.json",
+    "bytes": 765
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\parking_lot-18404b662c797428\\lib-parking_lot.json",
+    "bytes": 627
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\parking_lot-917f2c2306c36b91\\lib-parking_lot.json",
+    "bytes": 629
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\parking_lot_core-12f27f6788a9e2e7\\build-script-build-script-build.json",
+    "bytes": 444
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\parking_lot_core-438a0195f12a48f7\\lib-parking_lot_core.json",
+    "bytes": 682
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\parking_lot_core-7a098df710e54e40\\run-build-script-build-script-build.json",
+    "bytes": 340
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\parking_lot_core-8f3defd6acdbbe54\\lib-parking_lot_core.json",
+    "bytes": 686
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\parking_lot_core-96d1c85544bd2c63\\run-build-script-build-script-build.json",
+    "bytes": 339
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\parking_lot_core-c214e48da09c4105\\build-script-build-script-build.json",
+    "bytes": 444
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\pin-project-lite-941c6cdb6b16eff2\\lib-pin_project_lite.json",
+    "bytes": 369
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\pin-project-lite-a3392b73e3737f3e\\lib-pin_project_lite.json",
+    "bytes": 370
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\pollster-9d1f3fa5b17696ab\\lib-pollster.json",
+    "bytes": 381
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\pollster-a0e5aa41633bec55\\lib-pollster.json",
+    "bytes": 382
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\presser-175baccab394a6c0\\lib-presser.json",
+    "bytes": 371
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\presser-f3fba5d421c24abe\\lib-presser.json",
+    "bytes": 372
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\proc-macro2-2a6c2eabd880eee6\\lib-proc_macro2.json",
+    "bytes": 579
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\proc-macro2-4a98962786a7b270\\run-build-script-build-script-build.json",
+    "bytes": 490
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\proc-macro2-5ed1a4eac03478c3\\build-script-build-script-build.json",
+    "bytes": 462
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\proc-macro2-642825708f827e33\\lib-proc_macro2.json",
+    "bytes": 580
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\proc-macro2-752dd3cc2c7fab8e\\run-build-script-build-script-build.json",
+    "bytes": 490
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\proc-macro2-ef15ea0ff01795fc\\build-script-build-script-build.json",
+    "bytes": 462
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\profiling-198f9bb157fb096a\\lib-profiling.json",
+    "bytes": 632
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\profiling-e6e67b508af5cea2\\lib-profiling.json",
+    "bytes": 631
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\quote-15ff4757bdd1e1c6\\run-build-script-build-script-build.json",
+    "bytes": 329
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\quote-8d11a2162c350b99\\run-build-script-build-script-build.json",
+    "bytes": 328
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\quote-a0f32d07ad3ed267\\build-script-build-script-build.json",
+    "bytes": 423
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\quote-ce5f1b15bab0e070\\build-script-build-script-build.json",
+    "bytes": 423
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\quote-e7b46694a4fa6b33\\lib-quote.json",
+    "bytes": 534
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\quote-ee3cd5691de14fab\\lib-quote.json",
+    "bytes": 534
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\range-alloc-1ed234af0e4bbc23\\lib-range_alloc.json",
+    "bytes": 360
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\range-alloc-2153dd4d8a90244b\\lib-range_alloc.json",
+    "bytes": 359
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\rangemap-14a2687fca239a6c\\lib-rangemap.json",
+    "bytes": 436
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\rangemap-d76bb21e3bf39f8c\\lib-rangemap.json",
+    "bytes": 435
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\raw-window-handle-0eb80332882f27f2\\lib-raw_window_handle.json",
+    "bytes": 446
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\raw-window-handle-d702f444e8f09bdf\\lib-raw_window_handle.json",
+    "bytes": 447
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\read-fonts-03a9d5da4ff60677\\lib-read_fonts.json",
+    "bytes": 682
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\read-fonts-0545fe18c34a8ebc\\lib-read_fonts.json",
+    "bytes": 708
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\read-fonts-2ccd2e4c6f10fa0f\\lib-read_fonts.json",
+    "bytes": 706
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\read-fonts-5b2efdb99b9d7adf\\lib-read_fonts.json",
+    "bytes": 681
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\renderdoc-sys-22e97e9408ae25ef\\lib-renderdoc_sys.json",
+    "bytes": 362
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\renderdoc-sys-78db0ffb0ec078fa\\lib-renderdoc_sys.json",
+    "bytes": 363
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\rustc-hash-5f3bc63d54532cbb\\lib-rustc_hash.json",
+    "bytes": 400
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\rustc-hash-6532e3a2cdde891f\\lib-rustc_hash.json",
+    "bytes": 377
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\rustc-hash-69ed4a0d6e96832c\\lib-rustc_hash.json",
+    "bytes": 376
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\rustc-hash-82f133d747f79c8c\\lib-rustc_hash.json",
+    "bytes": 399
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\scopeguard-b3e890e5f4889fe1\\lib-scopeguard.json",
+    "bytes": 379
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\scopeguard-eb1db6d77d4f6c45\\lib-scopeguard.json",
+    "bytes": 380
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\self_cell-2ef9fa1ce51fe553\\lib-self_cell.json",
+    "bytes": 385
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\self_cell-7ae136df2597f184\\lib-self_cell.json",
+    "bytes": 384
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\serde_core-4a80151e8e98693b\\run-build-script-build-script-build.json",
+    "bytes": 335
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\serde_core-88ed334c72464fad\\build-script-build-script-build.json",
+    "bytes": 445
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\serde_core-b35c790e7f6715c2\\lib-serde_core.json",
+    "bytes": 497
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\serde_json-0d9f2d90d656a4ae\\build-script-build-script-build.json",
+    "bytes": 542
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\serde_json-69a6ed45b6829d40\\run-build-script-build-script-build.json",
+    "bytes": 333
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\serde_json-a7a7d68456940005\\lib-serde_json.json",
+    "bytes": 822
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\sha2-895974f57ed3caaa\\lib-sha2.json",
+    "bytes": 686
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\sha2-dd3debf8fff5329e\\lib-sha2.json",
+    "bytes": 687
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\skrifa-6b69627b3fca71c7\\lib-skrifa.json",
+    "bytes": 556
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\skrifa-7166586bee1068fd\\lib-skrifa.json",
+    "bytes": 557
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\skrifa-dbd9a4541bd756a0\\lib-skrifa.json",
+    "bytes": 557
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\skrifa-e67c865c0d5b4b1a\\lib-skrifa.json",
+    "bytes": 556
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\slotmap-20319151dafb0974\\build-script-build-script-build.json",
+    "bytes": 481
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\slotmap-382b28fd59fbe3ec\\lib-slotmap.json",
+    "bytes": 464
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\slotmap-44fe64341b9bef03\\lib-slotmap.json",
+    "bytes": 462
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\slotmap-e95a621fdcc12bfd\\build-script-build-script-build.json",
+    "bytes": 481
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\slotmap-ec787b117104420a\\run-build-script-build-script-build.json",
+    "bytes": 255
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\slotmap-fd9aa1e06fd46fbf\\run-build-script-build-script-build.json",
+    "bytes": 255
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\smallvec-38fb42d8d1111fcb\\lib-smallvec.json",
+    "bytes": 569
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\smallvec-96c215d517625c2e\\lib-smallvec.json",
+    "bytes": 570
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\smol_str-16b895cafe7816b5\\lib-smol_str.json",
+    "bytes": 417
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\smol_str-4bb84eacc130d55b\\lib-smol_str.json",
+    "bytes": 418
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\smol_str-6950265f8502e1b0\\lib-smol_str.json",
+    "bytes": 411
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\smol_str-d75b5583ac6a019d\\lib-smol_str.json",
+    "bytes": 411
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\static_assertions-51500228d0fe34a6\\lib-static_assertions.json",
+    "bytes": 381
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\static_assertions-f83d0509327afe7e\\lib-static_assertions.json",
+    "bytes": 380
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\swash-4be6206bd1bdd234\\lib-swash.json",
+    "bytes": 597
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\swash-a04930e4e2d6bd08\\lib-swash.json",
+    "bytes": 598
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\syn-0baf768813da3755\\lib-syn.json",
+    "bytes": 778
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\syn-2180754e104c14d8\\lib-syn.json",
+    "bytes": 780
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\syn-2c790d230c3f32c9\\lib-syn.json",
+    "bytes": 770
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\syn-cc1735eb2ed41d45\\lib-syn.json",
+    "bytes": 768
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\sys-locale-e5525e5ef5fa3fc7\\lib-sys_locale.json",
+    "bytes": 405
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\sys-locale-f3065e491eb71bb8\\lib-sys_locale.json",
+    "bytes": 404
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\thiserror-0a822a68e572c132\\build-script-build-script-build.json",
+    "bytes": 393
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\thiserror-25d97c6a5410b636\\run-build-script-build-script-build.json",
+    "bytes": 398
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\thiserror-2c02a9946b80580a\\lib-thiserror.json",
+    "bytes": 508
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\thiserror-642c86744d070318\\build-script-build-script-build.json",
+    "bytes": 393
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\thiserror-ba540d613e0f9148\\lib-thiserror.json",
+    "bytes": 508
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\thiserror-cc7e04a696e91dad\\run-build-script-build-script-build.json",
+    "bytes": 398
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\thiserror-impl-7cbe3dd549be9a29\\lib-thiserror_impl.json",
+    "bytes": 537
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\thiserror-impl-d520a70ff4ddab7a\\lib-thiserror_impl.json",
+    "bytes": 539
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\tinyvec-92b61988298f8a8a\\lib-tinyvec.json",
+    "bytes": 736
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\tinyvec-c77c7205a4d963bb\\lib-tinyvec.json",
+    "bytes": 737
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\tracing-316e184d9cbdc42a\\lib-tracing.json",
+    "bytes": 890
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\tracing-52cd334ecc00e2d1\\lib-tracing.json",
+    "bytes": 888
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\tracing-core-2ca23aa78518778d\\lib-tracing_core.json",
+    "bytes": 410
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\tracing-core-e333c9fb0bbd4f34\\lib-tracing_core.json",
+    "bytes": 410
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\ttf-parser-c610c6b01941b377\\lib-ttf_parser.json",
+    "bytes": 679
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\ttf-parser-df517ad69aab2fa8\\lib-ttf_parser.json",
+    "bytes": 678
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\typenum-13122a57ee105baa\\lib-typenum.json",
+    "bytes": 422
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\typenum-becc7b19f6f371da\\lib-typenum.json",
+    "bytes": 423
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\unicode-bidi-1b4983e10a31a90a\\lib-unicode_bidi.json",
+    "bytes": 533
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\unicode-bidi-b4283fa25582def7\\lib-unicode_bidi.json",
+    "bytes": 532
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\unicode-ident-1110d39b3fb4f276\\lib-unicode_ident.json",
+    "bytes": 365
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\unicode-ident-69f9e364659433c7\\lib-unicode_ident.json",
+    "bytes": 365
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\unicode-ident-8bfd8dd11895f70c\\lib-unicode_ident.json",
+    "bytes": 363
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\unicode-ident-d66b86d910303d08\\lib-unicode_ident.json",
+    "bytes": 364
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\unicode-linebreak-73998cb048e3f009\\lib-unicode_linebreak.json",
+    "bytes": 371
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\unicode-linebreak-d22bff8fc7dda138\\lib-unicode_linebreak.json",
+    "bytes": 370
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\unicode-script-9e3473675d9bde34\\lib-unicode_script.json",
+    "bytes": 414
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\unicode-script-fa07d698679d41b5\\lib-unicode_script.json",
+    "bytes": 415
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\unicode-segmentation-3a2b821b855fbe93\\lib-unicode_segmentation.json",
+    "bytes": 387
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\unicode-segmentation-7c75f99e379e7072\\lib-unicode_segmentation.json",
+    "bytes": 386
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\unicode-width-28c923487603cca1\\lib-unicode_width.json",
+    "bytes": 456
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\unicode-width-380d963a88960022\\lib-unicode_width.json",
+    "bytes": 457
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\version_check-60b1cdd1fd98f850\\lib-version_check.json",
+    "bytes": 365
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\version_check-d4d12ccdcf34be92\\lib-version_check.json",
+    "bytes": 365
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\wgpu-325b7e30ede0119e\\run-build-script-build-script-build.json",
+    "bytes": 255
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\wgpu-6742cb39db117fbe\\build-script-build-script-build.json",
+    "bytes": 818
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\wgpu-839782859cf1bb7a\\lib-wgpu.json",
+    "bytes": 1671
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\wgpu-8bfdbb9fd43bdbbd\\build-script-build-script-build.json",
+    "bytes": 817
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\wgpu-a773011c12987ef2\\lib-wgpu.json",
+    "bytes": 1665
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\wgpu-b12abd17934b9993\\run-build-script-build-script-build.json",
+    "bytes": 256
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\wgpu-core-0af1c6a2ca7c28f2\\run-build-script-build-script-build.json",
+    "bytes": 257
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\wgpu-core-318fe4ba5f032641\\run-build-script-build-script-build.json",
+    "bytes": 256
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\wgpu-core-3c1e17d3738438e5\\lib-wgpu_core.json",
+    "bytes": 2445
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\wgpu-core-446235df49ed64e8\\lib-wgpu_core.json",
+    "bytes": 2447
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\wgpu-core-b81874d9543c797a\\build-script-build-script-build.json",
+    "bytes": 1084
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\wgpu-core-b9a2613d18c464dc\\build-script-build-script-build.json",
+    "bytes": 1080
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\wgpu-core-deps-windows-linux-android-f287f2b106496942\\lib-wgpu_core_deps_windows_linux_android.json",
+    "bytes": 546
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\wgpu-core-deps-windows-linux-android-f69b1e6fd7c8c3b4\\lib-wgpu_core_deps_windows_linux_android.json",
+    "bytes": 544
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\wgpu-hal-16537a64b79aea03\\lib-wgpu_hal.json",
+    "bytes": 2163
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\wgpu-hal-2caf04df07a0c664\\build-script-build-script-build.json",
+    "bytes": 692
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\wgpu-hal-63f90d8f14377032\\build-script-build-script-build.json",
+    "bytes": 690
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\wgpu-hal-83e1ae3bf3fccc89\\run-build-script-build-script-build.json",
+    "bytes": 254
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\wgpu-hal-b88bfdfb5114e5a7\\run-build-script-build-script-build.json",
+    "bytes": 257
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\wgpu-hal-b9aedac6dc82ceb1\\lib-wgpu_hal.json",
+    "bytes": 2161
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\wgpu-naga-bridge-b6eea6661db49c51\\lib-wgpu_naga_bridge.json",
+    "bytes": 485
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\wgpu-naga-bridge-ef3253d5e8431e49\\lib-wgpu_naga_bridge.json",
+    "bytes": 488
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\wgpu-types-0cf9a24c2ad05108\\lib-wgpu_types.json",
+    "bytes": 877
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\wgpu-types-6892b5315683fcad\\lib-wgpu_types.json",
+    "bytes": 875
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\windows-9492671563058489\\lib-windows.json",
+    "bytes": 21141
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\windows-collections-c5e5567f32739ee0\\lib-windows_collections.json",
+    "bytes": 466
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\windows-collections-d96c19e35a36dd82\\lib-windows_collections.json",
+    "bytes": 466
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\windows-core-2f058fd15ed9e695\\lib-windows_core.json",
+    "bytes": 721
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\windows-core-ea386648ec7b61ef\\lib-windows_core.json",
+    "bytes": 717
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\windows-d940162efb30f5b4\\lib-windows.json",
+    "bytes": 21140
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\windows-future-10b4eec5d6a06b1a\\lib-windows_future.json",
+    "bytes": 590
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\windows-future-3ef48eed4c36b00a\\lib-windows_future.json",
+    "bytes": 589
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\windows-implement-6064f660c99d7bc6\\lib-windows_implement.json",
+    "bytes": 545
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\windows-implement-70c0054e2bba0683\\lib-windows_implement.json",
+    "bytes": 547
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\windows-interface-934f800a61572e90\\lib-windows_interface.json",
+    "bytes": 545
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\windows-interface-99c22b7e463cbde6\\lib-windows_interface.json",
+    "bytes": 547
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\windows-link-084b16f75c239bf4\\lib-windows_link.json",
+    "bytes": 362
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\windows-link-1b15221990305dac\\lib-windows_link.json",
+    "bytes": 362
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\windows-numerics-b08909ffcc9a9121\\lib-windows_numerics.json",
+    "bytes": 524
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\windows-numerics-cc70957f568a7ee9\\lib-windows_numerics.json",
+    "bytes": 525
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\windows-strings-2561fc34c30131b4\\lib-windows_strings.json",
+    "bytes": 457
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\windows-strings-73c54c6245f4bfac\\lib-windows_strings.json",
+    "bytes": 458
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\windows-sys-c01a63e21a17614f\\lib-windows_sys.json",
+    "bytes": 8495
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\windows-sys-f31cec3136aee847\\lib-windows_sys.json",
+    "bytes": 8495
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\windows-targets-3c0fd73e34eeb8d3\\lib-windows_targets.json",
+    "bytes": 436
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\windows-targets-d4d95e605a0ca307\\lib-windows_targets.json",
+    "bytes": 437
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\windows-threading-0bf21cde597a6123\\lib-windows_threading.json",
+    "bytes": 436
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\windows-threading-bffbfdf0723bf867\\lib-windows_threading.json",
+    "bytes": 435
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\windows_x86_64_msvc-0771ae3daa139216\\run-build-script-build-script-build.json",
+    "bytes": 255
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\windows_x86_64_msvc-2081bc8568db1788\\lib-windows_x86_64_msvc.json",
+    "bytes": 442
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\windows_x86_64_msvc-4c7261d681dce6ae\\lib-windows_x86_64_msvc.json",
+    "bytes": 441
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\windows_x86_64_msvc-77c2268bae7b0983\\run-build-script-build-script-build.json",
+    "bytes": 256
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\windows_x86_64_msvc-9350099126352df4\\build-script-build-script-build.json",
+    "bytes": 384
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\windows_x86_64_msvc-e4f3099b5c4c8cfc\\build-script-build-script-build.json",
+    "bytes": 384
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\winit-45e15f1ab3dcef8f\\lib-winit.json",
+    "bytes": 1665
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\winit-4f88c40273be3dae\\build-script-build-script-build.json",
+    "bytes": 1191
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\winit-6ee4b3ce8f0b8862\\run-build-script-build-script-build.json",
+    "bytes": 328
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\winit-a27b48ce7dcc493d\\run-build-script-build-script-build.json",
+    "bytes": 328
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\winit-e0e5fc7b34c3888f\\lib-winit.json",
+    "bytes": 1662
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\winit-f27430fc975a0797\\build-script-build-script-build.json",
+    "bytes": 1190
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\yazi-71dab98e60546f07\\lib-yazi.json",
+    "bytes": 370
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\yazi-f8acd8aeae5857e5\\lib-yazi.json",
+    "bytes": 371
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\zeno-2333d8399721f162\\lib-zeno.json",
+    "bytes": 400
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\zeno-58a1a9669e21b9af\\lib-zeno.json",
+    "bytes": 399
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\zerocopy-11c4c2ce56d7dfc3\\lib-zerocopy.json",
+    "bytes": 681
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\zerocopy-442b1392bd812761\\build-script-build-script-build.json",
+    "bytes": 565
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\zerocopy-8597aefe43a88791\\lib-zerocopy.json",
+    "bytes": 680
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\zerocopy-a57d863c1781a504\\run-build-script-build-script-build.json",
+    "bytes": 346
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\zerocopy-ababb8e3b5be7642\\run-build-script-build-script-build.json",
+    "bytes": 344
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\zerocopy-ba66f3fc027f0a4e\\build-script-build-script-build.json",
+    "bytes": 566
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\zerocopy-derive-f103de7cfe91e433\\lib-zerocopy_derive.json",
+    "bytes": 544
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\zerocopy-derive-fb92e306d1a179d7\\lib-zerocopy_derive.json",
+    "bytes": 541
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\zmij-56bb9a9ec2f456e3\\run-build-script-build-script-build.json",
+    "bytes": 328
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\zmij-850e037eb0f0335b\\build-script-build-script-build.json",
+    "bytes": 381
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\.fingerprint\\zmij-dd38cfd3f8ec485d\\lib-zmij.json",
+    "bytes": 427
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\build\\serde_core-4a80151e8e98693b\\out\\private.rs",
+    "bytes": 90
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\build\\thiserror-25d97c6a5410b636\\out\\private.rs",
+    "bytes": 89
+  },
+  {
+    "path": "tmp\\raster-quality\\build\\release\\build\\thiserror-cc7e04a696e91dad\\out\\private.rs",
+    "bytes": 89
+  },
+  {
+    "path": "tmp\\raster-quality\\gx\\Cargo.lock",
+    "bytes": 68107
+  },
+  {
+    "path": "tmp\\raster-quality\\gx\\Cargo.toml",
+    "bytes": 266
+  },
+  {
+    "path": "tmp\\raster-quality\\gx\\src\\main.rs",
+    "bytes": 7015
+  },
+  {
+    "path": "tmp\\raster-quality\\gx\\src\\bin\\math_wave.rs",
+    "bytes": 15614
+  },
+  {
+    "path": "tmp\\raster-quality\\gx\\src\\bin\\scene3d.rs",
+    "bytes": 4237
+  },
+  {
+    "path": "tmp\\scene3d-quality\\agg-aa-view0.png",
+    "bytes": 398560
+  },
+  {
+    "path": "tmp\\scene3d-quality\\agg-aa-view1.png",
+    "bytes": 324722
+  },
+  {
+    "path": "tmp\\scene3d-quality\\agg-aa-view2.png",
+    "bytes": 449175
+  },
+  {
+    "path": "tmp\\scene3d-quality\\agg-view0.png",
+    "bytes": 129686
+  },
+  {
+    "path": "tmp\\scene3d-quality\\agg-view1.png",
+    "bytes": 108867
+  },
+  {
+    "path": "tmp\\scene3d-quality\\agg-view2.png",
+    "bytes": 144706
+  },
+  {
+    "path": "tmp\\scene3d-quality\\agg.py",
+    "bytes": 2173
+  },
+  {
+    "path": "tmp\\scene3d-quality\\analyze.py",
+    "bytes": 6431
+  },
+  {
+    "path": "tmp\\scene3d-quality\\browser-info.json",
+    "bytes": 520
+  },
+  {
+    "path": "tmp\\scene3d-quality\\browser.html",
+    "bytes": 4491
+  },
+  {
+    "path": "tmp\\scene3d-quality\\cameras.json",
+    "bytes": 1811
+  },
+  {
+    "path": "tmp\\scene3d-quality\\canvas-view0.png",
+    "bytes": 556727
+  },
+  {
+    "path": "tmp\\scene3d-quality\\canvas-view1.png",
+    "bytes": 489544
+  },
+  {
+    "path": "tmp\\scene3d-quality\\canvas-view2.png",
+    "bytes": 622294
+  },
+  {
+    "path": "tmp\\scene3d-quality\\capture.py",
+    "bytes": 730
+  },
+  {
+    "path": "tmp\\scene3d-quality\\compare-view0.png",
+    "bytes": 366681
+  },
+  {
+    "path": "tmp\\scene3d-quality\\compare-view1.png",
+    "bytes": 322429
+  },
+  {
+    "path": "tmp\\scene3d-quality\\compare-view2.png",
+    "bytes": 419655
+  },
+  {
+    "path": "tmp\\scene3d-quality\\detail-view0-400.png",
+    "bytes": 33959
+  },
+  {
+    "path": "tmp\\scene3d-quality\\detail-view1-400.png",
+    "bytes": 33872
+  },
+  {
+    "path": "tmp\\scene3d-quality\\detail-view2-400.png",
+    "bytes": 31803
+  },
+  {
+    "path": "tmp\\scene3d-quality\\edge-view0-400.png",
+    "bytes": 39424
+  },
+  {
+    "path": "tmp\\scene3d-quality\\gx-adapter.txt",
+    "bytes": 317
+  },
+  {
+    "path": "tmp\\scene3d-quality\\gx-view0.png",
+    "bytes": 184526
+  },
+  {
+    "path": "tmp\\scene3d-quality\\gx-view1.png",
+    "bytes": 155726
+  },
+  {
+    "path": "tmp\\scene3d-quality\\gx-view2.png",
+    "bytes": 210844
+  },
+  {
+    "path": "tmp\\scene3d-quality\\index.html",
+    "bytes": 3813
+  },
+  {
+    "path": "tmp\\scene3d-quality\\metrics.json",
+    "bytes": 8546
+  },
+  {
+    "path": "tmp\\scene3d-quality\\painter-aa-compare.png",
+    "bytes": 376704
+  },
+  {
+    "path": "tmp\\scene3d-quality\\prepare.py",
+    "bytes": 2609
+  },
+  {
+    "path": "tmp\\scene3d-quality\\REPORT.md",
+    "bytes": 4786
+  },
+  {
+    "path": "tmp\\scene3d-quality\\scene.json",
+    "bytes": 623
+  },
+  {
+    "path": "tmp\\scene3d-quality\\server.py",
+    "bytes": 827
+  },
+  {
+    "path": "tmp\\scene3d-quality\\summary.json",
+    "bytes": 3565
+  },
+  {
+    "path": "tmp\\scene3d-quality\\svg-view0.png",
+    "bytes": 556556
+  },
+  {
+    "path": "tmp\\scene3d-quality\\svg-view1.png",
+    "bytes": 489456
+  },
+  {
+    "path": "tmp\\scene3d-quality\\svg-view2.png",
+    "bytes": 622350
+  },
+  {
+    "path": "tmp\\scene3d-quality\\webgl-view0.png",
+    "bytes": 310418
+  },
+  {
+    "path": "tmp\\scene3d-quality\\webgl-view1.png",
+    "bytes": 267212
+  },
+  {
+    "path": "tmp\\scene3d-quality\\webgl-view2.png",
+    "bytes": 343087
+  },
+  {
+    "path": "tmp\\spring-net\\capture-window.ps1",
+    "bytes": 1262
+  },
+  {
+    "path": "tmp\\spring-net\\capture.py",
+    "bytes": 813
+  },
+  {
+    "path": "tmp\\spring-net\\Cargo.lock",
+    "bytes": 67753
+  },
+  {
+    "path": "tmp\\spring-net\\Cargo.toml",
+    "bytes": 234
+  },
+  {
+    "path": "tmp\\spring-net\\exercise-window.ps1",
+    "bytes": 1385
+  },
+  {
+    "path": "tmp\\spring-net\\gx-reset.png",
+    "bytes": 226770
+  },
+  {
+    "path": "tmp\\spring-net\\gx-resumed.png",
+    "bytes": 241059
+  },
+  {
+    "path": "tmp\\spring-net\\gx.png",
+    "bytes": 241059
+  },
+  {
+    "path": "tmp\\spring-net\\numeric-comparison.json",
+    "bytes": 1679
+  },
+  {
+    "path": "tmp\\spring-net\\physics.mjs",
+    "bytes": 2781
+  },
+  {
+    "path": "tmp\\spring-net\\prepare.py",
+    "bytes": 721
+  },
+  {
+    "path": "tmp\\spring-net\\probe.mjs",
+    "bytes": 395
+  },
+  {
+    "path": "tmp\\spring-net\\scene.mjs",
+    "bytes": 7865
+  },
+  {
+    "path": "tmp\\spring-net\\web-standalone.html",
+    "bytes": 15475
+  },
+  {
+    "path": "tmp\\spring-net\\web.html",
+    "bytes": 615
+  },
+  {
+    "path": "tmp\\spring-net\\webgl.mjs",
+    "bytes": 3966
+  },
+  {
+    "path": "tmp\\spring-net\\webgl.png",
+    "bytes": 224666
+  },
+  {
+    "path": "tmp\\spring-net\\src\\main.rs",
+    "bytes": 17292
+  },
+  {
+    "path": "tmp\\wave-lab\\Cargo.lock",
+    "bytes": 68877
+  },
+  {
+    "path": "tmp\\wave-lab\\Cargo.toml",
+    "bytes": 457
+  },
+  {
+    "path": "tmp\\wave-lab\\enable_optional.py",
+    "bytes": 4151
+  },
+  {
+    "path": "tmp\\wave-lab\\inspect_pe.py",
+    "bytes": 1290
+  },
+  {
+    "path": "tmp\\wave-lab\\measure.py",
+    "bytes": 5302
+  },
+  {
+    "path": "tmp\\wave-lab\\package.py",
+    "bytes": 3429
+  },
+  {
+    "path": "tmp\\wave-lab\\package_slim.py",
+    "bytes": 2155
+  },
+  {
+    "path": "tmp\\wave-lab\\prepare_web_probe.py",
+    "bytes": 4628
+  },
+  {
+    "path": "tmp\\wave-lab\\preview.png",
+    "bytes": 46748
+  },
+  {
+    "path": "tmp\\wave-lab\\README.md",
+    "bytes": 1603
+  },
+  {
+    "path": "tmp\\wave-lab\\assets\\Waves-DejaVuSans.ttf",
+    "bytes": 4884
+  },
+  {
+    "path": "tmp\\wave-lab\\src\\bench.rs",
+    "bytes": 5566
+  },
+  {
+    "path": "tmp\\wave-lab\\src\\main.rs",
+    "bytes": 19512
+  },
+  {
+    "path": "tmp\\wave-web-probe\\Cargo.lock",
+    "bytes": 66281
+  },
+  {
+    "path": "tmp\\wave-web-probe\\Cargo.toml",
+    "bytes": 631
+  },
+  {
+    "path": "tmp\\wave-web-probe\\final-source-inventory.json",
+    "bytes": 66619
+  },
+  {
+    "path": "tmp\\wave-web-probe\\full-font-sizes.json",
+    "bytes": 270
+  },
+  {
+    "path": "tmp\\wave-web-probe\\package_web.py",
+    "bytes": 2436
+  },
+  {
+    "path": "tmp\\wave-web-probe\\serve.py",
+    "bytes": 1243
+  },
+  {
+    "path": "tmp\\wave-web-probe\\snapshot.json",
+    "bytes": 62334
+  },
+  {
+    "path": "tmp\\wave-web-probe\\assets\\Waves-DejaVuSans.ttf",
+    "bytes": 4884
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\Cargo.toml",
+    "bytes": 302
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq\\Cargo.toml",
+    "bytes": 1495
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq\\assets\\DejaVuSans.ttf",
+    "bytes": 756072
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq\\assets\\LICENSE_DEJAVU.txt",
+    "bytes": 4913
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq\\src\\acceptance.rs",
+    "bytes": 13098
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq\\src\\canvas.rs",
+    "bytes": 3161
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq\\src\\context.rs",
+    "bytes": 14041
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq\\src\\fonts.rs",
+    "bytes": 3387
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq\\src\\geometry.rs",
+    "bytes": 3947
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq\\src\\init.rs",
+    "bytes": 6612
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq\\src\\lib.rs",
+    "bytes": 1070
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq\\src\\native3d.rs",
+    "bytes": 14117
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq\\src\\runtime.rs",
+    "bytes": 12265
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq\\src\\scene.rs",
+    "bytes": 19711
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq\\src\\types.rs",
+    "bytes": 10891
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq\\src\\video.rs",
+    "bytes": 11485
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq\\src\\web.rs",
+    "bytes": 16233
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq\\src\\web_api.rs",
+    "bytes": 1620
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\Cargo.toml",
+    "bytes": 9516
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\examples\\c10_drag_probe.rs",
+    "bytes": 4476
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\examples\\c10_interaction_probe.rs",
+    "bytes": 2794
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\examples\\fill_product.rs",
+    "bytes": 8272
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\examples\\image_bench.rs",
+    "bytes": 12469
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\examples\\image_product.rs",
+    "bytes": 14795
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\examples\\native3d_ripple.rs",
+    "bytes": 4979
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\examples\\native3d_window.rs",
+    "bytes": 38259
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\examples\\scatter3d_probe.rs",
+    "bytes": 12239
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\examples\\stroke3d_ab.rs",
+    "bytes": 3724
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\examples\\stroke3d_probe.rs",
+    "bytes": 2785
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\examples\\c10_drag_probe\\lifecycle.rs",
+    "bytes": 3781
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\examples\\c10_interaction_probe\\cold.rs",
+    "bytes": 6284
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\examples\\native3d_window\\celebrate.rs",
+    "bytes": 2560
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\examples\\native3d_window\\ingress.rs",
+    "bytes": 2142
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\examples\\native3d_window\\input.rs",
+    "bytes": 1698
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\examples\\native3d_window\\input_tests.rs",
+    "bytes": 2961
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\examples\\native3d_window\\picking.rs",
+    "bytes": 35033
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\examples\\native3d_window\\picking_tests.rs",
+    "bytes": 15357
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\examples\\native3d_window\\scheduling.rs",
+    "bytes": 5353
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\examples\\native3d_window\\trace.rs",
+    "bytes": 4842
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\examples\\scatter3d_probe\\points.wgsl",
+    "bytes": 831
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\lib.rs",
+    "bytes": 889
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\draw\\mod.rs",
+    "bytes": 286
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\draw\\clip\\error.rs",
+    "bytes": 5858
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\draw\\clip\\mod.rs",
+    "bytes": 7746
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\draw\\clip\\plan.rs",
+    "bytes": 4945
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\draw\\clip\\rect.rs",
+    "bytes": 3039
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\draw\\clip\\resolve.rs",
+    "bytes": 3289
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\draw\\clip\\scissor.rs",
+    "bytes": 5638
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\draw\\clip\\target.rs",
+    "bytes": 1197
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\draw\\frame\\error.rs",
+    "bytes": 4765
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\draw\\frame\\mod.rs",
+    "bytes": 2010
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\draw\\frame\\plan.rs",
+    "bytes": 7468
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\draw\\frame\\slot.rs",
+    "bytes": 1011
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\draw\\order\\entry.rs",
+    "bytes": 973
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\draw\\order\\error.rs",
+    "bytes": 1537
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\draw\\order\\mod.rs",
+    "bytes": 2094
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\draw\\order\\plan.rs",
+    "bytes": 3190
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\geometry\\mod.rs",
+    "bytes": 883
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\interaction\\edit.rs",
+    "bytes": 5880
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\interaction\\mod.rs",
+    "bytes": 942
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\interaction\\motion.rs",
+    "bytes": 1906
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\interaction\\motion_tests.rs",
+    "bytes": 1011
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\interaction\\screen_index.rs",
+    "bytes": 5583
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\interaction\\screen_index_tests.rs",
+    "bytes": 2680
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\interaction\\selection.rs",
+    "bytes": 1256
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\interaction\\tests.rs",
+    "bytes": 5657
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\model\\error.rs",
+    "bytes": 2482
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\model\\mod.rs",
+    "bytes": 473
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\model\\path.rs",
+    "bytes": 12580
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\model\\point_refs.rs",
+    "bytes": 3370
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\model\\point_refs_tests.rs",
+    "bytes": 1691
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\model\\line\\mod.rs",
+    "bytes": 8614
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\config.rs",
+    "bytes": 2585
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\mod.rs",
+    "bytes": 13863
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\backends\\figure_surface.rs",
+    "bytes": 6386
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\backends\\mod.rs",
+    "bytes": 927
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\backends\\ordered_text.rs",
+    "bytes": 4764
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\backends\\resident_overlay.rs",
+    "bytes": 2765
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\backends\\upload_recovery.rs",
+    "bytes": 4057
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\backends\\composition\\diagnostics.rs",
+    "bytes": 2304
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\backends\\composition\\encode.rs",
+    "bytes": 17692
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\backends\\composition\\figure_alpha.rs",
+    "bytes": 2361
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\backends\\composition\\figure_fills.rs",
+    "bytes": 3610
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\backends\\composition\\figure_images.rs",
+    "bytes": 2979
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\backends\\composition\\figure_markers.rs",
+    "bytes": 1824
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\backends\\composition\\mod.rs",
+    "bytes": 3619
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\backends\\composition\\README.md",
+    "bytes": 3251
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\backends\\composition\\transaction.rs",
+    "bytes": 22486
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\backends\\offscreen\\arena_protocol_tests.rs",
+    "bytes": 10021
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\backends\\offscreen\\axes3d.rs",
+    "bytes": 4490
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\backends\\offscreen\\depth_frame.rs",
+    "bytes": 24501
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\backends\\offscreen\\draw.rs",
+    "bytes": 19708
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\backends\\offscreen\\figure.rs",
+    "bytes": 2403
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\backends\\offscreen\\figure_recovery_tests.rs",
+    "bytes": 5634
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\backends\\offscreen\\line3d.rs",
+    "bytes": 8622
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\backends\\offscreen\\mod.rs",
+    "bytes": 11149
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\backends\\offscreen\\renderer.rs",
+    "bytes": 8474
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\backends\\offscreen\\resident_text.rs",
+    "bytes": 15151
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\backends\\offscreen\\resize.rs",
+    "bytes": 2825
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\backends\\offscreen\\scatter3d.rs",
+    "bytes": 9019
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\backends\\offscreen\\scene.rs",
+    "bytes": 11267
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\backends\\offscreen\\scene3d.rs",
+    "bytes": 9938
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\backends\\offscreen\\text.rs",
+    "bytes": 13949
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\backends\\offscreen\\upload_tests.rs",
+    "bytes": 27138
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\backends\\offscreen\\web.rs",
+    "bytes": 2998
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\backends\\offscreen\\depth\\depth_present.wgsl",
+    "bytes": 2910
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\backends\\offscreen\\depth\\mod.rs",
+    "bytes": 4353
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\backends\\offscreen\\depth\\present.rs",
+    "bytes": 9166
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\backends\\offscreen\\depth\\route.rs",
+    "bytes": 20170
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\backends\\offscreen\\depth\\scene.rs",
+    "bytes": 12262
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\backends\\offscreen\\depth\\select.rs",
+    "bytes": 7758
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\backends\\offscreen\\depth\\targets.rs",
+    "bytes": 10523
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\backends\\offscreen\\diagnostics\\mod.rs",
+    "bytes": 10379
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\backends\\offscreen\\diagnostics\\timestamps.rs",
+    "bytes": 12836
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\backends\\offscreen\\draw\\tests.rs",
+    "bytes": 11191
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\backends\\readback\\mod.rs",
+    "bytes": 10643
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\backends\\scene\\mod.rs",
+    "bytes": 19253
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\backends\\scene3d\\frame.rs",
+    "bytes": 1946
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\backends\\scene3d\\mod.rs",
+    "bytes": 4033
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\backends\\scene3d\\participant.rs",
+    "bytes": 10618
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\backends\\scene3d\\pipelines.rs",
+    "bytes": 2171
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\backends\\scene3d\\residency.rs",
+    "bytes": 6245
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\backends\\surface\\depth_route.rs",
+    "bytes": 14378
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\backends\\surface\\diagnostics.rs",
+    "bytes": 1935
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\backends\\surface\\mod.rs",
+    "bytes": 43309
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\backends\\surface\\resident_text.rs",
+    "bytes": 7723
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\backends\\surface\\scatter3d.rs",
+    "bytes": 4827
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\backends\\surface\\scene.rs",
+    "bytes": 8778
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\backends\\surface\\scene3d.rs",
+    "bytes": 21163
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\backends\\surface\\text.rs",
+    "bytes": 3088
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\backends\\surface\\text_acceptance.rs",
+    "bytes": 6070
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\chart\\mod.rs",
+    "bytes": 481
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\chart\\text.rs",
+    "bytes": 11348
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\chart\\composition\\mod.rs",
+    "bytes": 153
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\chart\\composition\\plan.rs",
+    "bytes": 6052
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\chart\\composition\\README.md",
+    "bytes": 2459
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\chart\\composition\\types.rs",
+    "bytes": 9154
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\chart\\figure\\fills.rs",
+    "bytes": 721
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\chart\\figure\\images.rs",
+    "bytes": 880
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\chart\\figure\\markers.rs",
+    "bytes": 905
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\chart\\figure\\mod.rs",
+    "bytes": 1475
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\chart\\figure\\prepare.rs",
+    "bytes": 4698
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\chart\\figure\\types.rs",
+    "bytes": 4536
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\core\\mod.rs",
+    "bytes": 618
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\core\\validation.rs",
+    "bytes": 3531
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\core\\diagnostics\\completion.rs",
+    "bytes": 957
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\core\\diagnostics\\counters.rs",
+    "bytes": 2099
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\core\\diagnostics\\mod.rs",
+    "bytes": 570
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\core\\diagnostics\\transfer3d.rs",
+    "bytes": 3385
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\core\\memory\\mod.rs",
+    "bytes": 706
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\core\\memory\\arena\\mod.rs",
+    "bytes": 34805
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\core\\memory\\arena\\shadow.rs",
+    "bytes": 15396
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\core\\memory\\arena\\tests.rs",
+    "bytes": 1073
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\core\\memory\\arena\\shadow\\tests.rs",
+    "bytes": 8933
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\core\\memory\\upload\\budget.rs",
+    "bytes": 2391
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\core\\memory\\upload\\collector.rs",
+    "bytes": 19077
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\core\\memory\\upload\\mod.rs",
+    "bytes": 21258
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\core\\memory\\upload\\pool.rs",
+    "bytes": 8609
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\core\\memory\\upload\\recovery.rs",
+    "bytes": 11196
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\core\\memory\\upload\\tests.rs",
+    "bytes": 14887
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\core\\memory\\upload\\trace.rs",
+    "bytes": 3358
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\core\\memory\\upload\\transaction.rs",
+    "bytes": 2627
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\core\\memory\\upload\\budget\\tests.rs",
+    "bytes": 2303
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\core\\memory\\upload\\transaction\\tests.rs",
+    "bytes": 1346
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\core\\target\\clear.rs",
+    "bytes": 2234
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\core\\target\\contract.rs",
+    "bytes": 6409
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\core\\target\\encoded.wgsl",
+    "bytes": 505
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\core\\target\\export.rs",
+    "bytes": 8624
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\core\\target\\mod.rs",
+    "bytes": 761
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\core\\target\\text_blend.rs",
+    "bytes": 7905
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\mod.rs",
+    "bytes": 946
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\path_geometry.rs",
+    "bytes": 10584
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\path_geometry_tests.rs",
+    "bytes": 3465
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\fill\\error.rs",
+    "bytes": 891
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\fill\\fill.wgsl",
+    "bytes": 1517
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\fill\\mesh.rs",
+    "bytes": 6693
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\fill\\mod.rs",
+    "bytes": 1233
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\fill\\NOTICE.md",
+    "bytes": 970
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\fill\\path.rs",
+    "bytes": 7034
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\fill\\path_tests.rs",
+    "bytes": 4045
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\fill\\pipeline.rs",
+    "bytes": 5106
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\fill\\pipeline_tests.rs",
+    "bytes": 5853
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\fill\\scene.rs",
+    "bytes": 5182
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\fill\\simple_ring.rs",
+    "bytes": 2902
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\fill\\resources\\mod.rs",
+    "bytes": 18251
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\fill\\resources\\storage.rs",
+    "bytes": 3274
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\image\\clip.rs",
+    "bytes": 2970
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\image\\colors.rs",
+    "bytes": 9049
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\image\\dirty_rect.rs",
+    "bytes": 4683
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\image\\error.rs",
+    "bytes": 6019
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\image\\geometry.rs",
+    "bytes": 4157
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\image\\image.wgsl",
+    "bytes": 7901
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\image\\mod.rs",
+    "bytes": 2141
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\image\\pipeline.rs",
+    "bytes": 17168
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\image\\pipeline_tests.rs",
+    "bytes": 11182
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\image\\precision.rs",
+    "bytes": 1460
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\image\\prepare.rs",
+    "bytes": 20709
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\image\\request.rs",
+    "bytes": 13979
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\image\\resident.rs",
+    "bytes": 5423
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\image\\scene.rs",
+    "bytes": 25116
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\image\\resources\\mod.rs",
+    "bytes": 5615
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\marker\\attributes.rs",
+    "bytes": 953
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\marker\\circle.wgsl",
+    "bytes": 99
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\marker\\descriptor.rs",
+    "bytes": 10140
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\marker\\error.rs",
+    "bytes": 6658
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\marker\\glyph.rs",
+    "bytes": 4217
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\marker\\marker.wgsl",
+    "bytes": 10947
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\marker\\mod.rs",
+    "bytes": 2487
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\marker\\NOTICE.md",
+    "bytes": 1265
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\marker\\pipeline.rs",
+    "bytes": 7076
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\marker\\pipeline_tests.rs",
+    "bytes": 6405
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\marker\\precision.rs",
+    "bytes": 10107
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\marker\\scene.rs",
+    "bytes": 19724
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\marker\\shape.rs",
+    "bytes": 3865
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\marker\\style.rs",
+    "bytes": 11065
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\marker\\resources\\encode.rs",
+    "bytes": 4551
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\marker\\resources\\layout.rs",
+    "bytes": 9787
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\marker\\resources\\mod.rs",
+    "bytes": 27928
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\marker\\resources\\resident.rs",
+    "bytes": 8865
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\marker\\resources\\upload.rs",
+    "bytes": 11093
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\marker\\scene\\tests.rs",
+    "bytes": 3815
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\mesh3d\\mesh.wgsl",
+    "bytes": 606
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\mesh3d\\mod.rs",
+    "bytes": 8801
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\rect\\mod.rs",
+    "bytes": 7537
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\rect\\rect.wgsl",
+    "bytes": 1099
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\scatter3d\\mod.rs",
+    "bytes": 13062
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\scatter3d\\points.wgsl",
+    "bytes": 1165
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\depth.rs",
+    "bytes": 8188
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\depth_fs.wgsl",
+    "bytes": 1711
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\draw_ranges.rs",
+    "bytes": 2330
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\error.rs",
+    "bytes": 7630
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\frame.rs",
+    "bytes": 678
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\instanced.wgsl",
+    "bytes": 5233
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\LICENSE-pygfx.txt",
+    "bytes": 1370
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\line.wgsl",
+    "bytes": 13809
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\mod.rs",
+    "bytes": 2472
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\NOTICE.md",
+    "bytes": 12806
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\pipeline.rs",
+    "bytes": 6842
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\prepare.rs",
+    "bytes": 19490
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\README.md",
+    "bytes": 18592
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\renderer.rs",
+    "bytes": 34342
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\round_geometry.rs",
+    "bytes": 8962
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\tests.rs",
+    "bytes": 7988
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\types.rs",
+    "bytes": 7260
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\curve\\buffers.rs",
+    "bytes": 9745
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\curve\\encoding.rs",
+    "bytes": 3640
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\curve\\flatten.wgsl",
+    "bytes": 13678
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\curve\\mod.rs",
+    "bytes": 1056
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\curve\\pipeline.rs",
+    "bytes": 3277
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\curve\\resources.rs",
+    "bytes": 26435
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\curve\\types.rs",
+    "bytes": 5827
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\curve\\prepare\\bounds.rs",
+    "bytes": 4407
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\curve\\prepare\\mod.rs",
+    "bytes": 8289
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\curve\\prepare\\precision.rs",
+    "bytes": 3142
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\curve\\prepare\\tests.rs",
+    "bytes": 19950
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\curve\\prepare\\topology.rs",
+    "bytes": 19656
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\dash\\buffers.rs",
+    "bytes": 5952
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\dash\\cache.rs",
+    "bytes": 2402
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\dash\\dash.wgsl",
+    "bytes": 12656
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\dash\\dash_render.wgsl",
+    "bytes": 1350
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\dash\\depth_render.wgsl",
+    "bytes": 2157
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\dash\\encoding.rs",
+    "bytes": 5838
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\dash\\mod.rs",
+    "bytes": 28709
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\dash\\pipeline.rs",
+    "bytes": 12831
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\dash\\resources.rs",
+    "bytes": 28019
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\frame\\identity.rs",
+    "bytes": 3370
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\frame\\plan.rs",
+    "bytes": 6025
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\frame\\stats.rs",
+    "bytes": 13536
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\frame\\tests.rs",
+    "bytes": 8867
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\frame\\plan\\contract.rs",
+    "bytes": 16158
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\frame\\plan\\update.rs",
+    "bytes": 7247
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\instanced\\classify.rs",
+    "bytes": 10469
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\instanced\\descriptor.rs",
+    "bytes": 5475
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\instanced\\mod.rs",
+    "bytes": 2303
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\instanced\\pipeline.rs",
+    "bytes": 4742
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\instanced\\resources.rs",
+    "bytes": 9298
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\instanced\\resources\\ledger.rs",
+    "bytes": 2033
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\instanced\\resources\\tests.rs",
+    "bytes": 3843
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\projected3d\\compact.wgsl",
+    "bytes": 4103
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\projected3d\\direct_probe.wgsl",
+    "bytes": 2113
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\projected3d\\mod.rs",
+    "bytes": 13118
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\renderer\\batch.rs",
+    "bytes": 11250
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\renderer\\compute.rs",
+    "bytes": 20778
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\renderer\\diagnostics.rs",
+    "bytes": 6287
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\renderer\\identities.rs",
+    "bytes": 1796
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\renderer\\instancing.rs",
+    "bytes": 5653
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\renderer\\layout.rs",
+    "bytes": 11198
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\renderer\\prepare.rs",
+    "bytes": 36699
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\renderer\\store.rs",
+    "bytes": 24064
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\resources\\batch.rs",
+    "bytes": 4047
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\resources\\buffers.rs",
+    "bytes": 4327
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\resources\\encoding.rs",
+    "bytes": 11839
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\resources\\legacy.rs",
+    "bytes": 3967
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\resources\\mod.rs",
+    "bytes": 13652
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\resources\\plan.rs",
+    "bytes": 8145
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\resources\\short_cache.rs",
+    "bytes": 291
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\stroke\\resources\\update.rs",
+    "bytes": 18993
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\text\\adapt.rs",
+    "bytes": 7366
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\text\\batch.rs",
+    "bytes": 10769
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\text\\clip.rs",
+    "bytes": 4322
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\text\\encode.rs",
+    "bytes": 7814
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\text\\error.rs",
+    "bytes": 2247
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\text\\identity.rs",
+    "bytes": 18501
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\text\\layout.rs",
+    "bytes": 5342
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\text\\mod.rs",
+    "bytes": 3398
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\text\\resources.rs",
+    "bytes": 10981
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\text\\rotation.rs",
+    "bytes": 21486
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\text\\stats.rs",
+    "bytes": 2407
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\text\\identity\\registry.rs",
+    "bytes": 7850
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\text\\resident\\atlas.rs",
+    "bytes": 31246
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\text\\resident\\descriptor.rs",
+    "bytes": 9261
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\text\\resident\\encode.rs",
+    "bytes": 21764
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\text\\resident\\gpu.rs",
+    "bytes": 38530
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\text\\resident\\key.rs",
+    "bytes": 2797
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\text\\resident\\mask_upload.rs",
+    "bytes": 3662
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\text\\resident\\mod.rs",
+    "bytes": 1962
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\text\\resident\\overlay.rs",
+    "bytes": 42417
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\text\\resident\\overlay_atlas.rs",
+    "bytes": 1964
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\text\\resident\\overlay_glyphs.rs",
+    "bytes": 8394
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\text\\resident\\overlay_prepare.rs",
+    "bytes": 14498
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\text\\resident\\overlay_recovery_tests.rs",
+    "bytes": 7311
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\text\\resident\\overlay_transaction.rs",
+    "bytes": 12933
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\text\\resident\\overlay_updates.rs",
+    "bytes": 4073
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\text\\resident\\pack.rs",
+    "bytes": 6340
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\text\\resident\\receipt.rs",
+    "bytes": 1035
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\text\\resident\\resident.wgsl",
+    "bytes": 7359
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\text\\resident\\rotate.rs",
+    "bytes": 10008
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\primitives\\text\\resident\\store.rs",
+    "bytes": 22778
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\projection3d\\mod.rs",
+    "bytes": 11427
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\render\\projection3d\\segments.wgsl",
+    "bytes": 2119
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\solve\\mod.rs",
+    "bytes": 425
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\solve\\scatter3d.rs",
+    "bytes": 4821
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\solve\\axes\\chart.rs",
+    "bytes": 22178
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\solve\\axes\\display.rs",
+    "bytes": 1646
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\solve\\axes\\error.rs",
+    "bytes": 3976
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\solve\\axes\\mod.rs",
+    "bytes": 5652
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\solve\\axes\\placement.rs",
+    "bytes": 6905
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\solve\\axes\\request.rs",
+    "bytes": 15566
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\solve\\axes\\solution.rs",
+    "bytes": 11559
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\solve\\axes\\solve.rs",
+    "bytes": 4139
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\solve\\axes\\layout\\assembly.rs",
+    "bytes": 23694
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\solve\\axes\\layout\\axis_work.rs",
+    "bytes": 21639
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\solve\\axes\\layout\\cache.rs",
+    "bytes": 8814
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\solve\\axes\\layout\\chart_convergence.rs",
+    "bytes": 15445
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\solve\\axes\\layout\\collision.rs",
+    "bytes": 6915
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\solve\\axes\\layout\\convergence.rs",
+    "bytes": 11647
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\solve\\axes\\layout\\dependencies.rs",
+    "bytes": 5213
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\solve\\axes\\layout\\error.rs",
+    "bytes": 2775
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\solve\\axes\\layout\\margins.rs",
+    "bytes": 10309
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\solve\\axes\\layout\\measure.rs",
+    "bytes": 6990
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\solve\\axes\\layout\\mod.rs",
+    "bytes": 2992
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\solve\\axes\\layout\\product_cache.rs",
+    "bytes": 8580
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\solve\\axes\\layout\\state.rs",
+    "bytes": 9581
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\solve\\axes\\layout\\assembly\\furniture.rs",
+    "bytes": 6299
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\solve\\axis\\error.rs",
+    "bytes": 1961
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\solve\\axis\\formatter.rs",
+    "bytes": 16554
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\solve\\axis\\locator.rs",
+    "bytes": 17101
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\solve\\axis\\mod.rs",
+    "bytes": 3652
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\solve\\camera3d\\matrix.rs",
+    "bytes": 3624
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\solve\\camera3d\\mod.rs",
+    "bytes": 7794
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\solve\\transform\\mod.rs",
+    "bytes": 3509
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\text\\cache.rs",
+    "bytes": 7029
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\text\\error.rs",
+    "bytes": 5184
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\text\\fonts.rs",
+    "bytes": 15849
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\text\\glyph.rs",
+    "bytes": 6357
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\text\\metrics.rs",
+    "bytes": 4313
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\text\\mod.rs",
+    "bytes": 2869
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\text\\numeric.rs",
+    "bytes": 8404
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\text\\raster.rs",
+    "bytes": 11535
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\text\\service.rs",
+    "bytes": 38048
+  },
+  {
+    "path": "tmp\\wave-web-probe\\engine\\src-core\\plotq-core\\src\\text\\types.rs",
+    "bytes": 6992
+  },
+  {
+    "path": "tmp\\wave-web-probe\\src\\lib.rs",
+    "bytes": 20685
+  }
+]

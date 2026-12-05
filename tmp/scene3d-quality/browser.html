@@ -1,0 +1,29 @@
+<!doctype html><meta charset="utf-8"><title>3D quality capture</title><p id="status">Rendering shared mesh…</p>
+<script>
+async function save(name,data){let r=await fetch('/capture',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,data})});if(!r.ok)throw Error(await r.text());}
+function compile(gl,type,src){let shader=gl.createShader(type);gl.shaderSource(shader,src);gl.compileShader(shader);if(!gl.getShaderParameter(shader,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(shader));return shader;}
+(async()=>{
+ const mesh=new Float32Array(await(await fetch('mesh.bin')).arrayBuffer());const cameras=await(await fetch('cameras.json')).json();const count=mesh.length/6;
+ let output=document.createElement('canvas');output.width=1920;output.height=1080;
+ let gl=output.getContext('webgl2',{antialias:true,alpha:false,preserveDrawingBuffer:true});if(!gl)throw Error('WebGL2 unavailable');
+ let program=gl.createProgram();gl.attachShader(program,compile(gl,gl.VERTEX_SHADER,`#version 300 es
+ precision highp float;layout(location=0)in vec3 position;layout(location=1)in vec3 color;uniform mat4 matrix;out vec3 rgb;void main(){vec4 q=matrix*vec4(position,1.);gl_Position=vec4(q.xy,2.*q.z-q.w,q.w);rgb=color;}`));
+ gl.attachShader(program,compile(gl,gl.FRAGMENT_SHADER,`#version 300 es
+ precision highp float;in vec3 rgb;out vec4 result;void main(){result=vec4(rgb,1.);}`));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));gl.useProgram(program);
+ let buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,mesh,gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,24,0);gl.enableVertexAttribArray(1);gl.vertexAttribPointer(1,3,gl.FLOAT,false,24,12);
+ gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LESS);gl.disable(gl.CULL_FACE);gl.viewport(0,0,1920,1080);
+ let ext=gl.getExtension('WEBGL_debug_renderer_info');let info={userAgent:navigator.userAgent,samples:gl.getParameter(gl.SAMPLES),attributes:gl.getContextAttributes(),renderer:ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER),triangles:count/3};
+ for(let view=0;view<cameras.length;view++){
+  const matrix=cameras[view].wgpu_clip;
+  const flat=new Float32Array(Array.from({length:16},(_,i)=>matrix[i%4][Math.floor(i/4)]));gl.uniformMatrix4fv(gl.getUniformLocation(program,'matrix'),false,flat);gl.clearColor(1,1,1,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.drawArrays(gl.TRIANGLES,0,count);gl.finish();await save(`webgl-view${view}.png`,output.toDataURL());
+  let projected=new Float64Array(count*3);
+  for(let i=0;i<count;i++){let p=[mesh[i*6],mesh[i*6+1],mesh[i*6+2],1],q=matrix.map(row=>row.reduce((s,v,k)=>s+v*p[k],0));projected[i*3]=960*(1+q[0]/q[3]);projected[i*3+1]=540*(1-q[1]/q[3]);projected[i*3+2]=q[2]/q[3];}
+  let order=Array.from({length:count/3},(_,i)=>i).sort((a,b)=>(projected[b*9+2]+projected[b*9+5]+projected[b*9+8])-(projected[a*9+2]+projected[a*9+5]+projected[a*9+8]));
+  let canvas=document.createElement('canvas');canvas.width=1920;canvas.height=1080;let ctx=canvas.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,1920,1080);
+  let svg='<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080"><rect width="1920" height="1080" fill="white"/>';
+  for(let tri of order){let offset=tri*18;let color=`rgb(${mesh[offset+3]*255},${mesh[offset+4]*255},${mesh[offset+5]*255})`;ctx.fillStyle=color;ctx.beginPath();let points=[];for(let v=0;v<3;v++){let x=projected[tri*9+v*3],y=projected[tri*9+v*3+1];if(v===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);points.push(`${x.toFixed(5)},${y.toFixed(5)}`);}ctx.closePath();ctx.fill();svg+=`<polygon points="${points.join(' ')}" fill="${color}"/>`;}
+  svg+='</svg>';await save(`canvas-view${view}.png`,canvas.toDataURL());let url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'})),image=new Image();image.src=url;await image.decode();ctx.clearRect(0,0,1920,1080);ctx.drawImage(image,0,0);URL.revokeObjectURL(url);await save(`svg-view${view}.png`,canvas.toDataURL());
+ }
+ await save('browser-info.json','data:application/json;base64,'+btoa(JSON.stringify(info)));document.getElementById('status').textContent='COMPLETE: nine browser images';
+})().catch(async e=>{document.getElementById('status').textContent=e.stack;await save('error.json','data:application/json;base64,'+btoa(JSON.stringify({message:String(e),stack:e.stack})));});
+</script>

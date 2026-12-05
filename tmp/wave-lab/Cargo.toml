@@ -1,0 +1,27 @@
+[package]
+name = "gx-wave-lab"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[features]
+default = ["video"]
+video = ["plotq/video"]
+diagnostics = ["video", "plotq/video-diagnostics"]
+
+[dependencies]
+plotq = { path = "../../src-core/plotq", default-features = false }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+
+[profile.dist]
+inherits = 'release'
+opt-level = 's'
+lto = 'fat'
+panic = 'abort'
+

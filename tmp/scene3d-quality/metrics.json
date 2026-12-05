@@ -1,0 +1,187 @@
+{
+  "scene": {
+    "size": [
+      1920,
+      1080
+    ],
+    "triangles": 20160,
+    "groups": [
+      {
+        "name": "torus",
+        "start": 0,
+        "count": 8960
+      },
+      {
+        "name": "winding tube",
+        "start": 8960,
+        "count": 8064
+      },
+      {
+        "name": "sphere",
+        "start": 17024,
+        "count": 3136
+      }
+    ],
+    "mesh_sha256": "800fd152c96fc6de815c69df699371742c4b90f4862d45d354112cd926a5ceff",
+    "light": [
+      -0.36,
+      -0.48,
+      0.8
+    ],
+    "shading": "per-face baked Lambert colors, identical across all renderers",
+    "geometry": "torus + winding tube + sphere",
+    "opaque": true
+  },
+  "browser": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+    "samples": 4,
+    "attributes": {
+      "alpha": false,
+      "antialias": true,
+      "depth": true,
+      "desynchronized": false,
+      "failIfMajorPerformanceCaveat": false,
+      "powerPreference": "default",
+      "premultipliedAlpha": true,
+      "preserveDrawingBuffer": true,
+      "stencil": false,
+      "xrCompatible": false
+    },
+    "renderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "triangles": 20160
+  },
+  "gx": "RendererInfo { adapter: \"Intel(R) Iris(R) Xe Graphics\", backend: \"Dx12\", device_type: \"IntegratedGpu\", driver: \"31.0.101.4502\", driver_info: \"\", format: \"Rgba8Unorm\", sample_count: 4, antialiasing: \"msaa4-gpu-resolve\", mapping: \"display bottom-left px -> NDC: x=2*x/width-1, y=2*y/height-1; full viewport; row0=top\" }",
+  "metrics": {
+    "0": {
+      "agg": {
+        "mean_rgb_difference_on_object_union": 2.5428137320071436,
+        "object_union_pixel_count": 326449,
+        "object_union_pixel_error_over32_percent": 2.034621028093209
+      },
+      "agg-aa": {
+        "mean_rgb_difference_on_object_union": 2.815135997056208,
+        "object_union_pixel_count": 326110,
+        "object_union_pixel_error_over32_percent": 1.1499187390757721
+      },
+      "canvas": {
+        "mean_rgb_difference_on_object_union": 2.7225816020703553,
+        "object_union_pixel_count": 325870,
+        "object_union_pixel_error_over32_percent": 1.345014883235646
+      },
+      "svg": {
+        "mean_rgb_difference_on_object_union": 2.7225693272368328,
+        "object_union_pixel_count": 325870,
+        "object_union_pixel_error_over32_percent": 1.345014883235646
+      },
+      "webgl": {
+        "mean_rgb_difference_on_object_union": 0.4106359615427952,
+        "object_union_pixel_count": 325418,
+        "object_union_pixel_error_over32_percent": 0.5995365960088256
+      },
+      "gx": {
+        "mean_rgb_difference_on_object_union": 0.0,
+        "object_union_pixel_count": 325270,
+        "object_union_pixel_error_over32_percent": 0.0
+      }
+    },
+    "1": {
+      "agg": {
+        "mean_rgb_difference_on_object_union": 2.4198844577539056,
+        "object_union_pixel_count": 325249,
+        "object_union_pixel_error_over32_percent": 2.029521996993073
+      },
+      "agg-aa": {
+        "mean_rgb_difference_on_object_union": 1.750742838381351,
+        "object_union_pixel_count": 324880,
+        "object_union_pixel_error_over32_percent": 0.8147623737995567
+      },
+      "canvas": {
+        "mean_rgb_difference_on_object_union": 1.84184770946084,
+        "object_union_pixel_count": 324647,
+        "object_union_pixel_error_over32_percent": 1.154792744118997
+      },
+      "svg": {
+        "mean_rgb_difference_on_object_union": 1.8418692713418985,
+        "object_union_pixel_count": 324647,
+        "object_union_pixel_error_over32_percent": 1.154792744118997
+      },
+      "webgl": {
+        "mean_rgb_difference_on_object_union": 0.382982967544252,
+        "object_union_pixel_count": 324185,
+        "object_union_pixel_error_over32_percent": 0.6086031124203772
+      },
+      "gx": {
+        "mean_rgb_difference_on_object_union": 0.0,
+        "object_union_pixel_count": 324055,
+        "object_union_pixel_error_over32_percent": 0.0
+      }
+    },
+    "2": {
+      "agg": {
+        "mean_rgb_difference_on_object_union": 2.6233204495796953,
+        "object_union_pixel_count": 389638,
+        "object_union_pixel_error_over32_percent": 2.0033980258599007
+      },
+      "agg-aa": {
+        "mean_rgb_difference_on_object_union": 2.4640911380434,
+        "object_union_pixel_count": 389124,
+        "object_union_pixel_error_over32_percent": 0.922585088557889
+      },
+      "canvas": {
+        "mean_rgb_difference_on_object_union": 2.4283427105280984,
+        "object_union_pixel_count": 388709,
+        "object_union_pixel_error_over32_percent": 1.1972966923842772
+      },
+      "svg": {
+        "mean_rgb_difference_on_object_union": 2.4283367077513858,
+        "object_union_pixel_count": 388709,
+        "object_union_pixel_error_over32_percent": 1.1972966923842772
+      },
+      "webgl": {
+        "mean_rgb_difference_on_object_union": 0.4292324975007472,
+        "object_union_pixel_count": 388116,
+        "object_union_pixel_error_over32_percent": 0.662946129507673
+      },
+      "gx": {
+        "mean_rgb_difference_on_object_union": 0.0,
+        "object_union_pixel_count": 387939,
+        "object_union_pixel_error_over32_percent": 0.0
+      }
+    }
+  },
+  "note": "Pixel differences are not quality rankings; all images have opaque flat per-face baked shading.",
+  "files": {
+    "agg-aa-view0.png": "eab03a1c594ad76a405d08df1e96119ae8ece78b0feee203650466df72d7e4c5",
+    "agg-aa-view1.png": "76e49611147063bcb300c969f45e5dd0231a762656177bf43eba31760e06d5b5",
+    "agg-aa-view2.png": "f50544066f4883e1527c7ac39d316ca6c69eca9540e3da1afed8c70da3621c86",
+    "agg-view0.png": "78a5e38cfc3b663a8c14401f3722b4d238630720fda5905663a2c953f9d8c95b",
+    "agg-view1.png": "4edd4aa3f8b20c8b6e02185213b62dc7336bcedaa6b101236dd867794983e833",
+    "agg-view2.png": "cc78e6dd9a5408191092a2438f7adfa91b89d06bf38f77ab56b5a7dc8697b564",
+    "agg.py": "2bd0a5b3bbff62d7be96564df02a0e1325e04a04c2123e987241c01d26509997",
+    "analyze.py": "21f61bb1ccffae7316ec6ace48a8a8abcbd30110c2f6c1f46e44c7f064709a46",
+    "canvas-view0.png": "9c6d012a46336beaef1dc5032ccd7af6e89388adb09359c885490f757d1d6d47",
+    "canvas-view1.png": "a193fe09b5db8a960cc97be9654c5fe6ae37f95ae7e39a1b9a221a12ebc98cdb",
+    "canvas-view2.png": "5a991d100afd286569893dcc07fda9e3a53d02f40e5fea31aa64f2997e0ac820",
+    "capture.py": "45f3480ff5b07ae15a87c21b36773bb5b30fe5de5b1f0a78b73a45cce596fece",
+    "compare-view0.png": "80bb8bb93f82d9fdb92e3f317f39f65cb2869920c59926dfaf728624d11d8e26",
+    "compare-view1.png": "a41b253d67ebedafb401255c65434f7c5b8406c5a3d28efd2f5f68e649a19993",
+    "compare-view2.png": "15bb68bbe49eabda319c024a276a3dad0d6325436f1b96f50cc0a9d76bc7b741",
+    "detail-view0-400.png": "b64ce517fb5d30a3db9655340c07dca1e3de6c718e641d1691bd68806cba4456",
+    "detail-view1-400.png": "8666ee5e0c3511e7054d44abceb41ca0da2d8a70c6d4e9b0409e4aded3d282cf",
+    "detail-view2-400.png": "e1853c13c3ec924897014cd8d1732661c3e1ee3b8fc462b5dce8627169d88479",
+    "edge-view0-400.png": "b0eb153cadf35763aed784a9694dd2fac00b4b060fb3550b5c7450d9ef3460e5",
+    "gx-view0.png": "726ce12ded87d451b02ceb39cbe704d371090593c8515d801923a95429269e7b",
+    "gx-view1.png": "7b7d4a3b850ef3fdd1ef2d0ffc3415d609e08922d71f8a50433f0c24ece16bf7",
+    "gx-view2.png": "7d8ba50dfa655de1240047c74972085029957aaaefc2ca2b397fa06e1f584a88",
+    "mesh.bin": "800fd152c96fc6de815c69df699371742c4b90f4862d45d354112cd926a5ceff",
+    "painter-aa-compare.png": "adb5e73fdfd6d307afae22b4a0d0a3cce36297ecfd07cc5b4fa0e24ce3150bba",
+    "prepare.py": "8f2b9c173e13a94a231973a82790c031ff0128cb7f536297ea336d9872726a35",
+    "server.py": "f9e54e8eea08ab3aada4ddaf61cc352e0824b4247bed2f49d587ef2867b830af",
+    "svg-view0.png": "a6e678437efcf864bfcad80facf2c8873a85338dbfc32b0b5fdf3eaaec7f3a2e",
+    "svg-view1.png": "acc07231eeba31be039c6791a8f3c03758d7c3c4ef53b222739c853bb4dcc279",
+    "svg-view2.png": "550186827eee5235aabfaca23ebf9917575a96fe810577c554fe59102095cc95",
+    "webgl-view0.png": "fcb34902eafaa06fcdb3ffe5c37b192716076565b461ec86edf41d90ee4e8935",
+    "webgl-view1.png": "b83e60b8eef8ab1e794a18687b0b130452bc61db9ddc87e245621a9754433770",
+    "webgl-view2.png": "085caac9af7098229897613c0f73b7034f60754e2fcdfac906d59a5290e012b3"
+  }
+}

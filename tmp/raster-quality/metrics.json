@@ -1,0 +1,706 @@
+{
+  "canvas": [
+    1920,
+    1080
+  ],
+  "native_device": "RendererInfo { adapter: \"Intel(R) Iris(R) Xe Graphics\", backend: \"Dx12\", device_type: \"IntegratedGpu\", driver: \"31.0.101.4502\", driver_info: \"\", format: \"Rgba8Unorm\", sample_count: 4, antialiasing: \"msaa4-gpu-resolve\", mapping: \"display bottom-left px -> NDC: x=2*x/width-1, y=2*y/height-1; full viewport; row0=top\" }",
+  "browser": {
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 Edg/158.0.0.0",
+    "devicePixelRatio": 1,
+    "backingSize": [
+      1920,
+      1080
+    ],
+    "pixi": "8.14.0",
+    "webglVersion": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+    "webglRenderer": "ANGLE (Intel, Intel(R) Iris(R) Xe Graphics (0x000046A6) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "webglAttributes": {
+      "alpha": false,
+      "antialias": true,
+      "depth": true,
+      "desynchronized": false,
+      "failIfMajorPerformanceCaveat": false,
+      "powerPreference": "default",
+      "premultipliedAlpha": true,
+      "preserveDrawingBuffer": true,
+      "stencil": true,
+      "xrCompatible": false
+    },
+    "samples": 4,
+    "fontLoaded": true,
+    "webglText": "Canvas2D text bitmap -> WebGL texture, no independent font rasterizer",
+    "svg": "SVG image rendered by browser at native 1920x1080; embedded identical font",
+    "phases": [
+      0,
+      0.25,
+      0.5,
+      0.75
+    ]
+  },
+  "svg_dom": [
+    {
+      "fontLoaded": true,
+      "svgTextLength": 273.625,
+      "canvasTextLength": 273.625,
+      "fontFamily": "QualityFont",
+      "phase": 0,
+      "devicePixelRatio": 1,
+      "grayscaleTextRequested": true
+    },
+    {
+      "fontLoaded": true,
+      "svgTextLength": 273.625,
+      "canvasTextLength": 273.625,
+      "fontFamily": "QualityFont",
+      "phase": 1,
+      "devicePixelRatio": 1,
+      "grayscaleTextRequested": true
+    },
+    {
+      "fontLoaded": true,
+      "svgTextLength": 273.625,
+      "canvasTextLength": 273.625,
+      "fontFamily": "QualityFont",
+      "phase": 2,
+      "devicePixelRatio": 1,
+      "grayscaleTextRequested": true
+    },
+    {
+      "fontLoaded": true,
+      "svgTextLength": 273.625,
+      "canvasTextLength": 273.625,
+      "fontFamily": "QualityFont",
+      "phase": 3,
+      "devicePixelRatio": 1,
+      "grayscaleTextRequested": true
+    }
+  ],
+  "matplotlib": "3.11.2",
+  "font": {
+    "family": "DejaVu Sans",
+    "sha256": "3fdf69cabf06049ea70a00b5919340e2ce1e6d02b0cc3c4b44fb6801bd1e0d22"
+  },
+  "regions": {
+    "thin": [
+      80,
+      105,
+      600,
+      420
+    ],
+    "curves": [
+      690,
+      90,
+      1220,
+      470
+    ],
+    "angles": [
+      1330,
+      145,
+      1850,
+      440
+    ],
+    "dash_join": [
+      55,
+      560,
+      620,
+      910
+    ],
+    "text": [
+      695,
+      565,
+      1270,
+      865
+    ],
+    "dense": [
+      1330,
+      600,
+      1865,
+      915
+    ]
+  },
+  "crops": {
+    "thin": [
+      100,
+      105,
+      280,
+      190
+    ],
+    "curves": [
+      750,
+      110,
+      930,
+      220
+    ],
+    "angles": [
+      1350,
+      230,
+      1530,
+      340
+    ],
+    "dash_join": [
+      80,
+      600,
+      260,
+      710
+    ],
+    "text": [
+      695,
+      570,
+      925,
+      640
+    ],
+    "dense": [
+      1480,
+      690,
+      1660,
+      800
+    ]
+  },
+  "metrics": {
+    "agg": {
+      "thin_effective_width": {
+        "0.5": [
+          0.5015384615384616,
+          0.5015384615384616,
+          0.5015384615384616,
+          0.5015384615384616
+        ],
+        "1.0": [
+          1.0030769230769232,
+          1.0046153846153845,
+          1.0,
+          1.0046153846153845
+        ],
+        "1.5": [
+          1.5076923076923079,
+          1.5015384615384617,
+          1.5015384615384622,
+          1.5015384615384617
+        ]
+      },
+      "regions": {
+        "thin": {
+          "mean_abs_rgb_difference_to_agg": 0.0,
+          "mean_abs_rgb_difference_on_ink_union": 0.0,
+          "ink_mass_phases": [
+            1366913.6666666667,
+            1367322.6666666665,
+            1367682.6666666667,
+            1368033.6666666667
+          ],
+          "ink_mass_phase_range_percent": 0.08190198842671277,
+          "rgb_difference_to_4x_agg_area_reference": 0.08868742368742369
+        },
+        "curves": {
+          "mean_abs_rgb_difference_to_agg": 0.0,
+          "mean_abs_rgb_difference_on_ink_union": 0.0,
+          "ink_mass_phases": [
+            629999.3333333333,
+            629988.3333333334,
+            630007.6666666667,
+            629972.6666666666
+          ],
+          "ink_mass_phase_range_percent": 0.005555626103207091,
+          "rgb_difference_to_4x_agg_area_reference": 0.2865028136378683
+        },
+        "angles": {
+          "mean_abs_rgb_difference_to_agg": 0.0,
+          "mean_abs_rgb_difference_on_ink_union": 0.0,
+          "ink_mass_phases": [
+            868228.6666666666,
+            868079.6666666665,
+            868174.6666666666,
+            868362.3333333333
+          ],
+          "ink_mass_phase_range_percent": 0.03255735738688172,
+          "rgb_difference_to_4x_agg_area_reference": 0.050304215558452846
+        },
+        "dash_join": {
+          "mean_abs_rgb_difference_to_agg": 0.0,
+          "mean_abs_rgb_difference_on_ink_union": 0.0,
+          "ink_mass_phases": [
+            682866.6666666666,
+            682844.6666666666,
+            682911.3333333333,
+            682798.6666666666
+          ],
+          "ink_mass_phase_range_percent": 0.01649934637204189,
+          "rgb_difference_to_4x_agg_area_reference": 0.025077117572692795
+        },
+        "text": {
+          "mean_abs_rgb_difference_to_agg": 0.0,
+          "mean_abs_rgb_difference_on_ink_union": 0.0,
+          "ink_mass_phases": [
+            1241848.0,
+            1241777.9999999998,
+            1241725.0,
+            1241769.0
+          ],
+          "ink_mass_phase_range_percent": 0.009905136175490022,
+          "rgb_difference_to_4x_agg_area_reference": 5.537580676328503
+        },
+        "dense": {
+          "mean_abs_rgb_difference_to_agg": 0.0,
+          "mean_abs_rgb_difference_on_ink_union": 0.0,
+          "ink_mass_phases": [
+            4871552.333333334,
+            4872467.0,
+            4874449.666666667,
+            4873404.333333333
+          ],
+          "ink_mass_phase_range_percent": 0.05945725757161066,
+          "rgb_difference_to_4x_agg_area_reference": 0.712398753894081
+        }
+      }
+    },
+    "canvas": {
+      "thin_effective_width": {
+        "0.5": [
+          0.5015384615384616,
+          0.37692307692307697,
+          0.5030769230769233,
+          0.37692307692307697
+        ],
+        "1.0": [
+          1.005866666666667,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "1.5": [
+          1.4984615384615378,
+          1.5030769230769228,
+          1.5015384615384622,
+          1.5027897435897437
+        ]
+      },
+      "regions": {
+        "thin": {
+          "mean_abs_rgb_difference_to_agg": 0.2355962555962556,
+          "mean_abs_rgb_difference_on_ink_union": 3.474431732876918,
+          "ink_mass_phases": [
+            1338955.0,
+            1339132.3333333333,
+            1339607.0,
+            1339803.6666666665
+          ],
+          "ink_mass_phase_range_percent": 0.06336291057254796,
+          "rgb_difference_to_4x_agg_area_reference": 0.2061925111925112
+        },
+        "curves": {
+          "mean_abs_rgb_difference_to_agg": 0.5410691823899371,
+          "mean_abs_rgb_difference_on_ink_union": 17.13153412115405,
+          "ink_mass_phases": [
+            631691.3333333334,
+            629770.3333333333,
+            629518.6666666666,
+            630617.0
+          ],
+          "ink_mass_phase_range_percent": 0.3446492646460198,
+          "rgb_difference_to_4x_agg_area_reference": 0.4836229725256538
+        },
+        "angles": {
+          "mean_abs_rgb_difference_to_agg": 0.3411734028683181,
+          "mean_abs_rgb_difference_on_ink_union": 6.008541842942907,
+          "ink_mass_phases": [
+            863668.6666666666,
+            863605.3333333334,
+            863985.6666666666,
+            863954.3333333333
+          ],
+          "ink_mass_phase_range_percent": 0.04403007551292114,
+          "rgb_difference_to_4x_agg_area_reference": 0.34483268144285095
+        },
+        "dash_join": {
+          "mean_abs_rgb_difference_to_agg": 0.23124820901812052,
+          "mean_abs_rgb_difference_on_ink_union": 6.7999794270431515,
+          "ink_mass_phases": [
+            678525.3333333334,
+            678642.0,
+            678638.6666666666,
+            678596.3333333333
+          ],
+          "ink_mass_phase_range_percent": 0.017192243792888164,
+          "rgb_difference_to_4x_agg_area_reference": 0.2265638432364096
+        },
+        "text": {
+          "mean_abs_rgb_difference_to_agg": 4.712668599033816,
+          "mean_abs_rgb_difference_on_ink_union": 77.17264225709305,
+          "ink_mass_phases": [
+            1265946.6666666665,
+            1265989.6666666667,
+            1265822.6666666667,
+            1265937.3333333333
+          ],
+          "ink_mass_phase_range_percent": 0.013191944303663813,
+          "rgb_difference_to_4x_agg_area_reference": 3.1498202898550725
+        },
+        "dense": {
+          "mean_abs_rgb_difference_to_agg": 3.377898432477872,
+          "mean_abs_rgb_difference_on_ink_union": 9.363996377361888,
+          "ink_mass_phases": [
+            5043078.0,
+            5045912.0,
+            5046965.0,
+            5042644.333333334
+          ],
+          "ink_mass_phase_range_percent": 0.08564849512678852,
+          "rgb_difference_to_4x_agg_area_reference": 3.665181229293379
+        }
+      }
+    },
+    "svg": {
+      "thin_effective_width": {
+        "0.5": [
+          0.5015384615384616,
+          0.37692307692307697,
+          0.5030769230769233,
+          0.37692307692307697
+        ],
+        "1.0": [
+          1.005866666666667,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "1.5": [
+          1.4984615384615378,
+          1.5030769230769228,
+          1.5015384615384622,
+          1.5027897435897437
+        ]
+      },
+      "regions": {
+        "thin": {
+          "mean_abs_rgb_difference_to_agg": 0.2355962555962556,
+          "mean_abs_rgb_difference_on_ink_union": 3.474431732876918,
+          "ink_mass_phases": [
+            1338955.0,
+            1339132.3333333333,
+            1339607.0,
+            1339803.6666666665
+          ],
+          "ink_mass_phase_range_percent": 0.06336291057254796,
+          "rgb_difference_to_4x_agg_area_reference": 0.2061925111925112
+        },
+        "curves": {
+          "mean_abs_rgb_difference_to_agg": 0.5410675273088381,
+          "mean_abs_rgb_difference_on_ink_union": 17.131480890024488,
+          "ink_mass_phases": [
+            631689.0,
+            629770.0,
+            629519.6666666666,
+            630618.0
+          ],
+          "ink_mass_phase_range_percent": 0.3441205902609387,
+          "rgb_difference_to_4x_agg_area_reference": 0.4836180072823568
+        },
+        "angles": {
+          "mean_abs_rgb_difference_to_agg": 0.34116688396349415,
+          "mean_abs_rgb_difference_on_ink_union": 6.008541842942907,
+          "ink_mass_phases": [
+            863714.3333333333,
+            863636.0,
+            864023.0,
+            864002.3333333333
+          ],
+          "ink_mass_phase_range_percent": 0.044799759833156594,
+          "rgb_difference_to_4x_agg_area_reference": 0.34494350282485875
+        },
+        "dash_join": {
+          "mean_abs_rgb_difference_to_agg": 0.23125158027812895,
+          "mean_abs_rgb_difference_on_ink_union": 6.800082291827393,
+          "ink_mass_phases": [
+            678528.6666666667,
+            678657.6666666666,
+            678636.0,
+            678582.6666666666
+          ],
+          "ink_mass_phase_range_percent": 0.019009690889883208,
+          "rgb_difference_to_4x_agg_area_reference": 0.22656721449641803
+        },
+        "text": {
+          "mean_abs_rgb_difference_to_agg": 4.712668599033816,
+          "mean_abs_rgb_difference_on_ink_union": 77.17264225709305,
+          "ink_mass_phases": [
+            1265946.6666666665,
+            1265989.6666666667,
+            1265822.6666666667,
+            1265937.3333333333
+          ],
+          "ink_mass_phase_range_percent": 0.013191944303663813,
+          "rgb_difference_to_4x_agg_area_reference": 3.1498202898550725
+        },
+        "dense": {
+          "mean_abs_rgb_difference_to_agg": 3.378117984473125,
+          "mean_abs_rgb_difference_on_ink_union": 9.364587024880324,
+          "ink_mass_phases": [
+            5043079.0,
+            5045894.0,
+            5046907.666666666,
+            5042635.666666667
+          ],
+          "ink_mass_phase_range_percent": 0.08468412502542734,
+          "rgb_difference_to_4x_agg_area_reference": 3.6654086930722443
+        }
+      }
+    },
+    "webgl": {
+      "thin_effective_width": {
+        "0.5": [
+          0.5015384615384616,
+          0.5015384615384616,
+          0.5015384615384616,
+          0.5015384615384616
+        ],
+        "1.0": [
+          1.0030769230769232,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "1.5": [
+          1.4984615384615378,
+          1.5015384615384617,
+          1.5015384615384622,
+          1.5015384615384617
+        ]
+      },
+      "regions": {
+        "thin": {
+          "mean_abs_rgb_difference_to_agg": 0.05876271876271876,
+          "mean_abs_rgb_difference_on_ink_union": 0.8651773113533315,
+          "ink_mass_phases": [
+            1366224.3333333333,
+            1366461.6666666665,
+            1366866.3333333335,
+            1367053.0
+          ],
+          "ink_mass_phase_range_percent": 0.060634826634645964,
+          "rgb_difference_to_4x_agg_area_reference": 0.03828042328042328
+        },
+        "curves": {
+          "mean_abs_rgb_difference_to_agg": 0.4965855676928169,
+          "mean_abs_rgb_difference_on_ink_union": 17.00133705383095,
+          "ink_mass_phases": [
+            625203.6666666666,
+            625299.6666666666,
+            625454.6666666667,
+            627252.3333333334
+          ],
+          "ink_mass_phase_range_percent": 0.32736628470827567,
+          "rgb_difference_to_4x_agg_area_reference": 0.6038662694472029
+        },
+        "angles": {
+          "mean_abs_rgb_difference_to_agg": 0.8184354628422426,
+          "mean_abs_rgb_difference_on_ink_union": 15.598044217687075,
+          "ink_mass_phases": [
+            864442.0,
+            864277.6666666666,
+            864711.6666666666,
+            864823.0
+          ],
+          "ink_mass_phase_range_percent": 0.06307613966700219,
+          "rgb_difference_to_4x_agg_area_reference": 0.8090699695784441
+        },
+        "dash_join": {
+          "mean_abs_rgb_difference_to_agg": 0.38593004635482514,
+          "mean_abs_rgb_difference_on_ink_union": 11.989193548387096,
+          "ink_mass_phases": [
+            679590.3333333333,
+            680341.3333333333,
+            677708.3333333333,
+            680560.0
+          ],
+          "ink_mass_phase_range_percent": 0.41964044833592,
+          "rgb_difference_to_4x_agg_area_reference": 0.38219974715549937
+        },
+        "text": {
+          "mean_abs_rgb_difference_to_agg": 4.712684057971014,
+          "mean_abs_rgb_difference_on_ink_union": 77.17289586305279,
+          "ink_mass_phases": [
+            1265946.0,
+            1265990.0,
+            1265822.3333333333,
+            1265936.3333333333
+          ],
+          "ink_mass_phase_range_percent": 0.013244611115315613,
+          "rgb_difference_to_4x_agg_area_reference": 3.149808695652174
+        },
+        "dense": {
+          "mean_abs_rgb_difference_to_agg": 4.981310389160856,
+          "mean_abs_rgb_difference_on_ink_union": 14.429017638773477,
+          "ink_mass_phases": [
+            4836219.666666666,
+            4827730.0,
+            4833872.0,
+            4824249.0
+          ],
+          "ink_mass_phase_range_percent": 0.24781332959965122,
+          "rgb_difference_to_4x_agg_area_reference": 4.777172526331404
+        }
+      }
+    },
+    "gx": {
+      "thin_effective_width": {
+        "0.5": [
+          0.5015384615384616,
+          0.5015384615384616,
+          0.5015384615384616,
+          0.5015384615384616
+        ],
+        "1.0": [
+          1.0030769230769232,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "1.5": [
+          1.4984615384615378,
+          1.5015384615384617,
+          1.5015384615384622,
+          1.5015384615384617
+        ]
+      },
+      "regions": {
+        "thin": {
+          "mean_abs_rgb_difference_to_agg": 0.07951973951973952,
+          "mean_abs_rgb_difference_on_ink_union": 1.1685275226604237,
+          "ink_mass_phases": [
+            1365240.3333333335,
+            1365612.6666666667,
+            1365953.3333333333,
+            1366216.6666666667
+          ],
+          "ink_mass_phase_range_percent": 0.07148667200070406,
+          "rgb_difference_to_4x_agg_area_reference": 0.08024623524623524
+        },
+        "curves": {
+          "mean_abs_rgb_difference_to_agg": 0.6174346242965906,
+          "mean_abs_rgb_difference_on_ink_union": 21.207492461145907,
+          "ink_mass_phases": [
+            625605.3333333333,
+            627924.3333333333,
+            626726.3333333333,
+            625482.6666666666
+          ],
+          "ink_mass_phase_range_percent": 0.3897719581291736,
+          "rgb_difference_to_4x_agg_area_reference": 0.5382571996027805
+        },
+        "angles": {
+          "mean_abs_rgb_difference_to_agg": 0.8198848326814429,
+          "mean_abs_rgb_difference_on_ink_union": 15.62640306122449,
+          "ink_mass_phases": [
+            864362.9999999999,
+            864359.6666666666,
+            864849.9999999999,
+            864744.6666666665
+          ],
+          "ink_mass_phase_range_percent": 0.056713515397459856,
+          "rgb_difference_to_4x_agg_area_reference": 0.8102498913515863
+        },
+        "dash_join": {
+          "mean_abs_rgb_difference_to_agg": 0.8556729877791824,
+          "mean_abs_rgb_difference_on_ink_union": 25.060642389729757,
+          "ink_mass_phases": [
+            682403.3333333333,
+            679598.0,
+            679696.0,
+            679274.0
+          ],
+          "ink_mass_phase_range_percent": 0.4600317974683927,
+          "rgb_difference_to_4x_agg_area_reference": 0.8520775389801939
+        },
+        "text": {
+          "mean_abs_rgb_difference_to_agg": 6.030987439613527,
+          "mean_abs_rgb_difference_on_ink_union": 97.97359486986043,
+          "ink_mass_phases": [
+            1241764.0,
+            1241765.3333333333,
+            1241750.0,
+            1241728.6666666665
+          ],
+          "ink_mass_phase_range_percent": 0.0029528172023676447,
+          "rgb_difference_to_4x_agg_area_reference": 4.528946859903382
+        },
+        "dense": {
+          "mean_abs_rgb_difference_to_agg": 4.9557434604163575,
+          "mean_abs_rgb_difference_on_ink_union": 14.352958510136729,
+          "ink_mass_phases": [
+            4827583.0,
+            4831326.0,
+            4823391.666666667,
+            4838943.666666666
+          ],
+          "ink_mass_phase_range_percent": 0.32196684088650535,
+          "rgb_difference_to_4x_agg_area_reference": 4.748061118528408
+        }
+      }
+    }
+  },
+  "limits": [
+    "Pixel difference is not a quality score",
+    "4x Agg is an Agg-derived surrogate, not independent ground truth",
+    "Only 4 static X phases; not a complete temporal animation study",
+    "WebGL text is a Canvas2D bitmap",
+    "Unicode math/Greek glyphs only; not TeX/MathJax/MathText formula layout",
+    "SVG is direct browser DOM screenshot at 1:1 with verified shared font, not an arbitrary SVG viewer",
+    "WebGL represents pinned PixiJS 8.14.0, not every possible WebGL line renderer"
+  ],
+  "hashes": {
+    "agg-4x-area-reference.png": "d9bf1c4a312d329b5a197356ae722bd22342cd14700a4ba036a93df95c11bf35",
+    "agg-phase0.png": "9eb7ebadde4d0a4660bcd9bd3c7170b3a62a1de8864cda027ca87760d7fefb85",
+    "agg-phase1.png": "d5d7d3f616d9031aa38f6ece411e7ec8dc90bfb6b7d856598555e340f8e3749a",
+    "agg-phase2.png": "ee7c02fc2aa562bbd04d1e09b3cb2e93075023809c7c379a74288237c4f80289",
+    "agg-phase3.png": "441f75ebdf96d964c9cf9827c7fe9b6a35bd3bc64d43bad01d5551354b2f4a35",
+    "agg-vs-gx-400.png": "9756179f088458af8ebaf75e6f033fd0d801dbcee82991c42bb9e0ccab70ba0a",
+    "analyze.py": "ed7b2dae73f18d5db4719dbf08ca5fe5db0204bc6bfca9452d980b3f63a00209",
+    "browser-metadata.json": "bd1d1b681edb83dd0200c9005faff46d8d2bf8cbd34e9024808fe8a7a7030fe9",
+    "browser.html": "b6e40ed1c00652c097a6b880a0996ee029b9bf90d18e8a33bcfbd925cd74be59",
+    "canvas-phase0.png": "65208f6ee04471b5210d8af1d7b260f696464c326871d0b5ab97f689922a0bea",
+    "canvas-phase1.png": "8a5358136665f2fa7d7532790b7d61425c1ead593fd1cd7552c85dd3cf83d7b6",
+    "canvas-phase2.png": "d01836386d4bfcd045d184ffa20212c8a68de19127d2ca007caa4c8cd7a471a3",
+    "canvas-phase3.png": "8a06dae05bf03ec874d007edff573c555df26fc6b24e37d93021ec81e8b1ca63",
+    "capture_svg.py": "c2168ffaf79120c53846034f5fd640d4bf5402b451ae4dff155cd6fcc2b944b5",
+    "compare-angles-400.png": "7c2e2ca9b92daf2725cdad46b5e0ac8032634ecb02092ad0a921ae4f14623063",
+    "compare-curves-400.png": "d2b13602aa6ac515ca5cdfa820d948521b57630e18a701d1c3e6569e056c2685",
+    "compare-dash_join-400.png": "ee9902ebaac57840df1c1a40be83a2ffd2383789e2c1293b80cad75a72dc34fe",
+    "compare-dense-400.png": "ae9bfb2d3d8e754a293e24c8ea9d0bc5381e84937bbe1d4fdaa731fe03e37837",
+    "compare-text-400.png": "ae16dba76a56ba4f35ce0b755a0fca2dd49c3f585e6853a3612b6b744ae76d85",
+    "compare-thin-400.png": "ccdc5d2c9c367ff93fbf8e42b48695afddec0e55bdedb74f61d2f7d9f8e17058",
+    "font.json": "e8417c71ff73999af9b22717dab4a2521b30b82cb472fee50635c5ec1ed7d1a6",
+    "gx-phase0.png": "4d92ac92ba685f0ccdf0bd25548c8d949a07332351d50526640f1f184abfc8ba",
+    "gx-phase1.png": "7e9aaf7f5c91831467041dfb948ff2de772d4908f812c0643a543dfc725a01d9",
+    "gx-phase2.png": "06c736f5d7a2b90c1ec1e36416c3709cb4fb4682b35d43c23a0712b936116834",
+    "gx-phase3.png": "550d1d84b1f0808aca02a15dad6713fb09f8dc028dee48467e4070cca19cf2f8",
+    "initial-thin-crop.png": "24683ded5ecf8e9885c5ed355c667a5ec5b50c463ac2906be547f10c7e184942",
+    "overview.png": "63f72979fd5824c4e4f191641c3b4a18e72a483261f224a1b6fc8a0190fd0ae6",
+    "pixi-source.json": "e543d228b0b0e8ede1b6659c369c177c6c822aaca99e1a49ddc92c9e44790e92",
+    "prepare.py": "d66133c3c233754c29b8b426b46c4a700b796b214910de2cefbe1ed70eb491dc",
+    "scene.json": "1cba07e09f45c9a2a9f707ebfb1f5c31907c3ee545c59abe22cf0c01e49b14fe",
+    "server.py": "cd336e3240b9d6f7cd31f7fb7d733dc3dc1f6ab636f3af1a71bc04f727971203",
+    "svg-capture.html": "3c2ecd876d620c4ac7a64c3eea0e6147fa8d24178ab2bdade84962972145bd4c",
+    "svg-dom-lcd-phase0.png": "4562b4edb4c566d91ef2825c1d6a9100cdb91f0b8750dff1098d7335d0e21dac",
+    "svg-dom-lcd-phase1.png": "7030a95b3d625af02d9d950780ff16a35275f51f2f1fd4a0d7134430e2b702d3",
+    "svg-dom-lcd-phase2.png": "6445f0638d92b9b63c8476d1697ec1124e067cac7ad42d73a07342545d680a78",
+    "svg-dom-lcd-phase3.png": "9a4e6a4ad5ba1ef0c1e29e131a204185de2209416ad34906e6ec1eac7da5ee6b",
+    "svg-dom-phase0.json": "7bcb2681776e1dd3500993853fc0d18f4b3a6fc234c4b077d3dd3b98d88c3cef",
+    "svg-dom-phase1.json": "e99c399e2a8fb19990ab2a01fe3ba4b3ccad69f73113ed1229cc26599518a825",
+    "svg-dom-phase2.json": "a34ad20684069f7e379257deffd2b13e9d204e0053093b8fd2a193ee33420c5d",
+    "svg-dom-phase3.json": "f3f18172a680e6168b3fbdba683b1d54ec879d325983219ee62d42403e95355c",
+    "svg-image-font-diagnostic-phase0.png": "f79d839bbd4726667b70501af17d180137d39366894903c3b359c65755c51838",
+    "svg-image-font-diagnostic-phase1.png": "26a5602da62a87ae118144aa32b8405d2258f98cf271993971cafabeb49f6288",
+    "svg-image-font-diagnostic-phase2.png": "babba24efd2ed8e893516c5994191b5435dd0282fe2e5166878cbf24c6ca77d3",
+    "svg-image-font-diagnostic-phase3.png": "cc68c9d76a17223ce6e122d9eee0a3eb45ae78e2871880cb21026065a29a8676",
+    "svg-phase0.png": "812f1c322ce78b679f682a32cbe84cf6adc6ca9fbb267cb3dbb84483f0320ca2",
+    "svg-phase1.png": "cb1cd0ac2d2b9550565d1070726efd4db007d8c65d134fd73bd5b51e2a7c3e33",
+    "svg-phase2.png": "c5bc208252aefdb51fa7b9ab124e9c6c54bc42d48d29ded7889610d44f1f2ca6",
+    "svg-phase3.png": "73fa62375f427f162c32891e9b67b7642fd18f97f6a9567076a8f9b871f24f73",
+    "text-large-inspect.png": "f5e713d34b39db6e7ae981ea9360b0ccf096df9e13dae3f3f6a2060beb607002",
+    "webgl-phase0.png": "2b44ee566537f8975c7ebf9afe347f0bb34bad47b0e94b746c618d58256ab10f",
+    "webgl-phase1.png": "ec0ec997b883a59e6868aa1c8d9c7b4105c75e4e720d9d918d6cd332ef8927b9",
+    "webgl-phase2.png": "ce21cf8f1267d01c96fa51f939dd129b7b1a680596b78163ba6a5f085b763c2f",
+    "webgl-phase3.png": "8230d89c2ad92c98bfbbcc63fa86d0446f4d9fa746c6f8f2bb59b6096376fe2d"
+  },
+  "native_source_sha256": "3ec64c07adab0ea48ab12d9037a6354dc51930372e9c9d5a10fc576344efc5e0"
+}

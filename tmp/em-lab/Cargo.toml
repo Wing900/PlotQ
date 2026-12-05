@@ -1,0 +1,20 @@
+[package]
+name = "gx-em-lab"
+version = "0.1.0"
+edition = "2024"
+publish = false
+autobins = false
+
+[[bin]]
+name = "gx-electromagnet"
+path = "src/main.rs"
+
+[workspace]
+
+[dependencies]
+plotq = { path = "../../src-core/plotq" }
+sha2 = "0.10"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1

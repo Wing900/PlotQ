@@ -1,0 +1,37 @@
+<!doctype html><meta charset="utf-8"><title>Raster quality capture</title>
+<style>body{margin:0;background:white}canvas{display:block}pre{font:14px monospace}</style>
+<pre id="status">Loading identical inputs…</pre>
+<script src="pixi.min.js"></script><script>
+async function save(name,data){const r=await fetch('/capture',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name,data})});if(!r.ok)throw Error(await r.text());}
+function canvas(){const c=document.createElement('canvas');c.width=1920;c.height=1080;return c;}
+function commands(target,cs,dx){for(const c of cs){const a=c.slice(1).map((v,i)=>i%2===0?v+dx:v);({M:'moveTo',L:'lineTo',Q:'quadraticCurveTo',C:'bezierCurveTo'})[c[0]]; target[({M:'moveTo',L:'lineTo',Q:'quadraticCurveTo',C:'bezierCurveTo'})[c[0]]](...a);}}
+function drawText(ctx,scene,dx){ctx.textBaseline='alphabetic';ctx.fontKerning='normal';for(const t of scene.texts){ctx.fillStyle=t.color;ctx.font=`${t.size}px QualityFont`;ctx.fillText(t.text,t.x+dx,t.y);}}
+// PixiJS has no built-in dash option here. Split ONLY the dashed polylines,
+// preserving arc-length phase across connected line segments.
+function dashCommands(cs,pattern){let out=[],remaining=pattern[0],part=0,pen=null;for(const c of cs){let end=[c[1],c[2]];if(c[0]==='M'){pen=end;remaining=pattern[0];part=0;out.push(c);continue;}let vx=end[0]-pen[0],vy=end[1]-pen[1],length=Math.hypot(vx,vy),done=0;while(done<length-1e-9){let step=Math.min(remaining,length-done),q=[pen[0]+vx*(done+step)/length,pen[1]+vy*(done+step)/length];out.push([part%2===0?'L':'M',...q]);done+=step;remaining-=step;if(remaining<1e-9){part=(part+1)%pattern.length;remaining=pattern[part];}}pen=end;}return out;}
+async function run(){
+ const scene=await(await fetch('scene.json')).json();
+ const font=new FontFace('QualityFont','url(font.ttf)');await font.load();document.fonts.add(font);await document.fonts.ready;
+ const bytes=new Uint8Array(await(await fetch('font.ttf')).arrayBuffer());let binary='';for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.subarray(i,i+8192));const embedded=btoa(binary);
+ const app=new PIXI.Application();await app.init({width:1920,height:1080,resolution:1,autoDensity:false,antialias:true,background:0xffffff,preference:'webgl',autoStart:false,preserveDrawingBuffer:true});
+ const gl=app.renderer.gl;if(!gl)throw Error('Actual WebGL context required; no fallback accepted');const ext=gl.getExtension('WEBGL_debug_renderer_info');
+ const metadata={userAgent:navigator.userAgent,devicePixelRatio,backingSize:[1920,1080],pixi:PIXI.VERSION,webglVersion:gl.getParameter(gl.VERSION),webglRenderer:ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER),webglAttributes:gl.getContextAttributes(),samples:gl.getParameter(gl.SAMPLES),fontLoaded:document.fonts.check('16px QualityFont'),webglText:'Canvas2D text bitmap -> WebGL texture, no independent font rasterizer',svg:'SVG image rendered by browser at native 1920x1080; embedded identical font',phases:[0,.25,.5,.75]};
+ for(let phase=0;phase<4;phase++){
+  const dx=phase*.25;
+  const c=canvas(),ctx=c.getContext('2d',{colorSpace:'srgb'});ctx.fillStyle='white';ctx.fillRect(0,0,1920,1080);ctx.lineCap='butt';ctx.lineJoin='miter';ctx.miterLimit=4;
+  for(const p of scene.paths){ctx.beginPath();commands(ctx,p.commands,dx);ctx.lineWidth=p.width;ctx.strokeStyle=p.color;ctx.setLineDash(p.dash||[]);ctx.stroke();}ctx.setLineDash([]);drawText(ctx,scene,dx);await save(`canvas-phase${phase}.png`,c.toDataURL());
+  const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
+  let svg=`<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080"><style>@font-face{font-family:QualityFont;src:url(data:font/ttf;base64,${embedded})}text{font-family:QualityFont;font-kerning:normal}</style><rect width="1920" height="1080" fill="white"/>`;
+  for(const p of scene.paths){const d=p.commands.map(c=>c[0]+' '+c.slice(1).map((v,i)=>i%2===0?v+dx:v).join(' ')).join(' ');svg+=`<path d="${d}" fill="none" stroke="${p.color}" stroke-width="${p.width}" stroke-linecap="butt" stroke-linejoin="miter" stroke-miterlimit="4" ${p.dash?`stroke-dasharray="${p.dash.join(' ')}"`:''}/>`;}
+  for(const t of scene.texts)svg+=`<text x="${t.x+dx}" y="${t.y}" font-size="${t.size}" fill="${t.color}">${escape(t.text)}</text>`;svg+='</svg>';
+  const image=new Image();const url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml'}));image.src=url;await image.decode();const sc=canvas();sc.getContext('2d').drawImage(image,0,0);URL.revokeObjectURL(url);await save(`svg-phase${phase}.png`,sc.toDataURL());
+  if(phase===0)await save('source.svg','data:image/svg+xml;base64,'+btoa(unescape(encodeURIComponent(svg))));
+  app.stage.removeChildren().forEach(child=>child.destroy());
+  for(const p of scene.paths){let g=new PIXI.Graphics();commands(g,p.dash?dashCommands(p.commands,p.dash):p.commands,dx);g.stroke({width:p.width,color:p.color,cap:'butt',join:'miter',miterLimit:4,alignment:.5});app.stage.addChild(g);}
+  const tc=canvas();drawText(tc.getContext('2d'),scene,dx);const texture=PIXI.Texture.from(tc);const sprite=new PIXI.Sprite(texture);app.stage.addChild(sprite);app.renderer.render({container:app.stage});gl.finish();await save(`webgl-phase${phase}.png`,app.canvas.toDataURL());
+ }
+ await save('browser-metadata.json','data:application/json;base64,'+btoa(JSON.stringify(metadata)));
+ document.getElementById('status').textContent='COMPLETE: 12 browser images exported';
+}
+run().catch(async e=>{document.getElementById('status').textContent='ERROR: '+e.stack;await save('browser-error.json','data:application/json;base64,'+btoa(JSON.stringify({error:String(e),stack:e.stack})));});
+</script>

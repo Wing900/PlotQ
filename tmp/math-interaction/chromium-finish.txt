@@ -1,0 +1,6 @@
+https://chromium.googlesource.com/chromium/src/+/refs/heads/main/third_party/blink/renderer/modules/webgl/webgl_rendering_context_base.cc?format=TEXT
+void WebGLRenderingContextBase::finish() {
+  if (isContextLost())
+    return;
+  ContextGL()->Flush();  // Intentionally a flush, not a finish.
+}

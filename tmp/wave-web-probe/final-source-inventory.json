@@ -1,0 +1,1487 @@
+{
+  "snapshot_additional_net_physical_lines": 799,
+  "work_host_bridge_lines": 27,
+  "conservative_glue_total_with_main": 6094,
+  "files": [
+    {
+      "path": "src-core\\plotq\\Cargo.toml",
+      "sha256": "12b1f77690d16bfdd0bd42310ee56f6351ed4681b4e0d251d497bd1b02c6dd56"
+    },
+    {
+      "path": "src-core\\plotq-core\\Cargo.toml",
+      "sha256": "e74346c1568d6aa4fc1314adb9520e07aac1837a09bd60237a8305b4a9f574b2"
+    },
+    {
+      "path": "src-core\\plotq\\assets\\DejaVuSans.ttf",
+      "sha256": "3fdf69cabf06049ea70a00b5919340e2ce1e6d02b0cc3c4b44fb6801bd1e0d22"
+    },
+    {
+      "path": "src-core\\plotq\\assets\\LICENSE_DEJAVU.txt",
+      "sha256": "8e1293ff82d07ee8b1a8c552da5790deee1497f23798f767aa441c11a1799de1"
+    },
+    {
+      "path": "src-core\\plotq\\src\\acceptance.rs",
+      "sha256": "418706c9532d1addbdae273ac3891f350215dfb49af7d327996b352ae5a068cd"
+    },
+    {
+      "path": "src-core\\plotq\\src\\canvas.rs",
+      "sha256": "6f4ddac7695171f2d4098c71ed9ade49db77db1950bdbfd9a8c84b929caeff9d"
+    },
+    {
+      "path": "src-core\\plotq\\src\\context.rs",
+      "sha256": "e9a46e4ebb0dab23ec6e0e89179b44b746f830e8e0b0f74e4f0b87aa58bb00a7"
+    },
+    {
+      "path": "src-core\\plotq\\src\\fonts.rs",
+      "sha256": "92b3c1e888f95e08c7d6f23fbdd9458df9a25864eb33ea46fcaf585e175b4568"
+    },
+    {
+      "path": "src-core\\plotq\\src\\geometry.rs",
+      "sha256": "ceab53d85ab877ddfecc7a3eba45364fbb8c2d2468f637bf5c667b023da797c4"
+    },
+    {
+      "path": "src-core\\plotq\\src\\init.rs",
+      "sha256": "a833439247e0dd320139f1d4bebe21ba2f58af2e14a7c052f043bff90f6f9064"
+    },
+    {
+      "path": "src-core\\plotq\\src\\lib.rs",
+      "sha256": "aeae4593593acab52d1d9d15ce7ef52fa902191614bbad458725dcaf5939d070"
+    },
+    {
+      "path": "src-core\\plotq\\src\\native3d.rs",
+      "sha256": "70320f1ab3fd94d9d15eb6c109cba62e39a5b7c277dcc635e92f397ad4a65de7"
+    },
+    {
+      "path": "src-core\\plotq\\src\\runtime.rs",
+      "sha256": "dcb8482bd1e65d676cf37f80e7d9f5582fbdfbd76cbeec6ee1280f59c62f9c49"
+    },
+    {
+      "path": "src-core\\plotq\\src\\scene.rs",
+      "sha256": "781ee7b3607455118af5d77508fe76acbddfa5fe4f4d60782ddba7bd2491f4ca"
+    },
+    {
+      "path": "src-core\\plotq\\src\\types.rs",
+      "sha256": "b4fbc85da2dcfd77a0a0b26ff0fdfe3d38c99a92c30425f60aa16e4a220cb8c5"
+    },
+    {
+      "path": "src-core\\plotq\\src\\video.rs",
+      "sha256": "8151142dda911548d8ea42c6e2334da1e909b1c425b1537c3c845806d42f92f3"
+    },
+    {
+      "path": "src-core\\plotq\\src\\web.rs",
+      "sha256": "21d35e25383a8c2fd7abd8f80ad63ce60ad2b9975e8adee0eb7026c718557dd9"
+    },
+    {
+      "path": "src-core\\plotq\\src\\web_api.rs",
+      "sha256": "1d4ecb831e8daee82fc59919c559907f1494579fdf6d1c6fbeded12b36d96f3b"
+    },
+    {
+      "path": "src-core\\plotq-core\\examples\\c10_drag_probe.rs",
+      "sha256": "2eb2713ddc240b80302d698fc2bf8bd2c8484e345dc89b45954d3e107d8f938d"
+    },
+    {
+      "path": "src-core\\plotq-core\\examples\\c10_interaction_probe.rs",
+      "sha256": "ae3137d45d6f2d2a2ad25e83f08ee70c315c4f47d2559898b606503cb2d78ba9"
+    },
+    {
+      "path": "src-core\\plotq-core\\examples\\fill_product.rs",
+      "sha256": "05950f45b3dd93db805188a0abfb6ceb32bc9a6856d6b1ba97cf59f41cfb0d04"
+    },
+    {
+      "path": "src-core\\plotq-core\\examples\\image_bench.rs",
+      "sha256": "c0fffaa4bb4962e31a272944a39a775ac18177ab65ab9abbf54d7882ad4df006"
+    },
+    {
+      "path": "src-core\\plotq-core\\examples\\image_product.rs",
+      "sha256": "a378cb1936b76f61af04d7fe4acd9aeb46d3b977d1363e787a2a72866c432b10"
+    },
+    {
+      "path": "src-core\\plotq-core\\examples\\native3d_ripple.rs",
+      "sha256": "8f04bf6c885c08ca75cf07bd858b56de27419048c6c87b9f16a4697705387c89"
+    },
+    {
+      "path": "src-core\\plotq-core\\examples\\native3d_window.rs",
+      "sha256": "d6b605a1b1e41973c1e3cbd94930cc5eadd8c6ad12f5c4c7164e0a84160c426b"
+    },
+    {
+      "path": "src-core\\plotq-core\\examples\\scatter3d_probe.rs",
+      "sha256": "1e4a6158139d060584b243f08ee94913bda3aceaec9c8942605e33917a684408"
+    },
+    {
+      "path": "src-core\\plotq-core\\examples\\stroke3d_ab.rs",
+      "sha256": "a1cc371c1523436b95d070d22d0cafeb915f095e007540777fcb3f5a7a551c78"
+    },
+    {
+      "path": "src-core\\plotq-core\\examples\\stroke3d_probe.rs",
+      "sha256": "54a3effce4644fdd0d762eae5538c4a374eaf6885800191d3e2c6c2a1f8612c9"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\lib.rs",
+      "sha256": "a218e653cad34a34830c15a46d036d75cfdffe799c8bb85d742998e4e5f6d5dc"
+    },
+    {
+      "path": "src-core\\plotq-core\\examples\\c10_drag_probe\\lifecycle.rs",
+      "sha256": "591b6230059fc8f8f9ebf2d9f1a6429a1ee5a1a1d2bf00bdeaba8a5f1cbfbfbb"
+    },
+    {
+      "path": "src-core\\plotq-core\\examples\\c10_interaction_probe\\cold.rs",
+      "sha256": "c8ab73deb0091510559979656a7eee494ffe6a600be03af40aad7404a750a796"
+    },
+    {
+      "path": "src-core\\plotq-core\\examples\\native3d_window\\celebrate.rs",
+      "sha256": "9ff9c3e22b31883fc8a797836ae888ce72eb009f274b15a6955d1c229183f627"
+    },
+    {
+      "path": "src-core\\plotq-core\\examples\\native3d_window\\ingress.rs",
+      "sha256": "700fe696561a57e2dcb4d56d2f02a70fdfed89f8a455225cf5c7b6d7edf5391d"
+    },
+    {
+      "path": "src-core\\plotq-core\\examples\\native3d_window\\input.rs",
+      "sha256": "71bf7a5e89bad44018b82b2ac73f3c8c6017fbbaf18b3acca40a5dc183c2fb33"
+    },
+    {
+      "path": "src-core\\plotq-core\\examples\\native3d_window\\input_tests.rs",
+      "sha256": "e769437c3339de83e4ddb366b60da61bde21d1561921ccde2f65965d92427994"
+    },
+    {
+      "path": "src-core\\plotq-core\\examples\\native3d_window\\picking.rs",
+      "sha256": "5002a10d90d18a1e2baa6fbdca5cee61c7b3f7cda1f0a3db9ac599a3fc81d19b"
+    },
+    {
+      "path": "src-core\\plotq-core\\examples\\native3d_window\\picking_tests.rs",
+      "sha256": "29d575b826127172a4098ab44c07d3d45ac065dba187b1c456816ad3bf71368a"
+    },
+    {
+      "path": "src-core\\plotq-core\\examples\\native3d_window\\scheduling.rs",
+      "sha256": "f7a560f7637d09012c9b49807739b1545aa68021ec03a8f683a2bd62c030dee1"
+    },
+    {
+      "path": "src-core\\plotq-core\\examples\\native3d_window\\trace.rs",
+      "sha256": "ee457891d8007756cd1adfc9f0501d600f13d6cbb8f30dbd5a964ef4f3900eee"
+    },
+    {
+      "path": "src-core\\plotq-core\\examples\\scatter3d_probe\\points.wgsl",
+      "sha256": "8e9db069b702ffb4aa1b6973a9f0dc2b10878a6f0bf536cca4a65412f7b2cca9"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\draw\\mod.rs",
+      "sha256": "47f57dcfaa261efb2e9abbd00d3232e020f0ec2a75a6f23a7a23a323d65b0a89"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\geometry\\mod.rs",
+      "sha256": "e08cc64f6e7f5665afdc42d9941847e371b0527ac656438e0e65247bed07efe8"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\interaction\\edit.rs",
+      "sha256": "1b851f58c9d22e846ceb663658b0ec2e700e612c14e6dc25c96dbf76b3bcf989"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\interaction\\mod.rs",
+      "sha256": "93a1c69cd105b7f84a0b01b141d42f9391d5e39ec213049c970961481a250363"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\interaction\\motion.rs",
+      "sha256": "d5f404786bfbf8ab80c8c182b537edce9f9d46a70578d55dabfddb69333a9f05"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\interaction\\motion_tests.rs",
+      "sha256": "73accf5da15cc38e78b33be74ef10b8c9ed49522e6d936c6991528a94da90eeb"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\interaction\\screen_index.rs",
+      "sha256": "ea67e0e0fde926850fd0f02f0cdcf2270acc2722e17644a3d4255862542001d6"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\interaction\\screen_index_tests.rs",
+      "sha256": "1d84a13b6923fcc79815bd153060b77200d7171ed16ba93fe85be44f02b79ce3"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\interaction\\selection.rs",
+      "sha256": "3014d788f56c68f5eb6c04787186e5141a7bb04ccb793849766bcab7f609f2d6"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\interaction\\tests.rs",
+      "sha256": "a1a3dd77ee27bfbd66e5f1392c45aa28fe46cdbf3affd2b4b073ab09add20d3d"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\model\\error.rs",
+      "sha256": "06ac27456b7063a7d9e57f503f393fdca5407947a5e4aee86b8325962fd3e73b"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\model\\mod.rs",
+      "sha256": "b17a2666cee7c8b1268478d2dc1a225ce341eaf8e8dd6d950902cdea5c36eba0"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\model\\path.rs",
+      "sha256": "04b6c1ac3cb9c60405f3387534c84137ebfd2581e13d5968c73e0f92c0b5eadf"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\model\\point_refs.rs",
+      "sha256": "d97faab0dae11e7fc26dcaa81cb80ca46eeb2a7100c5f9148cb087dcf930b450"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\model\\point_refs_tests.rs",
+      "sha256": "00fa5960df36deebb9c187e423f6b36c99a4cca34aa1b7144dde81d3d69d709b"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\config.rs",
+      "sha256": "3e28ed6049172632d7bef14771f51db41774058039238ccba981a98aeec8d8f8"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\mod.rs",
+      "sha256": "c783fd3325c2356b2646b6c2c464b76610ad8c66851d57bb928ddf6c52335009"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\solve\\mod.rs",
+      "sha256": "b5091499d52b1659626261e24ee1a3e23b7ff320a0271a12998ab39bbadd0e78"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\solve\\scatter3d.rs",
+      "sha256": "a649c346d36f0d8520718bd939cccf3180842f4473b392d1593d3fe98f016c0a"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\text\\cache.rs",
+      "sha256": "ca7b3b4d25b71fbbbbe5a52cdaea2c90a84bf112d75205e6dd59889655660e39"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\text\\error.rs",
+      "sha256": "3e6f859e57c04c83f79bdd040bdf31fc057cb846450293bf12d036c66b89fd2a"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\text\\fonts.rs",
+      "sha256": "10f10d45712f622443703c6281499fd4231e41dbe84bb0f494ff590b8f9c11ff"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\text\\glyph.rs",
+      "sha256": "1707753e3fab6665aa7b4c89ed13c480a8b137b7a44251f2a56c3b70ac743ba5"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\text\\metrics.rs",
+      "sha256": "adb7df05d55ba23d391efa0058422c4d47f009470911a7b48df53ccff331ebec"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\text\\mod.rs",
+      "sha256": "281ee9971d03ca61babd5d202b8ab8d1bde8f2001e11787a2bb32233aeb8613b"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\text\\numeric.rs",
+      "sha256": "73d3e4f74e3469ee13a8850c2280b0e2a3ae4cdce8bfc1546482c8d792af3990"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\text\\raster.rs",
+      "sha256": "448354a4033c7bf6583bd2be9e219083a837e7c812363b4cadc067838b320eff"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\text\\service.rs",
+      "sha256": "e16026618970c744aa3e0fbae18575df03a002a12f0b39d74ef2d5fe6b6dd25b"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\text\\types.rs",
+      "sha256": "bdcc5cad51c6b6146f5231e3aab418406ab9cc80e7d922440e17c502e389cf6f"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\draw\\clip\\error.rs",
+      "sha256": "696a6ece0f50d743bc84d348b79751698ff998ee2ba010eebb249d35d598c46b"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\draw\\clip\\mod.rs",
+      "sha256": "f7658b66f10dfd88473436d3169c9c0a86c7f80341d1d21ab48d3f5bcf820408"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\draw\\clip\\plan.rs",
+      "sha256": "a6543f34ea0f05ec8fff4d217fe761d278558c228a90fb030eb8be0cdb50e042"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\draw\\clip\\rect.rs",
+      "sha256": "ddb46b976e481579f62cbdafc995f9c654ee477b1a6cb1c3a9e9d046d3461482"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\draw\\clip\\resolve.rs",
+      "sha256": "dd23aa58a62928ee290deada12c8b6b09e4f14724dcb9c4921e6ff60085ae9ca"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\draw\\clip\\scissor.rs",
+      "sha256": "030cc0d1b9f9629bd970e37902f7947e20cb62c03a71fcfa3c3c6fbb5043c4f3"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\draw\\clip\\target.rs",
+      "sha256": "94fc8a0c54ad9ddee611dc4e2b7e764d48f2d3b51a8fec3d0d80e71136a8041e"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\draw\\frame\\error.rs",
+      "sha256": "265c61246293be034a96cec7b79a8d242c665cc39ad41a7ced2bc5415652ce42"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\draw\\frame\\mod.rs",
+      "sha256": "a0bed2441cbced331ee0d2c2bf2c7d31d6157d1985b44964a0a36e2010fad262"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\draw\\frame\\plan.rs",
+      "sha256": "4e10954a73aa5b5e10d09200f9dc68c756a2ed80e683cea62f6b5b0e19e278a4"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\draw\\frame\\slot.rs",
+      "sha256": "dd9b09af43ecc807b1108a40b123fa37fc8e2a78ed7016aea0dfaa9eb752ef9d"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\draw\\order\\entry.rs",
+      "sha256": "23a765505fefdb62496e275fdd17b269b347814c2dc39a764500f69e26e2272f"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\draw\\order\\error.rs",
+      "sha256": "da5448bfdeab7e0cfa3ab11a5488314e69d0d6c6af57deaabe1a3d9ccfc46744"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\draw\\order\\mod.rs",
+      "sha256": "9b41a2ef11f44d128f67cea8f2f4aa943e975a32a8c0511eeb466c1964da3e31"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\draw\\order\\plan.rs",
+      "sha256": "3745d8c35d2f15a72c11002323161234fb1bd16acea5fe36cff75819ddc3aaab"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\model\\line\\mod.rs",
+      "sha256": "7eb2157e5dddb59e0a140f828dc5331dbcf61ee47cf44bb2fee010f906efee3c"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\backends\\figure_surface.rs",
+      "sha256": "83f2d3decfb6e3395f7d6de48dc8d01c890f8d36978377b98d6f4a4e5fca0619"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\backends\\mod.rs",
+      "sha256": "0abebe6f4d5fd5864a130b74e90bb5cf93d3d15199d61559e0488b06686bf038"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\backends\\ordered_text.rs",
+      "sha256": "52b81f7340d80711f49a01382aa7e3e8d33e3695b8bcecdbb42364a506d83edf"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\backends\\resident_overlay.rs",
+      "sha256": "05d6d3ebe73a05ae2e6865e1451304ae3928e26742e0b339c836de11fccc97eb"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\backends\\upload_recovery.rs",
+      "sha256": "343ba3e3e39c24d79632a3a9a05703095dcc00f5482e6d3d64c7c63779e3f091"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\chart\\mod.rs",
+      "sha256": "50be3afb0f7adc99800541610f347c47438820661b4bd3bbceaa19d934f0eeb9"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\chart\\text.rs",
+      "sha256": "ca9776bed82de3f2e1bdd2425adcec06bb45a609171b6d4059a8ee3bc36de0b3"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\core\\mod.rs",
+      "sha256": "7741b9075b69a1cd1d0bcceb27bf24c27a25d7d0f14ea8b415ac70c363c110f1"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\core\\validation.rs",
+      "sha256": "0f181171243225a3b43407c8ee77c9a5a18c4b1fe524d793b74bf63a91d92781"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\mod.rs",
+      "sha256": "79f609857901fdea1880ced5c73f28bba77ff9fe97f29e9049d006019f6a0faf"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\path_geometry.rs",
+      "sha256": "272e82d83c4a459465c9464186fd7b7b3d383bbe20014776bbe7f827fb4dbc27"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\path_geometry_tests.rs",
+      "sha256": "42c925daf3b188f5e17a349df630e5c4ae37328dfce9fd71bba46ccc9e26bcdc"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\projection3d\\mod.rs",
+      "sha256": "16fa0a61c3141a9bad8f39233ef5636374ef977469e70f95bf4168b8dceff0fa"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\projection3d\\segments.wgsl",
+      "sha256": "c0429b92f40b31254f40de0356f9244cbe023df6453bdaccfaa80b93c527ca75"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\backends\\composition\\diagnostics.rs",
+      "sha256": "4b6ef4153ed88f7d09e1c92acf5f8cf975247a3113ccaeb3d4721b44e27578e5"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\backends\\composition\\encode.rs",
+      "sha256": "38d11478e3347b3221eb086a222734a18a6fcce1eca414d677d3944d4cb15057"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\backends\\composition\\figure_alpha.rs",
+      "sha256": "7ad9eb285d1bfa5253eb76548adfb8913f9b3a97e46d1d127b18c40bc13febb6"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\backends\\composition\\figure_fills.rs",
+      "sha256": "f200dfecdee5ac32329249b44b708dc6ffada8f8a8deb9170ce45c6abf63a38a"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\backends\\composition\\figure_images.rs",
+      "sha256": "27246178507364409e8094d9e72f88f94a00f3cd0b6651960dbcfffe7458a87f"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\backends\\composition\\figure_markers.rs",
+      "sha256": "06b5b8adbf915347363f3e586a7de14ddf3b6d94c317e674dac9e7cacf1ab2cd"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\backends\\composition\\mod.rs",
+      "sha256": "c374a88ebb6d518757bf2560dc79ddf325d839012eea24b7a35354ecfbe9b840"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\backends\\composition\\README.md",
+      "sha256": "e16905bbc785dfa69dc2e4ccfb17a726e2fe0aa275d7450d98c2d4742616134a"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\backends\\composition\\transaction.rs",
+      "sha256": "17a87cb5e2a800fea4c4401d0e58f2617236a99ae9f584aa71c495a2ae108c83"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\backends\\offscreen\\arena_protocol_tests.rs",
+      "sha256": "a19deac85a6b316daa3cbc7fbaef26000aa3751a5c1a5ff74d5bbaac3b3412c7"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\backends\\offscreen\\axes3d.rs",
+      "sha256": "fc0201b5d33b97601662518898ffaaad56bec64b26878a4bc6b766f363690b44"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\backends\\offscreen\\depth_frame.rs",
+      "sha256": "1acec07891ae78e8920dabff51758fd33481cc00c9ffc8f3a83ea15994c8589d"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\backends\\offscreen\\draw.rs",
+      "sha256": "92ef9c841f906ce88b85def3b9e12e37f50636edb2dd7164ac15deb214e888af"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\backends\\offscreen\\figure.rs",
+      "sha256": "e634cd841a92a24ee8e0d97d202644d0b6ba900a6700550ccb570bea50fcd115"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\backends\\offscreen\\figure_recovery_tests.rs",
+      "sha256": "fcdba85cad925daf6c7527a2b610a6157e4f8189d867b8349d064e87f3a53699"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\backends\\offscreen\\line3d.rs",
+      "sha256": "9576c0637e073eafeab5a0cc3978ed6351d3cd19e6fc2b88de1210b03d8c890a"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\backends\\offscreen\\mod.rs",
+      "sha256": "a76e891a6cfe96f3599c3a999c4ab556fad9aa25b86096ffa1a0357781d6a8a4"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\backends\\offscreen\\renderer.rs",
+      "sha256": "9ecc1115a6b8524635992afa3a7ba53ec6dea8eaf8d31378d3754eb6da6d217b"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\backends\\offscreen\\resident_text.rs",
+      "sha256": "78a45f01529bf486a10723eda8575358111a457003ce572c7c520608f8341aae"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\backends\\offscreen\\resize.rs",
+      "sha256": "a5c85a0b1669bcd5ee8268bafa0224d03e688720e4cbf4f9edddbbb460fc770f"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\backends\\offscreen\\scatter3d.rs",
+      "sha256": "8b75c47e266813fcdd7d175cd040c3aa7f8dc3746365ad1b6b683945b53a36ce"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\backends\\offscreen\\scene.rs",
+      "sha256": "790201f875e721629cef1fda2e3f16cc1a2f0e79d1c0bb7e008c4dd2e57263b7"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\backends\\offscreen\\scene3d.rs",
+      "sha256": "764f513da2b84dde5e69b5edaec87d0ebf978222d28c0c8ff86257ec1e6008aa"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\backends\\offscreen\\text.rs",
+      "sha256": "fbaa696f1aa2936113cf16b62b4a9b57ca46d2e049dd719be092ee844465d3d9"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\backends\\offscreen\\upload_tests.rs",
+      "sha256": "48bc7d322d19f12e8ca29150b54bd5f7f36082958aa40a8ebe5f0dfeadc2a18f"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\backends\\offscreen\\web.rs",
+      "sha256": "303a072e3eb8fc973c5af5ec1b8824a154eaf439357b1189b73ffb836a5787db"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\backends\\readback\\mod.rs",
+      "sha256": "757d32195f0132d935334ea81463eefba6c45c34ce5af3299125e37b8d930da0"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\backends\\scene\\mod.rs",
+      "sha256": "21449f7896a6c46fd48453e6d5223189abb5ba493c12227214b3a999c675380a"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\backends\\scene3d\\frame.rs",
+      "sha256": "a1797958ae361d8b9fa7d289020e10fc84cf147e7d57fcfea6d91495ea7c7511"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\backends\\scene3d\\mod.rs",
+      "sha256": "e23e94e40d4567fdcba98690409527d72f8732d8b7bae3a1f62b4f525a04b77e"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\backends\\scene3d\\participant.rs",
+      "sha256": "f25084c19ce575196687ca7f695263b1c7400e622d5bf1a034797fd0da63405c"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\backends\\scene3d\\pipelines.rs",
+      "sha256": "f929718fa02075b8eba090334dd73b6c666476c8e1d66a8cc9995df7942742bc"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\backends\\scene3d\\residency.rs",
+      "sha256": "eb0dc5d78c81d3d5a7c84f613d299f48ebed09da6dcd64b37c1502e3276cb581"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\backends\\surface\\depth_route.rs",
+      "sha256": "83d386c9aae9544cb2c67a3fe47fd37f219cd653c904f15dea0c0af85491ce3b"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\backends\\surface\\diagnostics.rs",
+      "sha256": "58177572a25a629593785c468db106694fb3550b8212e0c3da2314823a546762"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\backends\\surface\\mod.rs",
+      "sha256": "774c3b692b32afa33e7c275ce00ff9acae9d4846f19ad5c78c89a803e2d76e93"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\backends\\surface\\resident_text.rs",
+      "sha256": "94623e9fc42bb04511418940ca2657aae7280bdee42b1281f481c957b7f3976a"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\backends\\surface\\scatter3d.rs",
+      "sha256": "2b9be1040c9aec8d1448506da012973dd40a19582581f24c292fd83baf0e52b2"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\backends\\surface\\scene.rs",
+      "sha256": "d39ac4ba0a9efa798fd746ac48aaee84771e6447ac93bf27a69fea1a5a0bfed5"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\backends\\surface\\scene3d.rs",
+      "sha256": "805717ee0d499d0fb12f66639e1db0c9685d50dd42f41b898ce7da50dbacf7b3"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\backends\\surface\\text.rs",
+      "sha256": "468b5e3be950db16cee75e01dab56908345ab88e7ac113434e71518ac768066b"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\backends\\surface\\text_acceptance.rs",
+      "sha256": "7e7d4cb6b797a03b9b799a7c8f29b1e4c0d8346736ad73f64c20b7c617f63468"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\backends\\offscreen\\depth\\depth_present.wgsl",
+      "sha256": "806939985027ebf42376daccc37e64c387ed70253e56c9caf7f17c5f3bc62166"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\backends\\offscreen\\depth\\mod.rs",
+      "sha256": "3a2fbee55be18ede181c68e8be4e94de480a6bbd1322f4e2d3d5637edb0eb56d"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\backends\\offscreen\\depth\\present.rs",
+      "sha256": "8ab8c1813a44e8b73a972189113b55220efd85f8478ceaddb13aa614030c7721"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\backends\\offscreen\\depth\\route.rs",
+      "sha256": "3da7937b283e0ab0c11ceb189a7791b031d3f7bd4f0e39bf0a61709b18fe3fa5"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\backends\\offscreen\\depth\\scene.rs",
+      "sha256": "562926e988c9dcf626dc734425498712bc3ec443c3a6a9d32b989f2c67fa35b4"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\backends\\offscreen\\depth\\select.rs",
+      "sha256": "69517951faee27447d6481b592ca5226cfa0a3297a781f980f849d9a1e805e62"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\backends\\offscreen\\depth\\targets.rs",
+      "sha256": "61d3485f06a0c638271695d64f3eb60a242cc05147f22c69db7b96679c6c16e2"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\backends\\offscreen\\diagnostics\\mod.rs",
+      "sha256": "ac43f2a9991ebd3ad7f8085b88b9d60e12dc9ad6c1ffc958bb91a425a8ad4001"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\backends\\offscreen\\diagnostics\\timestamps.rs",
+      "sha256": "97f3c7eaa19813239ed7ca39ae00e5f1dffc3899ec73d318025a1eeeb6cc1c76"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\backends\\offscreen\\draw\\tests.rs",
+      "sha256": "839435ddfdebb95d1a80450f350263e60246411de993f9d5301f4ab3a85e1d65"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\chart\\composition\\mod.rs",
+      "sha256": "340e314248a982ece955c40ae2b3a08299626b761ffd1c03db150b1badde95ba"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\chart\\composition\\plan.rs",
+      "sha256": "bf94b3bfcd7c381b39ecbb4a0510fb2b7cba2d48f730ab4621b8786ef6758e37"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\chart\\composition\\README.md",
+      "sha256": "4ab595337df10839300a87a77409b336e4c1f302aa09f03b4462a1cbb18270d0"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\chart\\composition\\types.rs",
+      "sha256": "2f2faeafeef903ca73b9813f58bbafb4afbdf1ef51c92567c78ee96746b271ef"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\chart\\figure\\fills.rs",
+      "sha256": "cc5ca3c139449f5c4a95a1dca743d658d1a63895044bb36bce731a5daaa9e7b4"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\chart\\figure\\images.rs",
+      "sha256": "3b8e714ac6a689f91da582bb2150f6c8e4e1d13fce88c17b10cf25fd1a41fd22"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\chart\\figure\\markers.rs",
+      "sha256": "db67993fd7a53891db0b70561858b0198ed0bb0bc5051f0a3e9ff6e46635b2d5"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\chart\\figure\\mod.rs",
+      "sha256": "9c2de58863d2f64867fda852e67f2448fb570fd48d492d982d6da07a9b8d5b2d"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\chart\\figure\\prepare.rs",
+      "sha256": "fefaf7e67cf61a38e44eba6178f1eba0ffda596424cec6cce2661b8b0b2a0dea"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\chart\\figure\\types.rs",
+      "sha256": "92bad3e3098ccb9a49262def9fbc1985582ae3a9c98b695ab537a9647e0def83"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\core\\diagnostics\\completion.rs",
+      "sha256": "9a398076d90056a82c55f430331426cdcd503cd8e9425f75fc595b6363f09ba5"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\core\\diagnostics\\counters.rs",
+      "sha256": "253a7e383028d949be5cf5693114188bc61c5d35d69751cda00f5734e917d905"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\core\\diagnostics\\mod.rs",
+      "sha256": "a3d82d9b50154491173d6c5c0744a22e12d1c14e32ccda71021716b477760d67"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\core\\diagnostics\\transfer3d.rs",
+      "sha256": "8d8ad2d129561394258b6e9bff596cec62fe2f7ce71c214e37fee5e62e836a24"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\core\\memory\\mod.rs",
+      "sha256": "41cbb4a61b3eb34beafdbf11c841c30ffeecb65e23e39188fb73534637a8c155"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\core\\target\\clear.rs",
+      "sha256": "c79caa42676462f4552b84e3b7a7caf6d593f945f02e0f7b2a294b3943ed8988"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\core\\target\\contract.rs",
+      "sha256": "4001c0dd4a020e2bf372dbc5aa961de4b970871dc03c461ab275955943a13c5e"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\core\\target\\encoded.wgsl",
+      "sha256": "38c5c0741da820e2182bf99513b7bedd2e3558ec5225eedb2b1fdfeff52ac49e"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\core\\target\\export.rs",
+      "sha256": "dba76886e819d5751fb420be13443b566ebc991410f707a6cd180c1e370244b4"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\core\\target\\mod.rs",
+      "sha256": "89b8447f15ad91eab3c547c5988a0820667058d153a95853b1957210c3c95da4"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\core\\target\\text_blend.rs",
+      "sha256": "7efcdd318e921ca9e2a35ff4f2bd7ef1a08e59248583d755695181595b6e3a57"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\core\\memory\\arena\\mod.rs",
+      "sha256": "f1ad4ccfd29546f0e267f15320ab97357efa215f4ac7bdca2062b5e5812af524"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\core\\memory\\arena\\shadow.rs",
+      "sha256": "035190391146334e6ed6d39c92132bcbcf6d8b113dd461e4fc86b887d8039072"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\core\\memory\\arena\\tests.rs",
+      "sha256": "e939d1f3f36ac49b06e4de41906e71cca676f7cd246d5f166a373935874be1e5"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\core\\memory\\upload\\budget.rs",
+      "sha256": "9c92424712d577c10d344397ccc8b128a0c828adefc2b655f562620bb35e933f"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\core\\memory\\upload\\collector.rs",
+      "sha256": "8ff7aa2ef3efb2e51b42dcdfa302f1c8c3778b30793922304ab39081618c329b"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\core\\memory\\upload\\mod.rs",
+      "sha256": "d883352eeca981de1f40bb233b140ae9123fe2c29d0cff8d57ffd834e8af2a98"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\core\\memory\\upload\\pool.rs",
+      "sha256": "cd9869e06b065ec256ea383bd5edac8b1603ac7713b67d38ab84c5aa64e07855"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\core\\memory\\upload\\recovery.rs",
+      "sha256": "563a16c986e4cbf524410e3eaabab532e72c1033d34e70476c9f6c9779264a99"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\core\\memory\\upload\\tests.rs",
+      "sha256": "fa3ad6b605ef971b8b72c525296fa7003ce8fb50a70186309dffe59ee0a0d9fc"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\core\\memory\\upload\\trace.rs",
+      "sha256": "9ce1d2a4f38c74fbefc187f0c51868b78d81123918b0cbd923f170f1437033e8"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\core\\memory\\upload\\transaction.rs",
+      "sha256": "a4a697f3c9733cb036adaabe0a8580ab5549a24124772168e5e05f08e168f48b"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\core\\memory\\arena\\shadow\\tests.rs",
+      "sha256": "cf69f1490d0f4b2db3a8fa94c4354a0cca20090cc2c05991329c118752a8ec2a"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\core\\memory\\upload\\budget\\tests.rs",
+      "sha256": "3f48a1f67fd2f1dcfc6aa094bb1068ee5bc8a32031e9cf8bd2097fa2c689940c"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\core\\memory\\upload\\transaction\\tests.rs",
+      "sha256": "62a1a7c40ea51742c394ccb973ae0e528c9041730f13e4041e11605c52abd193"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\fill\\error.rs",
+      "sha256": "42098ddd2506f921762177cf5f87f0764cb814692fdecbecbb1ec7ac9b6e39c0"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\fill\\fill.wgsl",
+      "sha256": "faa072125cd7a9c3c5d2ea49ad06eaa105860ef7334cfa908c9164dd4d71245a"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\fill\\mesh.rs",
+      "sha256": "afbde4f9ff2e7b5a0a26ac339c68202fce514e47f7e52060ae78b1c80ff5d23e"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\fill\\mod.rs",
+      "sha256": "91aba73cbcd8edee46f59f3d4758ac1048278e6b09a0db2306fd032f3c23ea12"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\fill\\NOTICE.md",
+      "sha256": "b45c4f1c143c496688bae6a74ee5e53695b24fdeb40362904b4c3d5cede2a40e"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\fill\\path.rs",
+      "sha256": "38651062d8d7833fa056392b84e806221d8ce7144432305e82457a85d0436575"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\fill\\path_tests.rs",
+      "sha256": "733be20c3b18cd9cddeb685a7365c6264e26cf3fba4965ac02cf8e3ca658500c"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\fill\\pipeline.rs",
+      "sha256": "a3c75a32380b903f14c50f5161ca50373333575969fe8eec92d9aa05b0fb77f5"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\fill\\pipeline_tests.rs",
+      "sha256": "c5baa682c49796ec733ca366e0306e9c2829a4a246a0d116aaceea6e26f38882"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\fill\\scene.rs",
+      "sha256": "728d10910a511d0392d0a94c488a5e2215630fff8c40c2cb98621b0a9549801f"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\fill\\simple_ring.rs",
+      "sha256": "7d082b5c0e81c84d524bb72b4c2122b8b200a951b98693f7103e60a996f6ae8e"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\image\\clip.rs",
+      "sha256": "73ddb9293975504a1a6a79525c0315e4fcddc7defa931529546359f23ece7272"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\image\\colors.rs",
+      "sha256": "9897c5de32719604733a70b1593e878d2317b8424ffaece14f0153685dbae0b7"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\image\\dirty_rect.rs",
+      "sha256": "7495c993a9047c8a12fcd5f779bb80c9fa98ee66a1aa29448b5a4b324fa8b509"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\image\\error.rs",
+      "sha256": "d860b6c95ed962425d2b1df5d141b37e608b29c1cc0df62dffcd87f3c505548f"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\image\\geometry.rs",
+      "sha256": "ebc517bbfdfade63993375f74ffc9e54fcd8f8c004b7b0c5e0c647d5d9cc5b41"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\image\\image.wgsl",
+      "sha256": "ffdc92fcd108154346e5b32c31a6f5647a3e1fb3ef9c06dbef77adc01e435b0c"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\image\\mod.rs",
+      "sha256": "f7c7d37ac2171d694ab30e2f7db036f842636277ce25a9431e10ede2b894a47f"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\image\\pipeline.rs",
+      "sha256": "b04339098f4b59f0db1f3a31a5fe079ed8c02b4462fb84c683275fcaf46dd4e0"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\image\\pipeline_tests.rs",
+      "sha256": "98c9c0db96f287ccedb65e972d1898900a3533e4b4f520c7d035a3eece96df61"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\image\\precision.rs",
+      "sha256": "bb145e63c32ba630c57838ecee99a22e2b2ab21f267e9d2165d959ed8159078a"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\image\\prepare.rs",
+      "sha256": "b6acc2337b78fc85e18d6c57afe8c097d75f40b24abb981bd4bea6101a01c6c3"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\image\\request.rs",
+      "sha256": "460bce616411916914e6d2b4a1df2e4bc63e6035c0b085c4b0a3118d9edf9773"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\image\\resident.rs",
+      "sha256": "dab0e6afcaa5c9b6465835f59a63d2ddded165e44b632bf7ef1d59ca218bd5e7"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\image\\scene.rs",
+      "sha256": "084f8bc609166aecb833f366edd161e02608fb9c60ad9ae499492c80021cb1fc"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\marker\\attributes.rs",
+      "sha256": "f5621cd80f4e72aaba0db63e343bdf27b23ee525416d9995c7820c52a8df068c"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\marker\\circle.wgsl",
+      "sha256": "fb28f4d40bf9c1d0a95fd0ca3c1128324b329000cbc460d23597f586e494b266"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\marker\\descriptor.rs",
+      "sha256": "46ef2125ac69ad0b1d06af6130f7b44fa4ba0b30e963fef1eeabb941adf70929"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\marker\\error.rs",
+      "sha256": "a30e732324306e79557114bfacbc75214b4ba2d10fa5bc21adfe882199569c4c"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\marker\\glyph.rs",
+      "sha256": "ec009e6afd144edbea5800024c4b973bb442a8dcbf38bc218e37388b65f1511e"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\marker\\marker.wgsl",
+      "sha256": "2962d0f2d437eb9ed3a4728c72fc768bb5c224645d665b748ad5726f7825286c"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\marker\\mod.rs",
+      "sha256": "e0055794dbb65b93ddaf2f9015f6debd611bebf3c758d1af373cd95719c72cf1"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\marker\\NOTICE.md",
+      "sha256": "0069f3b24647086e8c3cc2403bd03d78418d5efada3a45c92be1f62a08097502"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\marker\\pipeline.rs",
+      "sha256": "d7d74aaf040e90d927275b71c7a38e767649198472ac042781715fa829dc4c8a"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\marker\\pipeline_tests.rs",
+      "sha256": "e986b8135d845ecc35c06e625ebd35aaaaa5230155e41c8355017b93efe0b15a"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\marker\\precision.rs",
+      "sha256": "46b95af1c04bf32ce91852c80474ab166ebe944d11ca707d5e099373d964ca9c"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\marker\\scene.rs",
+      "sha256": "11168dc017ba53abdbe81ca39a8250872424d7dab559dd1c55ca93dd65fc7895"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\marker\\shape.rs",
+      "sha256": "9a3009c4ed6a8ecc0434cbe3d63933980e2f948eac2cf0170f10b8c6f5a96f5a"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\marker\\style.rs",
+      "sha256": "530b857a142f50fc6994dd8998ca102fc9e0b35df058282ecc064cf4b7a7c4ed"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\mesh3d\\mesh.wgsl",
+      "sha256": "b613b68972182448ed1adf511d84533b93590fdd3d2f7f232156e1b48014ab1a"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\mesh3d\\mod.rs",
+      "sha256": "abe2ef367fb1902cafadbd984e7dea2697bcc80738a813c02f7ee48d507c9f7d"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\rect\\mod.rs",
+      "sha256": "aacf2ad0d4e8ba0d02b87c4c395b7ada090c1e973e8d6fbedf8a3bc38432428e"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\rect\\rect.wgsl",
+      "sha256": "eb04f27a1f7d5dd17c11517f2dc6916828384453a29179e89eea80f12ec34e22"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\scatter3d\\mod.rs",
+      "sha256": "e02e89f9121f8ff7a70c7142ad26d42b2c11795b932d68d572654aa01691eeae"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\scatter3d\\points.wgsl",
+      "sha256": "c56171c1805a5755b18e71a565667844d709da5547d3709cc9f73da904ee0d02"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\depth.rs",
+      "sha256": "76f7777e766c1324366862f9575a61693408a1562f07c2eaa284571055f03510"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\depth_fs.wgsl",
+      "sha256": "8e0d5e20ad9361088b46738653ad43f942ec1a68f2a721a960c472c94d7f7a9d"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\draw_ranges.rs",
+      "sha256": "bfc67ce3a9647de328f9dc0e68b34aff852cf02dfaeb65d56a34c44392c792ce"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\error.rs",
+      "sha256": "ff883874c4e760058acaceb9ceae8e260595d60e0710a295625ecdbccc2ecad4"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\frame.rs",
+      "sha256": "d52d8c25e1b930eacfd95c4309de4755c2527cc3d10f0ad6415041ffeab23211"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\instanced.wgsl",
+      "sha256": "e4cb699f27368c32574f001a942c810e3e1bcc072ad2af16e553e53367d5f0f4"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\LICENSE-pygfx.txt",
+      "sha256": "ecb2a527c534d039f5ff86cc058fa9feab3ceb05f73bd30d876d0243b460dfdb"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\line.wgsl",
+      "sha256": "a70a32b1800568bb7d6b01f36f1e78567e1c394b726e0b3c201d49cfabef4cf0"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\mod.rs",
+      "sha256": "36fa28b12d7a8a83b7dcfa6332eedc27180bb53023a2475414893b7340e47130"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\NOTICE.md",
+      "sha256": "8d660490cd1af41e6e9d4f888fd90c2d86d868c069d93e14cfdbdf3b771ebbb3"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\pipeline.rs",
+      "sha256": "d5eb6a02aaa1ead7644174252da4757676c7fd36d3df4275d60b16604a9d3eb8"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\prepare.rs",
+      "sha256": "32f7ae6a20a786ceea3509310b7b412fba6614d169c3f5275b87367515260ec7"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\README.md",
+      "sha256": "a2c2dfcf5a8846dd41bb9f758f9d3417d37e39c6e0da4af4c0b7625f5bb6ad93"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\renderer.rs",
+      "sha256": "2b4ed418ed50d9bdf88cde1d02fa1116124712089c633a694874b2a0cc198b51"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\round_geometry.rs",
+      "sha256": "f48595bfa88b7981301c4fc293b854c1d2a03fa47556b14b595a071d9374067c"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\tests.rs",
+      "sha256": "936d9c1ac2ac9e03f714e061eb388a7ca144f4d2993af7eabcf60b8b516ff777"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\types.rs",
+      "sha256": "434e642fed8a729b0e28518bd4b95038e8f8c6d534c2d71a7516e4f24fd3817f"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\text\\adapt.rs",
+      "sha256": "7f4551a828f3d49b44e364aef5264b1cf63b5d71f84c1e2324635d741bcf5822"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\text\\batch.rs",
+      "sha256": "522696905ddc5025037ded75df4108e4589b41858bb1d9e1969c100bd29d1137"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\text\\clip.rs",
+      "sha256": "ecf602f2f386cf9fb08247aa74ebee7a21f30378a0284f797b697aa3a24d4786"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\text\\encode.rs",
+      "sha256": "0a26969dd0b2f56c76e0163beefc7c64907568f7051829d9381b3224d1bc26d2"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\text\\error.rs",
+      "sha256": "1dad5f5e90593df32f70e1a9b6c4bccc00956afe0c6e89dd94e6776b06d10081"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\text\\identity.rs",
+      "sha256": "1c646d65963d5ffcc58c4409533f87f45f9bda2bebf37b76d3e7c7ac50eb0e66"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\text\\layout.rs",
+      "sha256": "5afd5bfe9b75fb0ef4d958de276c126f6bbaecbe06d3cb840eefb3a828f8a985"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\text\\mod.rs",
+      "sha256": "8a45be78fc1775630462a9c5fbf30bb07bf9081c9a19683ca439bfdd52e32e82"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\text\\resources.rs",
+      "sha256": "ad3da522adcd77de09ed62fa61b3b0f37edbafa96b9c29f1afb01cb66ab51637"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\text\\rotation.rs",
+      "sha256": "99c493ea0e0a3307d6673d422157427d961f9de753216c982b47ded01a7ea6fa"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\text\\stats.rs",
+      "sha256": "3e2a451f4fd6a4ff497d2c2a96b6306055a2e0368d6851de19173241d0134027"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\fill\\resources\\mod.rs",
+      "sha256": "1365f9fdd141ff53f9ca228eafbb137f9a475e018b424ab6e359da8b05664950"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\fill\\resources\\storage.rs",
+      "sha256": "428d0840d0e3a98535e272b6aab8b383a9448e68966714207bdaca2157f1badb"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\image\\resources\\mod.rs",
+      "sha256": "c76d8d1b5b16d5c73fccaffef9dc5732827f3a173c5827da5359dba1ce8caef6"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\marker\\resources\\encode.rs",
+      "sha256": "0463de819820bb6adc495c9bf26ea2e497bc14d0c14653248afa899161b2164a"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\marker\\resources\\layout.rs",
+      "sha256": "96da26b58b595c39b92cbaaddb0ac30514ed7c8a54d9b351b949bb91e071903b"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\marker\\resources\\mod.rs",
+      "sha256": "6114c6e7c5e16026edc8215ad20d5709fa547e1af338c9f8e3dc8197ae5f8786"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\marker\\resources\\resident.rs",
+      "sha256": "5d6802be56a3bbfafbb8e436360ba230cebc0467ab3f0c06172c10333d0aa57e"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\marker\\resources\\upload.rs",
+      "sha256": "1b488393a565feba2634584c02ec8a1d4d628585400f9d682b61342e5405bbf7"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\marker\\scene\\tests.rs",
+      "sha256": "45fac27ad15b2401259f116004eb0386a4a722b1830cbfe4b61c5cdec50897ea"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\curve\\buffers.rs",
+      "sha256": "5403fada94ddc9cc63755e12b85335f29398d754fc9bc0cfe21c4a7ee66c787a"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\curve\\encoding.rs",
+      "sha256": "4646f98454f14a86f6d17096602e399ff00cd74d9f61773bc3cc99a12db4576c"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\curve\\flatten.wgsl",
+      "sha256": "1cf17233f4827df2a3c93f6108342bc6b85900323a0ec64fe2552fa35ba5011b"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\curve\\mod.rs",
+      "sha256": "f6cdd3d22243aec76a81463662015d98903bec0c79a934e40ce9c856c1da27ba"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\curve\\pipeline.rs",
+      "sha256": "48d9c83cbc9899a8c6487b5c13ad88f1b99a54be51bd42a24147aa340d51b879"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\curve\\resources.rs",
+      "sha256": "50f4f4396445b401da934c30c65c53ab0b9b981697cd9b61361c52545b4e2167"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\curve\\types.rs",
+      "sha256": "dc48af33f390c25e486915dd9939e1c4cd2d5d20adb91337e5c90f057f52f437"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\dash\\buffers.rs",
+      "sha256": "9b9155cead93f7a711073a49287e6e99848f5c939df16156c39acfef52b16de9"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\dash\\cache.rs",
+      "sha256": "31b9bc60a03ac319ddc9bb948e14af0e493a9b367fa30ea63a4152aa87690c04"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\dash\\dash.wgsl",
+      "sha256": "f2a21f5258a5fb4ecabfcb9c7932f9f59bc9138747bf22bda67f57c7044dcbf7"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\dash\\dash_render.wgsl",
+      "sha256": "4d358f619e824b9cac137b1226a4ceb8afc0b95d8c9940398da89bc56c024c50"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\dash\\depth_render.wgsl",
+      "sha256": "11043caaccad80b01f0a14e417da55a86aa9141c20dae0172b64d1ba3580ca0c"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\dash\\encoding.rs",
+      "sha256": "e7583ea58aeb98a35127bc8ccc906fe19b39a679905eaf314e0293e419da3b26"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\dash\\mod.rs",
+      "sha256": "e85ee01566e28d4918610645fcdf554f15a33991ede937656378be7c9044f12e"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\dash\\pipeline.rs",
+      "sha256": "790e436f5d30544cc848cd2a8a73d463fffc1092c430921a82e303780c3fc717"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\dash\\resources.rs",
+      "sha256": "b1fe4958afb3aaa3587157f715b3e3b1b115e954ee76aa33748da088f3097256"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\frame\\identity.rs",
+      "sha256": "c1919bcec91e9710cd33115dc63d785c631f68f9257c8cf9cc40edee77013ec8"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\frame\\plan.rs",
+      "sha256": "85bbfcb0baa26a185392a97cfd5c2361f423df8bc83f04e00d29ca928e3785d5"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\frame\\stats.rs",
+      "sha256": "1d471261a585480bd49c01b9733fa230344d6fac28e1c4d1de9601f89da11428"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\frame\\tests.rs",
+      "sha256": "e59ec102a5b8e715ce69a88bcdaab923dd4aa2bf4bb004449186c2e47003bf81"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\instanced\\classify.rs",
+      "sha256": "137d54329550d05b6f3b4394f5f47a0c99ad6cdb6cbecf55970fa4aecd1078cb"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\instanced\\descriptor.rs",
+      "sha256": "5fc48dad6410fae1483325a88dc52c6c1273f7167c0bce0da15753d8e7322343"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\instanced\\mod.rs",
+      "sha256": "94ab7fbd977028c093bcb0be3ef61e391dccf52a2f7efb32202993b9456b53e2"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\instanced\\pipeline.rs",
+      "sha256": "34986359267e1d3c95ba6fd29aa01b0f8abf7d18d4603b38d95728b19e9f6232"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\instanced\\resources.rs",
+      "sha256": "52ae713b3877965ce69281fa916108a61d9a91c975ed8b956033e576fe537072"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\projected3d\\compact.wgsl",
+      "sha256": "fbb00c11aa2cafc44b96fe2f52a4dc6e745d9b20ad22c0a991468d9bd1286c4f"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\projected3d\\direct_probe.wgsl",
+      "sha256": "7f95e6adfb40f9cc246d61de75ee9e6e3c14c533286de8b782cf19ab2ce5ce6b"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\projected3d\\mod.rs",
+      "sha256": "6303a55b4b32aed8897e0b5db31c992c971a16ee95f5540bcb1296d2734b596c"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\renderer\\batch.rs",
+      "sha256": "3e6296e3aad251c2122c169bee5f4ff16788a61bf29299559fb5fa6ef1d82527"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\renderer\\compute.rs",
+      "sha256": "9952409e6a654059a7b1e939d7d934bae9acd42bbf30469fb003313e670ea512"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\renderer\\diagnostics.rs",
+      "sha256": "de51c165e9d6dc0acb1e6d8f87829660071b06b183134ed3cbd3e778507ef27a"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\renderer\\identities.rs",
+      "sha256": "7120466d01a4033972feac1ed16107ac1f3771fd2380e5fae234c51544acdb80"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\renderer\\instancing.rs",
+      "sha256": "aa38f119c4adec4daa61d7940ef14bbffd70ae5b61802896c96bf277e1702ce9"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\renderer\\layout.rs",
+      "sha256": "2be12a59dba97dce85302aafc3e58d46cdc5c687668e4306284bd8eb7157393b"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\renderer\\prepare.rs",
+      "sha256": "1b08922e4e709d06dc2a9fd5dd96cd7e7227e6dade07ce8dccb08a7d0d6f7ca3"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\renderer\\store.rs",
+      "sha256": "2c9cd8bd08ebdc8e7300f31c7957c3b25b57b95b41096e7ca78b814a5d357419"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\resources\\batch.rs",
+      "sha256": "e1f198041fd815f60202cc4075ee3fa50cc365e4e1154c4b482fb037043d4b79"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\resources\\buffers.rs",
+      "sha256": "e0d6187c14cf6846cf4ddfeaa86055196c2371e7e20581f26ccc2f717c477880"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\resources\\encoding.rs",
+      "sha256": "76ca660256d065bf2e14973d0dd13af4cc6f4af051cd7a3b8c9b643c83b761a9"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\resources\\legacy.rs",
+      "sha256": "84112d34dc3ecfb271e4ece73f8aacd459b50e9bf6b2ecde6330b02636d03e3e"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\resources\\mod.rs",
+      "sha256": "925afe830381546c5a47ab19662c0f8270ba6aa51cbc5a53023f275deb64b77f"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\resources\\plan.rs",
+      "sha256": "1223af3955cc18372f0a8e37d963a721a62ff4306b3e6df494c18a7b189151f7"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\resources\\short_cache.rs",
+      "sha256": "d701525b8af6f69860e98d601e5deb3c2f4c118402cccdd1c170a2de499b3aeb"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\resources\\update.rs",
+      "sha256": "f5974e231b6aa892acc4aaa3267639ecef5925b726a4e2533994ecbd21bcf4ad"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\curve\\prepare\\bounds.rs",
+      "sha256": "2443e26a5ac5350064c3c5fc0815ed23bc600d4717705a5567dc7fcb96b8da79"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\curve\\prepare\\mod.rs",
+      "sha256": "65d4d65407a75bcb39a7e6ecb47334e83d7c667218c84ffaef1d25b3218dc0bc"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\curve\\prepare\\precision.rs",
+      "sha256": "06d77bfab194a449cebe79bdd4425fcab2e8c19dc2060eae15cc7315160976a3"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\curve\\prepare\\tests.rs",
+      "sha256": "89eebb9b705ed5644fea9c887516f7c92d9d30a586589f9c976943bd1139ae72"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\curve\\prepare\\topology.rs",
+      "sha256": "1f7088ca6bec77c06fc02eae2814b640ffb94b71855e28432583e89e966ce6a7"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\frame\\plan\\contract.rs",
+      "sha256": "b60fff08af5c6983ea763a923c092284d00405baa2741d175b3f9e5b760c3a1f"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\frame\\plan\\update.rs",
+      "sha256": "e575034c2331abc58202a75f316b47f6a974638f3046caaa104d2360703b42f5"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\instanced\\resources\\ledger.rs",
+      "sha256": "877b4124360d8e7a537a99133de8a6ed2293f4f04fc94894f520999624c1e4c5"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\stroke\\instanced\\resources\\tests.rs",
+      "sha256": "fafd02abb3ee95f0f6f7c2e972c6fba6e7934341030a8419417ee8a2e35bc202"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\text\\identity\\registry.rs",
+      "sha256": "9589faf696a49fbd162050576edc56ddce3fd3d5795c8cfd8586e3801b3a752f"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\text\\resident\\atlas.rs",
+      "sha256": "12ebbd036d0a5ee714c65a9bd53b80c96401865c41f5ed08ebd211296e7f3ba0"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\text\\resident\\descriptor.rs",
+      "sha256": "acfbd367d551bf655d61691ef212215565cd2cf9e5e388a69bdde058cbe2fe58"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\text\\resident\\encode.rs",
+      "sha256": "364e4385b2492ae56aabf80b6f93a4d8f960bf1eb1f138c0a8ac24f57cdda2c2"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\text\\resident\\gpu.rs",
+      "sha256": "39175f108c86d5c54e1f7e4f65ccac040bebd3e58c42ff967e822d2755f75c62"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\text\\resident\\key.rs",
+      "sha256": "fba723894841282f0ea908e8d041b0993fa4a4bd93c9cb5d70a0da9d23b25d16"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\text\\resident\\mask_upload.rs",
+      "sha256": "8e1e5173a83a43a4726835c4f80aa8a5710a76f7f318f0b6a4f0e67ca3e6a356"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\text\\resident\\mod.rs",
+      "sha256": "abbe5a6a473233b35d148c246d86a5b8f9491b1df8f96a7c73dd92581aacef05"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\text\\resident\\overlay.rs",
+      "sha256": "bd1fc107ae72e667a09ed15ec0a083b8420e0c5125d5521451dcc4006460318f"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\text\\resident\\overlay_atlas.rs",
+      "sha256": "12f8010de1be768e900a9823bc6c213c0355994d88f9c2f306bf19249644be59"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\text\\resident\\overlay_glyphs.rs",
+      "sha256": "c46a49317103b250fff41968adc1d9c11c1540a5d496d22c3758b9fca4be11db"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\text\\resident\\overlay_prepare.rs",
+      "sha256": "aa5b2c53560b7468aefdbee9884251333c59c4c671ee7238d4d0421e210d8829"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\text\\resident\\overlay_recovery_tests.rs",
+      "sha256": "70614664a758c9227c654c461567f36c0cfeae1723481b3a0be3dd789acc4b9a"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\text\\resident\\overlay_transaction.rs",
+      "sha256": "e1bd4048cb56304c09e3539c73da1bcf85c65452363170f5836006c627aa06ba"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\text\\resident\\overlay_updates.rs",
+      "sha256": "a6bdcf747e7218e23a1e945bdc5eda5a7f4c8ead31f60eef00f7c1692aa1f692"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\text\\resident\\pack.rs",
+      "sha256": "e949d3f1618886e1bc389d91a3bda610bacd161c67282a542f0b9d1d80adcc7a"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\text\\resident\\receipt.rs",
+      "sha256": "87e9adc4f0cfe97e50dec2d27cad066d7f5dd066a984d2ba94ed71be24af6229"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\text\\resident\\resident.wgsl",
+      "sha256": "edfd40f7961b74a941a1bca13efacd5ccec12b9a24651648ba49aea8d71b0d8c"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\text\\resident\\rotate.rs",
+      "sha256": "d5852a33dde5ac9eb9c88ff3b8c00f30a5c2a51f66c2acf0c9468c7ea2ddb8df"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\render\\primitives\\text\\resident\\store.rs",
+      "sha256": "59dab113e08629294ce7247da8d9afdb10d7ba7003b073927c8727af92867873"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\solve\\axes\\chart.rs",
+      "sha256": "abaf9cc8d0bfc237b17e6d6014b1ef655ad8bd2536a561337e4b1cf0e2236804"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\solve\\axes\\display.rs",
+      "sha256": "9a777409a5550ff9781af1e740cd1d00b3d84e0761268a253d0432e28e4d3c3b"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\solve\\axes\\error.rs",
+      "sha256": "0214bd783039c9f4b777e056cf245a047f8cc3f085ad90f5dbc6ec59f58e28ad"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\solve\\axes\\mod.rs",
+      "sha256": "70a48a748101e20c9cbd6005e9d7e7c746940750931f8b1350d1f300b3524340"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\solve\\axes\\placement.rs",
+      "sha256": "e0255dda57167dcdbea3a066aab0bd36256248e953f8d913adfcfbfe5d851591"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\solve\\axes\\request.rs",
+      "sha256": "5a9b2883d0a24f3b79fc92b5be5c849f1ee1f0b9c1d98468f647c271994d409a"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\solve\\axes\\solution.rs",
+      "sha256": "6cfb0cb97f7678b5bdee4b715e865bba50677206f7447cd2f9e636c89dfb7393"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\solve\\axes\\solve.rs",
+      "sha256": "f3ccc7e5a4cd0d34ce09c7f721a9f8ff920e965da3a14296ac40cb3d0ed61aa6"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\solve\\axis\\error.rs",
+      "sha256": "c6cd690cc2e8d630705058f1765974fc241d978f2f0c34c1bd659566993de884"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\solve\\axis\\formatter.rs",
+      "sha256": "9814d297e595629d89e2528d9e20ad46c0ad5097f09d46d1c754918ad2875660"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\solve\\axis\\locator.rs",
+      "sha256": "1c98384cc1b1dab63a0962d3206cf2e32bfd9896413f73b49df5fdab29a76cb9"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\solve\\axis\\mod.rs",
+      "sha256": "a5719c8c82c035a458227dc1930f11356dbad9b35aa4e679916c95a63758aac8"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\solve\\camera3d\\matrix.rs",
+      "sha256": "dea1e866fef3d421f1fe0d9c97a9e89db15da982db1037aa9fdf9e5383b50db4"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\solve\\camera3d\\mod.rs",
+      "sha256": "cd770f27867d9a71ec090479e497a1d4809677606b6e3a30c0ee6881e54ad8da"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\solve\\transform\\mod.rs",
+      "sha256": "51ccbd81aeea0da740972c94a45083bfb35cf5725e84ce28998f40deaf2b1b29"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\solve\\axes\\layout\\assembly.rs",
+      "sha256": "cefc6de652b8f3d3646214cd0344f8572d11abd7c22f573aa95cf05b12045b99"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\solve\\axes\\layout\\axis_work.rs",
+      "sha256": "5f23afd37ee1cf6e347b64b7195f28985ee22f54931e0fd67b9103a7c7115486"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\solve\\axes\\layout\\cache.rs",
+      "sha256": "e07448b5963e484c5ee8d4e9abc87414e8ae5597e181695b083ee6cd426c15de"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\solve\\axes\\layout\\chart_convergence.rs",
+      "sha256": "1fdbc3b1bb038ea72fe137bd5919b89fc0145880c2ecbe01ee2617bdedae2232"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\solve\\axes\\layout\\collision.rs",
+      "sha256": "ac8dcd07b8f641bb3dd6ca7e40c2ad5a6d3f84f1c890418a69184923be92090e"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\solve\\axes\\layout\\convergence.rs",
+      "sha256": "66bc0fe80bdecb6a852c1bebec805ea5df043b5c2ae7db85c8fa236c7748e08b"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\solve\\axes\\layout\\dependencies.rs",
+      "sha256": "61f2440dce047e8ed058a44f1b5c6a3c9b51045d46bcb43eeefae452fa3709c4"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\solve\\axes\\layout\\error.rs",
+      "sha256": "85061b6f7804e131f2c495d30d26e6dcaa82fb77f2fea5e3bed490cce40d9b40"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\solve\\axes\\layout\\margins.rs",
+      "sha256": "9315ae1402436be69863222943a05c4a464b2919dc31edc21cc72de9b9c08c25"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\solve\\axes\\layout\\measure.rs",
+      "sha256": "7126f6773ca50ecf8848760bbb8625a104816d1d73ced6cc838071276950a78e"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\solve\\axes\\layout\\mod.rs",
+      "sha256": "d49a24eb3981101de79095478c0c47e9fdc5693ff19e5a925d104c5897b2c1bf"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\solve\\axes\\layout\\product_cache.rs",
+      "sha256": "6ae6cda82bc25e4ef82053527dad2d1ae042e3afa3441090ffc741ed47b1ae66"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\solve\\axes\\layout\\state.rs",
+      "sha256": "acbb295973668cb0a4c12932f2d9a4ef67990f05f5dd1268d8c9ebc498d1d3d3"
+    },
+    {
+      "path": "src-core\\plotq-core\\src\\solve\\axes\\layout\\assembly\\furniture.rs",
+      "sha256": "eba87e7f0f67aa70a28fba8740edd32c7a8e4dfecfd3257419194c65049ddf7d"
+    }
+  ]
+}

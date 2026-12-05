@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WebGL · 弹性网与位移曲线</title>
+<style>
+  html,body { margin:0; width:100%; height:100%; background:white; overflow:hidden; }
+  body { display:grid; place-items:center; }
+  main { position:relative; width:min(100vw,160vh); aspect-ratio:8/5; }
+  canvas { position:absolute; width:100%; height:100%; inset:0; }
+  #ink { touch-action:none; }
+</style>
+<main><canvas id="gpu"></canvas><canvas id="ink"></canvas></main>
+<script type="module" src="scene.mjs"></script>
+</html>

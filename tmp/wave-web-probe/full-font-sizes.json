@@ -1,0 +1,11 @@
+{
+  "index.html": 446,
+  "app.js": 1056,
+  "waves.js": 76302,
+  "waves_bg.wasm": 3012211,
+  "website_raw_bytes": 3090015,
+  "website_gzip_bytes": 1204507,
+  "single_html_bytes": 4119794,
+  "single_html_gzip_bytes": 1614180,
+  "single_html_zip_bytes": 1616011
+}

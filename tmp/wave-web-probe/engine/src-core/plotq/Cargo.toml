@@ -1,0 +1,54 @@
+[package]
+name = "plotq"
+version = "0.1.0"
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[features]
+default = ["image", "fill", "bundled-font"]
+bundled-font = []
+image = ["plotq-core/gpu-image"]
+fill = ["plotq-core/gpu-fill"]
+video = ["dep:openh264", "dep:mp4"]
+video-diagnostics = ["video"]
+# Browser embedding: WebGPU canvas output through the existing Figure surface.
+# Native builds never enable it, and the Web module is wasm32-only anyway.
+web = [
+    "dep:wasm-bindgen",
+    "dep:wasm-bindgen-futures",
+    "dep:js-sys",
+    "dep:web-sys",
+]
+
+[dependencies]
+web-time = '=1.1.0'
+plotq-core = { path = "../plotq-core", features = ["gpu-marker", "text"] }
+winit = "=0.30.12"
+openh264 = { version = "=0.9.10", optional = true }
+mp4 = { version = "=0.14.0", optional = true }
+wasm-bindgen = { version = "=0.2.130", optional = true }
+wasm-bindgen-futures = { version = "=0.4.80", optional = true }
+js-sys = { version = "=0.3.107", optional = true }
+web-sys = { version = "=0.3.107", optional = true, features = [
+    "AddEventListenerOptions",
+    "CanvasRenderingContext2d",
+    "Document",
+    "DomRect",
+    "Element",
+    "Event",
+    "EventTarget",
+    "HtmlCanvasElement",
+    "KeyboardEvent",
+    "MouseEvent",
+    "Performance",
+    "PointerEvent",
+    "WheelEvent",
+    "Window",
+] }
+
+[dev-dependencies]
+plotq-core = { path = "../plotq-core", features = ["test-hooks"] }
+
+[lints]
+workspace = true

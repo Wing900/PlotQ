@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8"><title>Direct SVG capture</title>
+<style>html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:white}svg{display:block}svg text{font-family:QualityFont;font-kerning:normal;white-space:pre}</style>
+<script>
+(async()=>{
+ const font=new FontFace('QualityFont','url(font.ttf)');await font.load();document.fonts.add(font);await document.fonts.ready;
+ const s=await(await fetch('source.svg')).text();const root=new DOMParser().parseFromString(s,'image/svg+xml').documentElement;
+ root.querySelector('style').remove();const phase=Number(new URLSearchParams(location.search).get('phase')||0);
+ for(const node of root.querySelectorAll('path,text'))node.setAttribute('transform',`translate(${phase*.25},0)`);
+ document.body.appendChild(document.importNode(root,true));
+ const sample=Array.from(document.querySelectorAll('svg text')).find(t=>t.textContent==='y = α sin(βx) + γ'&&t.getAttribute('font-size')==='32');
+ const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');ctx.font='32px QualityFont';
+ const data={fontLoaded:document.fonts.check('32px QualityFont'),svgTextLength:sample.getComputedTextLength(),canvasTextLength:ctx.measureText(sample.textContent).width,fontFamily:getComputedStyle(sample).fontFamily,phase,devicePixelRatio,grayscaleTextRequested:new URLSearchParams(location.search).has('gray')};
+ await fetch('/capture',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:`svg-dom-phase${phase}.json`,data:'data:application/json;base64,'+btoa(JSON.stringify(data))})});
+ document.title='COMPLETE: direct SVG + shared loaded font';
+})().catch(e=>document.title='ERROR: '+e);
+</script>

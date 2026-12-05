@@ -1,0 +1,82 @@
+[
+  {
+    "path": "C:\\Users\\曾艺彬\\AppData\\Local\\npm-cache",
+    "bytes": 5808647716,
+    "files": 84146,
+    "created_since_dec1": 169546967,
+    "modified_since_dec1": 169549154,
+    "oldest_creation": "2025-07-09T19:07:01.772929",
+    "newest_creation": "2026-12-04T12:27:25.656016",
+    "errors": 0
+  },
+  {
+    "path": "C:\\Users\\曾艺彬\\AppData\\Local\\uv\\cache",
+    "bytes": 3147483986,
+    "files": 51879,
+    "created_since_dec1": 25938767,
+    "modified_since_dec1": 25408799,
+    "oldest_creation": "2026-09-30T19:55:20.368347",
+    "newest_creation": "2026-12-03T11:02:10.570506",
+    "errors": 0
+  },
+  {
+    "path": "C:\\Users\\曾艺彬\\AppData\\Local\\BraveSoftware\\Brave-Browser\\User Data\\Profile 1\\Service Worker\\CacheStorage",
+    "bytes": 5042425005,
+    "files": 12087,
+    "created_since_dec1": 1173176961,
+    "modified_since_dec1": 1264510871,
+    "oldest_creation": "2026-11-19T09:40:17.203691",
+    "newest_creation": "2026-12-04T10:28:21.155086",
+    "errors": 0
+  },
+  {
+    "path": "C:\\Users\\曾艺彬\\AppData\\Local\\JianyingPro\\User Data\\Cache",
+    "bytes": 1812247355,
+    "files": 30827,
+    "created_since_dec1": 0,
+    "modified_since_dec1": 0,
+    "oldest_creation": "1980-01-01T00:00:00",
+    "newest_creation": "2026-09-11T20:42:07.182734",
+    "errors": 0
+  },
+  {
+    "path": "C:\\$Recycle.Bin",
+    "bytes": 4763320019,
+    "files": 15965,
+    "created_since_dec1": 52102656,
+    "modified_since_dec1": 0,
+    "oldest_creation": "2025-07-28T16:14:40.316552",
+    "newest_creation": "2026-12-01T09:59:18.249652",
+    "errors": 1
+  },
+  {
+    "path": "C:\\Users\\曾艺彬\\.cargo\\registry",
+    "bytes": 1542545686,
+    "files": 58515,
+    "created_since_dec1": 134019076,
+    "modified_since_dec1": 13114644,
+    "oldest_creation": "2026-11-10T20:18:03.644973",
+    "newest_creation": "2026-12-01T19:39:00.449250",
+    "errors": 0
+  },
+  {
+    "path": "C:\\Users\\曾艺彬\\go\\pkg\\mod",
+    "bytes": 2020203689,
+    "files": 51297,
+    "created_since_dec1": 0,
+    "modified_since_dec1": 0,
+    "oldest_creation": "2026-10-09T09:48:28.029797",
+    "newest_creation": "2026-11-11T21:58:43.987533",
+    "errors": 0
+  },
+  {
+    "path": "C:\\Users\\曾艺彬\\.codex\\packages",
+    "bytes": 1155578423,
+    "files": 95,
+    "created_since_dec1": 1155578306,
+    "modified_since_dec1": 1155578423,
+    "oldest_creation": "2026-09-30T18:34:48.817513",
+    "newest_creation": "2026-12-04T11:22:35",
+    "errors": 0
+  }
+]

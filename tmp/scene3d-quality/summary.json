@@ -1,0 +1,98 @@
+{
+  "0": {
+    "agg": {
+      "mean_rgb_difference_on_object_union": 2.5428137320071436,
+      "object_union_pixel_count": 326449,
+      "object_union_pixel_error_over32_percent": 2.034621028093209
+    },
+    "agg-aa": {
+      "mean_rgb_difference_on_object_union": 2.815135997056208,
+      "object_union_pixel_count": 326110,
+      "object_union_pixel_error_over32_percent": 1.1499187390757721
+    },
+    "canvas": {
+      "mean_rgb_difference_on_object_union": 2.7225816020703553,
+      "object_union_pixel_count": 325870,
+      "object_union_pixel_error_over32_percent": 1.345014883235646
+    },
+    "svg": {
+      "mean_rgb_difference_on_object_union": 2.7225693272368328,
+      "object_union_pixel_count": 325870,
+      "object_union_pixel_error_over32_percent": 1.345014883235646
+    },
+    "webgl": {
+      "mean_rgb_difference_on_object_union": 0.4106359615427952,
+      "object_union_pixel_count": 325418,
+      "object_union_pixel_error_over32_percent": 0.5995365960088256
+    },
+    "gx": {
+      "mean_rgb_difference_on_object_union": 0.0,
+      "object_union_pixel_count": 325270,
+      "object_union_pixel_error_over32_percent": 0.0
+    }
+  },
+  "1": {
+    "agg": {
+      "mean_rgb_difference_on_object_union": 2.4198844577539056,
+      "object_union_pixel_count": 325249,
+      "object_union_pixel_error_over32_percent": 2.029521996993073
+    },
+    "agg-aa": {
+      "mean_rgb_difference_on_object_union": 1.750742838381351,
+      "object_union_pixel_count": 324880,
+      "object_union_pixel_error_over32_percent": 0.8147623737995567
+    },
+    "canvas": {
+      "mean_rgb_difference_on_object_union": 1.84184770946084,
+      "object_union_pixel_count": 324647,
+      "object_union_pixel_error_over32_percent": 1.154792744118997
+    },
+    "svg": {
+      "mean_rgb_difference_on_object_union": 1.8418692713418985,
+      "object_union_pixel_count": 324647,
+      "object_union_pixel_error_over32_percent": 1.154792744118997
+    },
+    "webgl": {
+      "mean_rgb_difference_on_object_union": 0.382982967544252,
+      "object_union_pixel_count": 324185,
+      "object_union_pixel_error_over32_percent": 0.6086031124203772
+    },
+    "gx": {
+      "mean_rgb_difference_on_object_union": 0.0,
+      "object_union_pixel_count": 324055,
+      "object_union_pixel_error_over32_percent": 0.0
+    }
+  },
+  "2": {
+    "agg": {
+      "mean_rgb_difference_on_object_union": 2.6233204495796953,
+      "object_union_pixel_count": 389638,
+      "object_union_pixel_error_over32_percent": 2.0033980258599007
+    },
+    "agg-aa": {
+      "mean_rgb_difference_on_object_union": 2.4640911380434,
+      "object_union_pixel_count": 389124,
+      "object_union_pixel_error_over32_percent": 0.922585088557889
+    },
+    "canvas": {
+      "mean_rgb_difference_on_object_union": 2.4283427105280984,
+      "object_union_pixel_count": 388709,
+      "object_union_pixel_error_over32_percent": 1.1972966923842772
+    },
+    "svg": {
+      "mean_rgb_difference_on_object_union": 2.4283367077513858,
+      "object_union_pixel_count": 388709,
+      "object_union_pixel_error_over32_percent": 1.1972966923842772
+    },
+    "webgl": {
+      "mean_rgb_difference_on_object_union": 0.4292324975007472,
+      "object_union_pixel_count": 388116,
+      "object_union_pixel_error_over32_percent": 0.662946129507673
+    },
+    "gx": {
+      "mean_rgb_difference_on_object_union": 0.0,
+      "object_union_pixel_count": 387939,
+      "object_union_pixel_error_over32_percent": 0.0
+    }
+  }
+}

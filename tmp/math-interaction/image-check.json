@@ -1,0 +1,11 @@
+{
+  "agg": {
+    "mean_rgb_difference_on_object_union": 2.4645901562585353
+  },
+  "webgl": {
+    "mean_rgb_difference_on_object_union": 0.19310192711155572
+  },
+  "gx": {
+    "mean_rgb_difference_on_object_union": 0.0
+  }
+}

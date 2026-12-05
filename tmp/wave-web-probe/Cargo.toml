@@ -1,0 +1,24 @@
+[package]
+name = "plotq-waves-web-probe"
+version = "0.1.0"
+edition = "2024"
+publish = false
+[workspace]
+exclude = ['engine']
+[lib]
+crate-type = ["cdylib"]
+[features]
+video = []
+diagnostics = []
+[dependencies]
+plotq = { path = "engine/src-core/plotq", default-features = false, features = ["web"] }
+plotq-core = { path = "engine/src-core/plotq-core", features = ["web"] }
+wasm-bindgen = "=0.2.130"
+wasm-bindgen-futures = "=0.4.80"
+web-sys = { version = "=0.3.107", features = ["HtmlCanvasElement", "console"] }
+[profile.release]
+opt-level = "s"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"

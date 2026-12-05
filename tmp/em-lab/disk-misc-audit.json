@@ -1,0 +1,1143 @@
+{
+  "note": "Known large groups excluded; paths are candidates, not all disposable. Logical file lengths; reparse and inaccessible paths skipped.",
+  "candidates": [
+    {
+      "path": "C:\\Windows\\Temp\\agent-browser-chrome-13033ac7-1f41-44bd-899e-267cac5bf8e2\\Default\\Service Worker\\CacheStorage",
+      "bytes": 760248603,
+      "files": 1933
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\LarkShell\\iron\\users\\c2fa7845a6b953cf7a6fb67fe7561cb1\\profile_main\\Service Worker\\CacheStorage",
+      "bytes": 461439388,
+      "files": 374
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\QQEX\\users\\144115231301773013\\Service Worker\\CacheStorage",
+      "bytes": 287110838,
+      "files": 3312
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\pip\\cache",
+      "bytes": 281518562,
+      "files": 447
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\Recordly\\Cache",
+      "bytes": 260027521,
+      "files": 456
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\ichat\\CefLocalStorage\\Code Cache",
+      "bytes": 248507795,
+      "files": 1794
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\ichat\\CefLocalStorage\\Cache",
+      "bytes": 191993736,
+      "files": 1002
+    },
+    {
+      "path": "C:\\Windows\\Temp\\agent-browser-chrome-13033ac7-1f41-44bd-899e-267cac5bf8e2\\Default\\Cache",
+      "bytes": 172933394,
+      "files": 751
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\QQEX\\users\\144115231301773013\\Cache",
+      "bytes": 160686499,
+      "files": 937
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\Codex\\Partitions\\codex-browser-app\\Cache",
+      "bytes": 129008342,
+      "files": 461
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\io.github.clash-verge-rev.clash-verge-rev\\EBWebView\\Default\\Code Cache",
+      "bytes": 127365530,
+      "files": 139
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\ima.copilot\\User Data\\Default\\Code Cache",
+      "bytes": 105900573,
+      "files": 706
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\DoubaoIme\\log",
+      "bytes": 103510163,
+      "files": 33
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\D3DSCache",
+      "bytes": 100159536,
+      "files": 276
+    },
+    {
+      "path": "C:\\ProgramData\\Lenovo\\LeAppStore\\logs",
+      "bytes": 91854254,
+      "files": 31
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Microsoft\\Edge\\User Data\\Default\\Cache",
+      "bytes": 90480130,
+      "files": 844
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\.codex\\cache",
+      "bytes": 89271355,
+      "files": 11
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\LarkShell\\iron\\users\\c2fa7845a6b953cf7a6fb67fe7561cb1\\profile_main\\Cache",
+      "bytes": 84909508,
+      "files": 413
+    },
+    {
+      "path": "C:\\ProgramData\\USOShared\\Logs",
+      "bytes": 82272256,
+      "files": 161
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\ima.copilot\\User Data\\Default\\Cache",
+      "bytes": 73147248,
+      "files": 856
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\com.lazytyper.desktop\\EBWebView\\Default\\Code Cache",
+      "bytes": 69433939,
+      "files": 221
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\.codex\\plugins\\cache",
+      "bytes": 68669074,
+      "files": 2621
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\QuarkCloudDrive\\User Data\\Default\\Cache",
+      "bytes": 68092144,
+      "files": 380
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Claude-3p\\Cache",
+      "bytes": 62310320,
+      "files": 11
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Microsoft\\OneDrive\\logs",
+      "bytes": 58225236,
+      "files": 226
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Packages\\MicrosoftWindows.Client.WebExperience_cw5n1h2txyewy\\LocalState\\EBWebView\\Default\\Cache",
+      "bytes": 57277378,
+      "files": 916
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Microsoft\\Office\\16.0\\Wef\\webview2\\bbd24fe86d978b4e_LiveId\\2\\EBWebView\\Default\\Service Worker\\CacheStorage",
+      "bytes": 56956105,
+      "files": 190
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Packages\\Microsoft.Windows.Photos_8wekyb3d8bbwe\\LocalState\\EBWebView\\Default\\Code Cache",
+      "bytes": 56674989,
+      "files": 85
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\node-gyp\\Cache",
+      "bytes": 53599769,
+      "files": 2369
+    },
+    {
+      "path": "C:\\ProgramData\\Lenovo\\devicecenter\\logs",
+      "bytes": 51211677,
+      "files": 151
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Packages\\MicrosoftWindows.Client.WebExperience_cw5n1h2txyewy\\LocalState\\EBWebView\\Default\\Code Cache",
+      "bytes": 48118526,
+      "files": 476
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Microsoft\\Edge\\User Data\\Default\\Service Worker\\CacheStorage",
+      "bytes": 46104038,
+      "files": 325
+    },
+    {
+      "path": "C:\\Windows\\Temp\\agent-browser-chrome-13033ac7-1f41-44bd-899e-267cac5bf8e2\\Default\\Code Cache",
+      "bytes": 38124696,
+      "files": 477
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\lx-music-desktop\\Cache",
+      "bytes": 37920617,
+      "files": 54
+    },
+    {
+      "path": "C:\\Windows\\Temp\\agent-browser-chrome-88ca0d8c-9098-4e76-a3e8-a967437e0c8e\\Default\\Cache",
+      "bytes": 37215097,
+      "files": 90
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Microsoft\\Edge\\User Data\\Default\\Code Cache",
+      "bytes": 35314684,
+      "files": 2457
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\Codex\\Cache",
+      "bytes": 34778369,
+      "files": 26
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\Z-Library\\Cache",
+      "bytes": 33962537,
+      "files": 153
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Microsoft\\Office\\16.0\\Wef\\webview2\\bbd24fe86d978b4e_LiveId\\2\\EBWebView\\Default\\Cache",
+      "bytes": 33694782,
+      "files": 208
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\com.lazytyper.desktop\\EBWebView\\Crashpad",
+      "bytes": 33470541,
+      "files": 8
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\tstc-scnu-see.exe\\EBWebView\\Crashpad",
+      "bytes": 33366556,
+      "files": 8
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\QQEX\\users\\144115231301773013\\Code Cache",
+      "bytes": 33235688,
+      "files": 252
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\QQEX\\Cache",
+      "bytes": 33029472,
+      "files": 39
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Lenovo\\devicecenter\\cefcache\\Cache",
+      "bytes": 31659314,
+      "files": 21
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Codex\\Logs",
+      "bytes": 29781563,
+      "files": 49
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\LarkShell\\iron\\users\\c2fa7845a6b953cf7a6fb67fe7561cb1\\profile_main\\Code Cache",
+      "bytes": 28782161,
+      "files": 399
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\Recordly\\Code Cache",
+      "bytes": 27637878,
+      "files": 438
+    },
+    {
+      "path": "C:\\Windows\\Temp\\foco-hksi-ui-preview\\cache",
+      "bytes": 26266285,
+      "files": 258
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\SquirrelTemp",
+      "bytes": 24789718,
+      "files": 5548
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\QuarkCloudDrive\\User Data\\Default\\Code Cache",
+      "bytes": 23438785,
+      "files": 112
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\BaiduNetdisk\\Cache",
+      "bytes": 22206507,
+      "files": 81
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Packages\\MicrosoftWindows.Client.WebExperience_cw5n1h2txyewy\\LocalState\\EBWebView\\Default\\Service Worker\\CacheStorage",
+      "bytes": 19556747,
+      "files": 80
+    },
+    {
+      "path": "C:\\ProgramData\\Lenovo\\devicecenter\\extends\\cefcache\\Cache",
+      "bytes": 17672066,
+      "files": 158
+    },
+    {
+      "path": "C:\\Windows\\Temp\\acw-e2e-uqJjvK\\Default\\Cache",
+      "bytes": 17260731,
+      "files": 29
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\QQ\\Crashpad",
+      "bytes": 17217845,
+      "files": 108
+    },
+    {
+      "path": "C:\\ProgramData\\Microsoft\\Windows Security Health\\Logs",
+      "bytes": 16777216,
+      "files": 3
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\Codex\\Partitions\\codex-browser-app\\Code Cache",
+      "bytes": 16731159,
+      "files": 952
+    },
+    {
+      "path": "C:\\ProgramData\\Lenovo\\devicecenter\\LockScreen\\cache",
+      "bytes": 16633159,
+      "files": 22
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Chromium\\User Data\\Default\\Code Cache",
+      "bytes": 16262097,
+      "files": 627
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\QQ\\Partitions\\qzone-view-773462710\\Cache",
+      "bytes": 15173291,
+      "files": 44
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\com.ccswitch.desktop\\EBWebView\\Default\\Code Cache",
+      "bytes": 15120040,
+      "files": 19
+    },
+    {
+      "path": "C:\\ProgramData\\Lenovo\\SmartEngine\\logs",
+      "bytes": 14268094,
+      "files": 56
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\BCUT\\Cache",
+      "bytes": 13704085,
+      "files": 93
+    },
+    {
+      "path": "C:\\ProgramData\\Microsoft\\EdgeUpdate\\Log",
+      "bytes": 10204508,
+      "files": 2
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\GameViewer\\webviewcache\\EBWebView\\Default\\Cache",
+      "bytes": 9840883,
+      "files": 33
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\QQ\\Partitions\\qqnt_773462710\\Cache",
+      "bytes": 9804492,
+      "files": 25
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Microsoft\\Office\\16.0\\Wef\\webview2\\bbd24fe86d978b4e_LiveId\\2\\EBWebView\\Crashpad",
+      "bytes": 9700105,
+      "files": 6
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\tstc-monitor-windows-amd64.exe\\EBWebView\\Default\\Cache",
+      "bytes": 9319092,
+      "files": 64
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Microsoft\\OneNote\\16.0\\cache",
+      "bytes": 9293523,
+      "files": 327
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\LarkShell\\aha\\users\\c2fa7845a6b953cf7a6fb67fe7561cb1\\profile_main\\Code Cache",
+      "bytes": 8876876,
+      "files": 438
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\QQ\\Cache",
+      "bytes": 8700048,
+      "files": 29
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Packages\\Microsoft.GetHelp_8wekyb3d8bbwe\\LocalState\\EBWebView\\Default\\Cache",
+      "bytes": 8213046,
+      "files": 13
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\MemoTrace\\cache",
+      "bytes": 7966381,
+      "files": 12
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\PiSwitch-dev.exe\\EBWebView\\Default\\Code Cache",
+      "bytes": 7627792,
+      "files": 491
+    },
+    {
+      "path": "C:\\Windows\\Temp\\agent-browser-chrome-88ca0d8c-9098-4e76-a3e8-a967437e0c8e\\Default\\Code Cache",
+      "bytes": 7525051,
+      "files": 195
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\Docker Desktop\\Code Cache",
+      "bytes": 7438440,
+      "files": 20
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Microsoft\\Olk\\EBWebView\\Default\\Cache",
+      "bytes": 7426977,
+      "files": 9
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Microsoft\\Office\\16.0\\Wef\\webview2\\officescr\\EBWebView\\Default\\Cache",
+      "bytes": 7422225,
+      "files": 17
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Packages\\MicrosoftWindows.Client.CBS_cw5n1h2txyewy\\AppData\\CacheStorage",
+      "bytes": 7356416,
+      "files": 2
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\QQEX\\Partitions\\be778989fe191b908d2810715fa07c15\\Cache",
+      "bytes": 6972606,
+      "files": 12
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\io.github.clash-verge-rev.clash-verge-rev\\EBWebView\\Default\\Cache",
+      "bytes": 6959371,
+      "files": 8
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\wechatDataBackup.exe\\EBWebView\\Default\\Cache",
+      "bytes": 6898285,
+      "files": 15
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\FlowScribe-dev.exe\\EBWebView\\Default\\Cache",
+      "bytes": 6718032,
+      "files": 14
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\clash_win\\Cache",
+      "bytes": 6573513,
+      "files": 11
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\pi-desktop\\Cache",
+      "bytes": 6551304,
+      "files": 8
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\Codex\\web\\Codex\\Default\\Cache",
+      "bytes": 6551304,
+      "files": 8
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Claude-3p\\Partitions\\cowork-file-preview\\Cache",
+      "bytes": 6551304,
+      "files": 8
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\bds.exe.WebView2\\EBWebView\\Default\\Cache",
+      "bytes": 6472134,
+      "files": 9
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\BalmyTime.exe\\EBWebView\\Default\\Cache",
+      "bytes": 6468754,
+      "files": 26
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\MEmu\\cache",
+      "bytes": 6376067,
+      "files": 12
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\QQ\\Partitions\\qq-browser-773462710\\Cache",
+      "bytes": 6361380,
+      "files": 11
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\GameViewer\\webviewcache\\EBWebView\\Crashpad",
+      "bytes": 6335709,
+      "files": 5
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\FlowScribe.exe\\EBWebView\\Default\\Cache",
+      "bytes": 6316444,
+      "files": 8
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\LarkShell\\aha\\users\\c2fa7845a6b953cf7a6fb67fe7561cb1\\profile_main\\Cache",
+      "bytes": 6311643,
+      "files": 13
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\go-step-recorder-dev.exe\\EBWebView\\Default\\Cache",
+      "bytes": 6235756,
+      "files": 7
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\PiSwitch-dev.exe\\EBWebView\\Default\\Cache",
+      "bytes": 6187524,
+      "files": 8
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\Recordly\\GPUCache",
+      "bytes": 5837168,
+      "files": 5
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\Recordly\\DawnWebGPUCache",
+      "bytes": 5837168,
+      "files": 5
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\QQ\\Partitions\\qq-browser-773462710\\DawnWebGPUCache",
+      "bytes": 5837168,
+      "files": 5
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\QuarkCloudDrive\\User Data\\Default\\GPUCache",
+      "bytes": 5837168,
+      "files": 5
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Packages\\Microsoft.Windows.Photos_8wekyb3d8bbwe\\LocalState\\EBWebView\\Default\\GPUCache",
+      "bytes": 5837168,
+      "files": 5
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Packages\\Microsoft.GetHelp_8wekyb3d8bbwe\\LocalState\\EBWebView\\Default\\GPUCache",
+      "bytes": 5837168,
+      "files": 5
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Microsoft\\Office\\16.0\\Wef\\webview2\\officescr\\EBWebView\\Default\\GPUCache",
+      "bytes": 5837168,
+      "files": 5
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Microsoft\\Office\\16.0\\Wef\\webview2\\bbd24fe86d978b4e_LiveId\\2\\EBWebView\\Default\\GPUCache",
+      "bytes": 5837168,
+      "files": 5
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Microsoft\\Edge\\User Data\\Default\\GPUCache",
+      "bytes": 5837168,
+      "files": 5
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\ima.copilot\\User Data\\Default\\GPUCache",
+      "bytes": 5837168,
+      "files": 5
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Claude-3p\\GPUCache",
+      "bytes": 5837168,
+      "files": 5
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\dev-janitor\\Cache",
+      "bytes": 5502704,
+      "files": 6
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\PenDriver\\Cache",
+      "bytes": 5502339,
+      "files": 6
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\marktext\\Cache",
+      "bytes": 5502339,
+      "files": 6
+    },
+    {
+      "path": "C:\\Windows\\Temp\\acw-e2e-uqJjvK\\Default\\Code Cache",
+      "bytes": 5462231,
+      "files": 65
+    },
+    {
+      "path": "C:\\ProgramData\\Seewo\\Easiupdate\\easiupdate\\logs",
+      "bytes": 5413480,
+      "files": 524
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\LarkShell\\aha\\users\\c2fa7845a6b953cf7a6fb67fe7561cb1\\profile_explorer\\Cache",
+      "bytes": 5374762,
+      "files": 8
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Microsoft\\Windows\\INetCache",
+      "bytes": 5275809,
+      "files": 5
+    },
+    {
+      "path": "C:\\ProgramData\\Lenovo\\devicecenter\\cache",
+      "bytes": 5254642,
+      "files": 35
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\LarkShell\\aha\\users\\global\\profile_global\\Cache",
+      "bytes": 5229176,
+      "files": 10
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Microsoft\\Office\\16.0\\Wef\\webview2\\bbd24fe86d978b4e_LiveId\\2\\EBWebView\\Default\\Code Cache",
+      "bytes": 5222593,
+      "files": 126
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\QQEX\\Partitions\\a53142bee0cfdc8cacdad3fba6a0ce32\\Cache",
+      "bytes": 5083681,
+      "files": 6
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Microsoft\\Office\\16.0\\Wef\\webview2\\2\\EBWebView\\Default\\Cache",
+      "bytes": 5050736,
+      "files": 5
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\PlotKityCat.exe\\EBWebView\\Default\\Code Cache",
+      "bytes": 4874567,
+      "files": 22
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Abdelrhman-AK\\WinPaletter\\Logs",
+      "bytes": 4787644,
+      "files": 2
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\QQEX\\Code Cache",
+      "bytes": 4319820,
+      "files": 21
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Zed\\node\\cache",
+      "bytes": 4311485,
+      "files": 7
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\QQEX\\Crashpad",
+      "bytes": 4125736,
+      "files": 27
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\FlowScribe-dev.exe\\EBWebView\\Default\\Code Cache",
+      "bytes": 4031014,
+      "files": 357
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Chromium\\User Data\\Crashpad",
+      "bytes": 3064666,
+      "files": 3
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\GameViewer\\webviewcache\\EBWebView\\Default\\Code Cache",
+      "bytes": 2637839,
+      "files": 29
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Microsoft\\Internet Explorer\\CacheStorage",
+      "bytes": 2629632,
+      "files": 7
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\PlotKityCat.exe\\EBWebView\\Default\\Cache",
+      "bytes": 2620153,
+      "files": 8
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\fontconfig\\cache",
+      "bytes": 2471852,
+      "files": 4
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\aDrive\\Partitions\\adrive\\Service Worker\\CacheStorage",
+      "bytes": 2467781,
+      "files": 138
+    },
+    {
+      "path": "C:\\Windows\\Temp\\acw-layout-U3cZMi\\Default\\Cache",
+      "bytes": 2460885,
+      "files": 12
+    },
+    {
+      "path": "C:\\Windows\\Temp\\acw-layout-ooktGC\\Default\\Cache",
+      "bytes": 2460885,
+      "files": 12
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\tstc-scnu-see.exe\\EBWebView\\Default\\Cache",
+      "bytes": 2409415,
+      "files": 34
+    },
+    {
+      "path": "C:\\Windows\\Temp\\foco-hksi-ui-preview\\chrome\\Default\\Cache",
+      "bytes": 2357014,
+      "files": 8
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\ima.copilot\\User Data\\bugly\\logs",
+      "bytes": 2338221,
+      "files": 56
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\LarkShell\\sdk_storage\\log",
+      "bytes": 2324787,
+      "files": 25
+    },
+    {
+      "path": "C:\\ProgramData\\Lenovo\\devicecenter\\extends\\cefcache\\Code Cache",
+      "bytes": 2295836,
+      "files": 50
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Claude-3p\\logs",
+      "bytes": 2278215,
+      "files": 6
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\.pi\\agent\\cache",
+      "bytes": 2269645,
+      "files": 568
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\QuarkCloudDrive\\User Data\\Crashpad",
+      "bytes": 2227618,
+      "files": 4
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Microsoft\\OneDrive\\setup\\logs",
+      "bytes": 2227520,
+      "files": 30
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\WNS\\1000269\\log",
+      "bytes": 2196449,
+      "files": 3
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\Z-Library\\Code Cache",
+      "bytes": 2179777,
+      "files": 78
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Packages\\MicrosoftWindows.Client.WebExperience_cw5n1h2txyewy\\AC\\INetCache",
+      "bytes": 2117473,
+      "files": 6
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\JianYing\\cache",
+      "bytes": 2018404,
+      "files": 190
+    },
+    {
+      "path": "C:\\ProgramData\\Huorong\\Sysdiag\\log",
+      "bytes": 1923236,
+      "files": 3
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\Typora\\Cache",
+      "bytes": 1905008,
+      "files": 5
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\QQ\\qqex\\logs",
+      "bytes": 1844633,
+      "files": 108
+    },
+    {
+      "path": "C:\\Windows\\Temp\\agent-browser-chrome-88ca0d8c-9098-4e76-a3e8-a967437e0c8e\\Default\\GPUCache",
+      "bytes": 1642864,
+      "files": 5
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\wechatDataBackup.exe\\EBWebView\\Default\\GPUCache",
+      "bytes": 1642864,
+      "files": 5
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\Typora\\GPUCache",
+      "bytes": 1642864,
+      "files": 5
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\tstc-monitor-windows-amd64.exe\\EBWebView\\Default\\GPUCache",
+      "bytes": 1642864,
+      "files": 5
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\QQEX\\Partitions\\be778989fe191b908d2810715fa07c15\\GPUCache",
+      "bytes": 1642864,
+      "files": 5
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\QQ\\Partitions\\qqnt_773462710\\GPUCache",
+      "bytes": 1642864,
+      "files": 5
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\PlotKityCat.exe\\EBWebView\\Default\\GPUCache",
+      "bytes": 1642864,
+      "files": 5
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\PiSwitch.exe\\EBWebView\\Default\\GPUCache",
+      "bytes": 1642864,
+      "files": 5
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\PiSwitch-v0.0.0.6-windows-amd64.exe\\EBWebView\\Default\\GPUCache",
+      "bytes": 1642864,
+      "files": 5
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\PiSwitch-v0.0.0.5-windows-amd64.exe\\EBWebView\\Default\\GPUCache",
+      "bytes": 1642864,
+      "files": 5
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\PiSwitch-v0.0.0.2.exe\\EBWebView\\Default\\GPUCache",
+      "bytes": 1642864,
+      "files": 5
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\PiSwitch-v0.0.0.18-windows-amd64.exe\\EBWebView\\Default\\GPUCache",
+      "bytes": 1642864,
+      "files": 5
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\PiSwitch-v0.0.0.17-windows-amd64.exe\\EBWebView\\Default\\GPUCache",
+      "bytes": 1642864,
+      "files": 5
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\PiSwitch-v0.0.0.16-windows-amd64.exe\\EBWebView\\Default\\GPUCache",
+      "bytes": 1642864,
+      "files": 5
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\PiSwitch-v0.0.0.12.exe\\EBWebView\\Default\\GPUCache",
+      "bytes": 1642864,
+      "files": 5
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\PiSwitch-v0.0.0.12-fixed.exe\\EBWebView\\Default\\GPUCache",
+      "bytes": 1642864,
+      "files": 5
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\PiSwitch-v0.0.0.1.exe\\EBWebView\\Default\\GPUCache",
+      "bytes": 1642864,
+      "files": 5
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\PiSwitch-dev.exe\\EBWebView\\Default\\GPUCache",
+      "bytes": 1642864,
+      "files": 5
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\PiSwitch-0.0.0.12-sync-preview-20260808-072449.exe\\EBWebView\\Default\\GPUCache",
+      "bytes": 1642864,
+      "files": 5
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\PiSwitch-0.0.0.1.exe\\EBWebView\\Default\\GPUCache",
+      "bytes": 1642864,
+      "files": 5
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\pi-desktop\\GPUCache",
+      "bytes": 1642864,
+      "files": 5
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\LarkShell\\iron\\ShaderCache",
+      "bytes": 1642864,
+      "files": 5
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\LarkShell\\aha\\users\\global\\profile_global\\GPUCache",
+      "bytes": 1642864,
+      "files": 5
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\go-step-recorder-dev.exe\\EBWebView\\Default\\GPUCache",
+      "bytes": 1642864,
+      "files": 5
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\FlowScribe.exe\\EBWebView\\Default\\GPUCache",
+      "bytes": 1642864,
+      "files": 5
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\FlowScribe-dev.exe\\EBWebView\\ShaderCache",
+      "bytes": 1642864,
+      "files": 5
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\FlowScribe-dev.exe\\EBWebView\\Default\\GPUCache",
+      "bytes": 1642864,
+      "files": 5
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\Docker Desktop\\GPUCache",
+      "bytes": 1642864,
+      "files": 5
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\dev-janitor\\GPUCache",
+      "bytes": 1642864,
+      "files": 5
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\Codex\\web\\Codex\\Default\\GPUCache",
+      "bytes": 1642864,
+      "files": 5
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\Codex\\GPUCache",
+      "bytes": 1642864,
+      "files": 5
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\claudeConfigManager-windows_amd64.exe\\EBWebView\\Default\\GPUCache",
+      "bytes": 1642864,
+      "files": 5
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Packages\\MicrosoftWindows.Client.WebExperience_cw5n1h2txyewy\\LocalState\\EBWebView\\ShaderCache",
+      "bytes": 1642864,
+      "files": 5
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Microsoft\\Edge\\User Data\\ShaderCache",
+      "bytes": 1642864,
+      "files": 5
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\com.lazytyper.desktop\\EBWebView\\Default\\GPUCache",
+      "bytes": 1642864,
+      "files": 5
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\com.ccswitch.desktop\\EBWebView\\Default\\GPUCache",
+      "bytes": 1642864,
+      "files": 5
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Chromium\\User Data\\ShaderCache",
+      "bytes": 1642864,
+      "files": 5
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Packages\\Microsoft.Windows.Photos_8wekyb3d8bbwe\\AppData\\CacheStorage",
+      "bytes": 1589248,
+      "files": 2
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Packages\\Microsoft.Windows.CloudExperienceHost_cw5n1h2txyewy\\AppData\\CacheStorage",
+      "bytes": 1589248,
+      "files": 2
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\claudeConfigManager-windows_amd64.exe\\EBWebView\\Default\\Code Cache",
+      "bytes": 1588916,
+      "files": 11
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\MathWorks\\MATLAB\\R2019a\\LightweightBrowser\\cache",
+      "bytes": 1421544,
+      "files": 12
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\BalmyTime.exe\\EBWebView\\Default\\Code Cache",
+      "bytes": 1388936,
+      "files": 8
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\xdg.config\\.wrangler\\logs",
+      "bytes": 1335686,
+      "files": 141
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\clash_win\\logs",
+      "bytes": 1308233,
+      "files": 2
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Microsoft\\Windows\\Caches",
+      "bytes": 1075696,
+      "files": 6
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Microsoft\\Edge\\User Data\\Default\\Shared Dictionary\\cache",
+      "bytes": 1048583,
+      "files": 3
+    }
+  ],
+  "special_files": [
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\com.lazytyper.desktop\\EBWebView\\Crashpad\\reports\\b132ba17-2375-46c8-a072-72542f1938b3.dmp",
+      "bytes": 18956332
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\tstc-scnu-see.exe\\EBWebView\\Crashpad\\reports\\20b56f37-19b5-4fc4-b3dd-65c067121602.dmp",
+      "bytes": 18918125
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Microsoft\\Office\\16.0\\Wef\\webview2\\bbd24fe86d978b4e_LiveId\\2\\EBWebView\\Crashpad\\reports\\125e1681-06b9-48a1-a0e6-3551edc8df10.dmp",
+      "bytes": 9698895
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\GameViewer\\webviewcache\\EBWebView\\Crashpad\\reports\\a3d16add-3839-48b1-a9f3-7db3d8d6bf7f.dmp",
+      "bytes": 6333004
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\com.lazytyper.desktop\\EBWebView\\Crashpad\\reports\\336cf30b-71bf-49fe-8be1-5d8ef5f3d016.dmp",
+      "bytes": 5819350
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\tstc-scnu-see.exe\\EBWebView\\Crashpad\\reports\\c9bb9bd6-7b94-4960-a039-55b92d92074a.dmp",
+      "bytes": 5809474
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\com.lazytyper.desktop\\EBWebView\\Crashpad\\reports\\1e6c9a4d-a641-47f2-b8f4-803810d54632.dmp",
+      "bytes": 4450718
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\tstc-scnu-see.exe\\EBWebView\\Crashpad\\reports\\d66d2fdf-3648-4407-9934-6575e6f63d51.dmp",
+      "bytes": 4418121
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\com.lazytyper.desktop\\EBWebView\\Crashpad\\reports\\5d1008f1-c26c-44cf-b78d-9300075f12ea.dmp",
+      "bytes": 4240122
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\tstc-scnu-see.exe\\EBWebView\\Crashpad\\reports\\a349a88d-a500-4c6a-8e19-5275930e03ff.dmp",
+      "bytes": 4215977
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\Chromium\\User Data\\Crashpad\\reports\\0571ae89-41c0-45c1-98a1-d29ec3652da2.dmp",
+      "bytes": 3064512
+    },
+    {
+      "path": "C:\\ProgramData\\Package Cache\\{601DDF69-FCF4-F568-946A-C17046C946E4}v10.1.26100.7705\\Installers\\Application Verifier x64 External Package (OnecoreUAP)-x64_en-us.msi",
+      "bytes": 2428928
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\QQ\\Crashpad\\reports\\e93c9c17-c3c5-4dcd-8960-9a5f8e2d5daf.dmp",
+      "bytes": 2355968
+    },
+    {
+      "path": "C:\\ProgramData\\Package Cache\\{CFEF5BD7-A03F-DEF3-1707-A31C813F6D14}v10.1.26100.7705\\Installers\\WinAppDeploy-x86_en-us.msi",
+      "bytes": 1814528
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\QuarkCloudDrive\\User Data\\Crashpad\\reports\\90d4b86b-3667-434c-964d-727737e2e5e4_threadblock.dmp",
+      "bytes": 1392448
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\QQ\\Crashpad\\reports\\922a7a88-31de-42ff-9206-e10759883b83.dmp",
+      "bytes": 1076144
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\QQ\\Crashpad\\reports\\0d3e9f26-ee33-4c87-93d1-4d982ffd4ce7.dmp",
+      "bytes": 1065088
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\QQ\\Crashpad\\reports\\ce97b9e0-387a-402b-afa7-bd804c3941e0.dmp",
+      "bytes": 1063568
+    },
+    {
+      "path": "C:\\ProgramData\\Package Cache\\{B5534577-4F61-73AC-FFCB-91B0B0674DA4}v10.1.26100.7705\\Installers\\Windows SDK for Windows Store Apps Headers-x86_en-us.msi",
+      "bytes": 1060864
+    },
+    {
+      "path": "C:\\ProgramData\\Lenovo\\devicecenter\\ExceptReport\\reports\\efc912b5-e4e7-41e0-82bc-864ccdb21d26.dmp",
+      "bytes": 978388
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Local\\QuarkCloudDrive\\User Data\\Crashpad\\reports\\4afa8c0e-1d4a-4296-9799-7cd67f541341_block.dmp",
+      "bytes": 834848
+    },
+    {
+      "path": "C:\\ProgramData\\Package Cache\\{D0772A8A-6AB2-E6E1-8BEF-29F59AB99893}v10.1.26100.7705\\Installers\\Windows SDK Desktop Headers x86-x86_en-us.msi",
+      "bytes": 790528
+    },
+    {
+      "path": "C:\\ProgramData\\Package Cache\\{D75B3C63-F3BB-5EC1-45A7-15C00BBB9D3F}v10.1.26100.7705\\Installers\\Application Verifier x64 External Package (DesktopEditions)-x64_en-us.msi",
+      "bytes": 688128
+    },
+    {
+      "path": "C:\\ProgramData\\Package Cache\\{06671634-35F4-43F1-1B57-68B7CE54E5B3}v10.1.26100.7705\\Installers\\MsiVal2-x86_en-us.msi",
+      "bytes": 655360
+    },
+    {
+      "path": "C:\\ProgramData\\Package Cache\\{06671634-35F4-43F1-1B57-68B7CE54E5B3}v10.1.26100.7705\\Installers\\Orca-x86_en-us.msi",
+      "bytes": 655360
+    },
+    {
+      "path": "C:\\ProgramData\\Package Cache\\{EA88E7B4-C204-CC0C-FC10-D13FC9C30800}v10.1.26100.7705\\Installers\\WinRT Intellisense Desktop - Other Languages-x86_en-us.msi",
+      "bytes": 602112
+    },
+    {
+      "path": "C:\\ProgramData\\Package Cache\\{7D4D186C-70F0-6990-1792-DAA557B1E010}v10.1.26100.7705\\Installers\\Universal CRT Headers Libraries and Sources-x86_en-us.msi",
+      "bytes": 589824
+    },
+    {
+      "path": "C:\\ProgramData\\Package Cache\\{B7BC83B0-1A94-0290-4309-820859276E72}v10.1.26100.7705\\Installers\\Windows App Certification Kit x64-x86_en-us.msi",
+      "bytes": 581632
+    },
+    {
+      "path": "C:\\ProgramData\\Package Cache\\{099E916C-D17E-7E1A-0046-3AD1D042102F}v10.1.26100.7705\\Installers\\WinRT Intellisense UAP - Other Languages-x86_en-us.msi",
+      "bytes": 552960
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\QQ\\Crashpad\\reports\\f6ad7840-5de3-49e5-b2dc-548514263e3e.dmp",
+      "bytes": 540608
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\QQ\\Crashpad\\reports\\ba6f0a3c-8b92-45d2-97fb-e1ad4d002668.dmp",
+      "bytes": 533040
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\QQ\\Crashpad\\reports\\c7f785bb-52a5-4b46-b9be-e6b05a03437a.dmp",
+      "bytes": 533008
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\QQ\\Crashpad\\reports\\f1706e8a-10b3-4112-8f21-e01ed00ed44a.dmp",
+      "bytes": 532592
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\QQ\\Crashpad\\reports\\162b87ac-98ae-4d5a-8de6-3fe0a1c4fd61.dmp",
+      "bytes": 532432
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\QQ\\Crashpad\\reports\\d312d512-c52e-46db-8e66-18699ee7304e.dmp",
+      "bytes": 528880
+    },
+    {
+      "path": "C:\\ProgramData\\Package Cache\\{9EE92E02-FA29-DF43-7E45-A256139DEBE4}v10.1.26100.7705\\Installers\\Windows SDK Desktop Libs x86-x86_en-us.msi",
+      "bytes": 528384
+    },
+    {
+      "path": "C:\\ProgramData\\Package Cache\\{2CAA22A5-36FE-21B0-5A67-3BE172FEFF12}v10.1.26100.7705\\Installers\\Windows SDK for Windows Store Apps Libs-x86_en-us.msi",
+      "bytes": 528384
+    },
+    {
+      "path": "C:\\ProgramData\\Package Cache\\{2C37C218-88FF-9E58-0151-1AF693535792}v10.1.26100.7705\\Installers\\Windows SDK Desktop Libs arm64-x86_en-us.msi",
+      "bytes": 528384
+    },
+    {
+      "path": "C:\\ProgramData\\Package Cache\\{12C6754C-2086-9BFC-1292-FA0BE54009E6}v10.1.26100.7705\\Installers\\Windows SDK Desktop Libs x64-x86_en-us.msi",
+      "bytes": 528384
+    },
+    {
+      "path": "C:\\Users\\曾艺彬\\AppData\\Roaming\\QQ\\Crashpad\\reports\\9b6217df-2b44-4fbf-82cd-8440b5cb4734.dmp",
+      "bytes": 528384
+    }
+  ],
+  "inaccessible": 515
+}

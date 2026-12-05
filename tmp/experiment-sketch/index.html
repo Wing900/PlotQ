@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GX · 实验草图</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eeefed;color:#292d2a;font:14px "Microsoft YaHei",sans-serif}header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 22px;background:#fff;border-bottom:1px solid #dedfdc}strong{font-size:17px;margin-right:12px}button,select,input{font:inherit}button,select{border:1px solid #d7dbd5;background:white;padding:8px 12px;border-radius:8px;cursor:pointer}button:hover{background:#f0f4ee}button.active{background:#243f31;color:#fff;border-color:#243f31}.group{display:flex;align-items:center;gap:6px}input[type=color]{border:0;background:none;width:36px;height:34px;cursor:pointer}input[type=range]{width:85px;accent-color:#32583f}.spacer{flex:1}#status{font-size:12px;color:#667268}main{padding:24px;overflow:auto}canvas{display:block;background:#fff;border:1px solid #d8ddd7;border-radius:3px;box-shadow:0 6px 28px #1528180b;touch-action:none;cursor:crosshair;width:100%;height:auto}footer{padding:0 26px 18px;color:#70766f;font-size:12px;line-height:1.8}kbd{padding:2px 5px;background:#fff;border:1px solid #ddd;border-radius:3px}
+</style>
+<header>
+ <strong>GX / 实验草图</strong>
+ <div class="group" id="tools">
+  <button data-tool="pen" class="active">画笔</button><button data-tool="line">直线</button><button data-tool="arrow">箭头</button><button data-tool="rect">方框</button><button data-tool="text">文字</button><button data-tool="erase">橡皮</button>
+ </div>
+ <div class="group"><input id="color" type="color" value="#283c32" title="颜色"><label>粗细 <input id="width" type="range" min="1" max="24" value="3"></label></div>
+ <div class="spacer"></div><button id="undo">撤销</button><button id="clear">清空</button><button id="save">保存 PNG</button><span id="status">准备好了</span>
+</header>
+<main><canvas id="paper" width="1600" height="1000"></canvas></main>
+<footer>先画设备、物体和位置，再用箭头标方向、用文字标注规则。画好后回聊天告诉我“画好了”，我会读取草图。<br>草图自动保存在本机 tmp/experiment-sketch；<kbd>Ctrl</kbd> + <kbd>Z</kbd> 撤销。文字工具点击画布即可输入。</footer>
+<script>
+const canvas=document.querySelector('#paper'), ctx=canvas.getContext('2d');
+const color=document.querySelector('#color'), width=document.querySelector('#width'), status=document.querySelector('#status');
+let tool='pen', strokes=[], current=null, timer, revision=0, saving=false, pending=false;
+function point(event){const r=canvas.getBoundingClientRect();return [(event.clientX-r.left)*canvas.width/r.width,(event.clientY-r.top)*canvas.height/r.height]}
+function draw(s){
+ ctx.save();ctx.strokeStyle=s.tool==='erase'?'#fff':s.color;ctx.fillStyle=s.color;ctx.lineWidth=s.tool==='erase'?s.width*7:s.width;ctx.lineCap='round';ctx.lineJoin='round';
+ const a=s.points[0],b=s.points.at(-1);
+ if(s.tool==='text'){ctx.font=`${s.fontSize}px "Microsoft YaHei",sans-serif`;ctx.textBaseline='top';s.text.split('\n').forEach((line,i)=>ctx.fillText(line,a[0],a[1]+i*s.fontSize*1.4))}
+ else if(s.tool==='rect'){ctx.strokeRect(a[0],a[1],b[0]-a[0],b[1]-a[1])}
+ else{ctx.beginPath();ctx.moveTo(...a);if(s.tool==='pen'||s.tool==='erase'){for(const p of s.points)ctx.lineTo(...p);if(s.points.length===1)ctx.lineTo(a[0]+.1,a[1])}else ctx.lineTo(...b);ctx.stroke();
+  if(s.tool==='arrow'){const angle=Math.atan2(b[1]-a[1],b[0]-a[0]),len=16+s.width*2;ctx.beginPath();ctx.moveTo(...b);ctx.lineTo(b[0]-len*Math.cos(angle-.45),b[1]-len*Math.sin(angle-.45));ctx.moveTo(...b);ctx.lineTo(b[0]-len*Math.cos(angle+.45),b[1]-len*Math.sin(angle+.45));ctx.stroke()}}
+ ctx.restore();
+}
+function redraw(){ctx.fillStyle='white';ctx.fillRect(0,0,canvas.width,canvas.height);strokes.forEach(draw);if(current)draw(current)}
+function changed(){revision++;redraw();status.textContent='正在保存…';clearTimeout(timer);timer=setTimeout(persist,500)}
+async function persist(){
+ if(saving){pending=true;return}saving=true;const version=revision;
+ try{const response=await fetch('/save',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({width:canvas.width,height:canvas.height,strokes,png:canvas.toDataURL('image/png')})});if(!response.ok)throw Error();if(version===revision)status.textContent='已自动保存 ✓'}
+ catch{status.textContent='自动保存失败，请点保存 PNG'}finally{saving=false;if(pending){pending=false;persist()}}
+}
+canvas.addEventListener('pointerdown',e=>{
+ if(e.button!==0)return;const p=point(e);
+ if(tool==='text'){const text=prompt('输入标注文字（例如：小球、弹簧、可拖动）');if(text){strokes.push({tool,color:color.value,width:+width.value,fontSize:Math.max(24,+width.value*5),points:[p],text});changed()}return}
+ canvas.setPointerCapture(e.pointerId);current={tool,color:color.value,width:+width.value,points:[p]};redraw();
+});
+canvas.addEventListener('pointermove',e=>{if(!current)return;const p=point(e);if(tool==='pen'||tool==='erase')current.points.push(p);else current.points[1]=p;redraw()});
+function finish(){if(current){strokes.push(current);current=null;changed()}}
+canvas.addEventListener('pointerup',finish);canvas.addEventListener('pointercancel',finish);
+document.querySelector('#tools').onclick=e=>{if(!e.target.dataset.tool)return;finish();tool=e.target.dataset.tool;document.querySelectorAll('[data-tool]').forEach(b=>b.classList.toggle('active',b.dataset.tool===tool))};
+function undo(){finish();strokes.pop();changed()}
+document.querySelector('#undo').onclick=undo;
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();undo()}});
+document.querySelector('#clear').onclick=()=>{if(confirm('清空整张草图？')){current=null;strokes=[];changed()}};
+document.querySelector('#save').onclick=()=>{const a=document.createElement('a');a.download='GX-实验草图.png';a.href=canvas.toDataURL('image/png');a.click();persist()};
+async function restore(){try{const response=await fetch('/drawing.json');if(response.ok){const data=await response.json();strokes=data.strokes||[];status.textContent='已恢复上次草图'}}catch{}redraw()}
+restore();
+</script>
+</html>
