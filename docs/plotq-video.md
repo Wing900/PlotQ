@@ -1,8 +1,6 @@
 # PlotQ 被动视频输出
 
-状态：源代码已接入；用户追加“测试”授权后完成样片和基础运行验收，全程无窗口。
-具体证据和限制见 [视频验收记录](../reports/gx-video-acceptance.md)。
-实现计划见 [plotq-video-plan.md](plotq-video-plan.md)。视频是独立输出工具，无 SceneItem。
+视频是独立输出工具，无 SceneItem。
 
 ## 使用
 
@@ -43,7 +41,6 @@ let mut video = VideoWriter::new(path, options)?;
 // 三槽写法为 VideoWriter::new(path, VideoOptions { slots: 3, ..options })?
 ```
 
-接口合并前，优化构建的多波样例双槽 600 帧耗时 4.484 秒，三槽 4.554 秒。历史对照见[视频流水线报告](../reports/plotq-video-pipeline.md)。当前版本尚未重新计时。
 
 1. `capture(&mut self, canvas: &Canvas) -> Result<(), AppError>` 在调用线程按 GPU 队列顺序提交纹理复制和映射请求。返回成功即表示快照已入队，可继续绘制下一帧。槽满时等待空位，不覆盖旧帧。
 2. 单个后台线程依次等待回读、整理行对齐、转换 YUV420、编码并写 MP4。尺寸错误或未提交画面会立即拒绝。后台出错可能在后续 capture 或 finish 才报告，已失败的流无法继续。
@@ -95,56 +92,28 @@ python tools/build_plotq_video.py
 python tools/build_plotq_video.py --diagnostics
 python tools/build_plotq_video.py --example
 python tools/build_plotq_video.py --example conics
+python tools/build_plotq_video.py --example brand
 ```
 
 - [构建工具](../tools/build_plotq_video.py)依次查找环境变量 NASM、项目本地 `output/build-tools/nasm-2.16.03/nasm-2.16.03/nasm.exe` 和 PATH。缺少工具时停止并提示配置，不下载或全局安装。
 - Windows 下 Cargo 缓存路径含中文时，工具在 `output/build-tools/cargo-home` 创建或核对指向当前 Cargo 缓存的 Junction。工具只为子进程设置环境变量。若项目目录本身含非 ASCII 字符，可自行指定 ASCII 路径的 CARGO_HOME。
 - Release 构建使用独立的 `output/build/video-nasm` 缓存。根据 Cargo 本次返回的 OpenH264 原生输出目录核对 19 个非空汇编对象及回退日志。工具缺失、显式禁用汇编、产物不匹配或汇编回退均会导致命令失败。升级 OpenH264 或切换架构时应重新核对对象清单。
-- 成功时查看目录下的 `library.json`、`diagnostics.json`、`example.json` 或 `conics.json`。示例程序为 `release/examples/video.exe` 或 `release/examples/conics.exe`。直接调用裸 Cargo 或在外部项目依赖 PlotQ 会绕过此工具的检查。其他应用可复用 Python 的 `build_video(cargo_args, receipt)` 传入自己的 Cargo 参数。
+- 成功时查看目录下的 `library.json`、`diagnostics.json`、`example.json`、`conics.json` 或 `brand.json`。示例程序为 `release/examples/video.exe`、`release/examples/conics.exe` 或 `release/examples/brand.exe`。直接调用裸 Cargo 或在外部项目依赖 PlotQ 会绕过此工具的检查。其他应用可复用 Python 的 `build_video(cargo_args, receipt)` 传入自己的 Cargo 参数。
 
 ## 圆锥曲线示例
 
 [时间轴和切面方程](../playground/examples/conics/main.rs)与[三维绘制](../playground/examples/conics/solid.rs)共享同一组交点。左侧为旋转相机下的双锥，右侧显示切面局部坐标。开曲线只展示切面和有限锥体内的部分。
 
-构建完成后，从仓库根目录执行 `.\output\build\video-nasm\release\examples\conics.exe .\output\conics.mp4`。生成 26 秒、1920 × 1080、60 FPS 的无声 MP4。路径已存在时请换一个文件名。源代码不依赖本机临时实验目录。
+构建完成后，从仓库根目录执行 `.\output\build\video-nasm\release\examples\conics.exe .\output\conics.mp4`。生成 26 秒、1920 × 1080、60 FPS 的无声 MP4。路径已存在时请换一个文件名。首页预览以两倍速播放。
 
-## 历史构建与验证
+## 生成首页头图
 
-以下证据采集于接口合并前。编译记录：默认 plotq、video feature、全部 playground 示例、gpu-only 核心和
-Python render 绑定均通过 cargo check。Release 视频示例链接通过，生成文件
-9,375,232 字节（8.94 MiB，包含完整绘制示例，不能当作编码库增量体积）。最终
-OpenH264 构建有 19 个汇编对象、0 次 NASM 回退；本机记录保存在 output/gx-video-build.json。
-gpu-only 核心检查有既有的 abort_compute_validated 未使用警告。
+[brand.rs](../playground/examples/brand.rs) 用路径绘制 PlotCat 的猫形 Q，用 128 条椭圆绘制右侧图案。按上面的命令构建 `brand`，在仓库根目录运行以下命令。PlotQ 输出单帧视频，FFmpeg 缩放并提取 PNG。请确保 `output/brand.mp4` 尚不存在。
 
-已运行 Release 视频示例：1280×720、60 FPS、600 帧，MP4 时长 10 秒、67,255 字节。
-FFmpeg 完整解码无错误；600 个解码帧哈希各异，时间戳逐帧连续。五个采样帧的红点
-位置符合用户公式，中心 RGB 各通道误差小于 15，白色背景正常。再次运行拒绝覆盖
-原文件且 SHA-256 不变。FFmpeg/FFprobe 仅用于验收，产品运行仍使用内嵌编码。
-
-本机一次端到端生成耗时 4.496 秒（约 133 帧/秒），进程峰值工作集观测为 169.8 MiB。
-包含 GPU/字体初始化、绘制、回读、编码及封口；这是简单红点场景，不能外推到复杂
-场景或 4K。尚未做长期内存趋势、复杂文字/细线质量和独立编码器性能对比。
-后续经用户授权完成三轮分项测量，普通导出中位数：红点 4.519 秒、多波 10.314 秒；
-分项边界、帧哈希对照与局限见 [性能报告](../reports/plotq-video-performance.md)。
-启用 video feature 的外壳 4 项、Figure 14 项、GPU 曲线 23 项和 3D 场景 1 项
-相关离屏回归均通过，合计 42 PASS；设备曲线路径已设置 GX_GPU_TESTS=1。
-非法参数、空流及故障后的 writer 状态目前为源码核对，未增加专项运行测试。
-OpenH264 提示屏幕内容模式自动关闭 AdaptiveQuant/BackgroundDetection；禁用跳帧时
-码率不受严格控制，与固定 QP/不丢帧契约一致，未当作编码失败。
-
-依赖接口参考：[openh264 0.9.10](https://docs.rs/openh264/0.9.10/openh264/)、
-[mp4 0.14.0](https://docs.rs/mp4/0.14.0/mp4/)。
-
-## 预算
-
-当前 app 源码和已有测试 3211 行，playground 1854 行，旧跨目录适配 89 行，
-共享回读与诊断适配 114 行，合计 **5268 行**，当前上限 **7000 行**，剩余 **1732 行**。
-包括用户授权性能测量新增的可选诊断入口，全部 feature 代码均计入。
-逐文件列表由 tools/check-plotq-glue-budget.ps1 输出。
-
-旧预算中的“历史副本 260 行”在本次盘点时不在当前项目树，清理记录说明历史副本已于
-之前集中归档。本轮没有搬移或删除源文件来释放预算。旧报告保留当时的保守口径；
-当前核算只计当前源码与跨目录适配，上限已按用户要求从 5000 行调整为 7000 行。
+```powershell
+.\output\build\video-nasm\release\examples\brand.exe
+ffmpeg -i output/brand.mp4 -frames:v 1 -vf scale=1920:576:flags=lanczos docs/assets/plotq.png
+```
 
 ## 可选分项计时
 
@@ -184,4 +153,3 @@ render_profiled 显式等待绘制完成并读取查询结果，capture 的 GPU 
 
 `spin_wait` 为诊断忙轮询选项；本机三轮未显示稳定提速，默认仍为 false。
 时间戳模式要求最近一次调用 render_profiled，设备不支持时返回显式错误。
-三轮数据、首帧分解和画面对照见 [回读细分报告](../reports/plotq-readback-performance.md)。

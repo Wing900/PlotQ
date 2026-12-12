@@ -1,6 +1,6 @@
 //! GX-T2 incremental axis layout contracts.
 //!
-//! Covers the acceptance list of `docx/20-gx-t-text-and-layout-plan.md` §5:
+//! Coverage
 //! six independent state counters, zero recomputation on a stable frame, zero
 //! axis recomputation when curve data changes under a fixed view, long Chinese
 //! labels, small windows, 90° rotation, DPI, pan/zoom, offset text, at most

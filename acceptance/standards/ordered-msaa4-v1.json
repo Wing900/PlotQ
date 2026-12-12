@@ -29,7 +29,7 @@
   "resources": null,
   "double_gate": {
     "schema_version": 1,
-    "scenes_file": "experiments/2026-11-15-ordered-final-a/scenes/alpha-matrix.json",
+    "scenes_file": "tests/fixtures/ordered/scenes/alpha-matrix.json",
     "scenes_sha256": "75b1b2cdf2ea1dae20b061361feae70cf6cd193441343334cb0ad44b9756fc02",
     "manifest": "output/2026-11-15/ordered-final-a/alpha-matrix-verified2/manifest.json",
     "manifest_sha256": "40c032a033f832f6f14e4e96189d6188551a4c310811953b4ee64450104f5724",
@@ -302,7 +302,7 @@
     ],
     "scripts": [
       {
-        "path": "experiments/2026-11-15-ordered-final-a/tools/semantic_gate.py",
+        "path": "tests/fixtures/ordered/tools/semantic_gate.py",
         "sha256": "f0c7747b29434532e272499d24a33949df349aef346f2570735f291998d69779",
         "constants": [
           [
@@ -376,7 +376,7 @@
         ]
       },
       {
-        "path": "experiments/2026-11-15-ordered-final-a/tools/aa_band_gate.py",
+        "path": "tests/fixtures/ordered/tools/aa_band_gate.py",
         "sha256": "33be2bf5155807fb3defeb399c2c9edb3367ad4d9d8e01edfde1591003786d76",
         "constants": [
           [

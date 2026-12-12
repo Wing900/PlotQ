@@ -4,7 +4,7 @@
 //! (`ticker.py` `MaxNLocator`/`AutoLocator`/`ScalarFormatter` and
 //! `transforms.py` `_nonsingular`) without copying its Python source. The
 //! Matplotlib License and upstream identity are recorded in
-//! `reports/2026-11-11-linear-axis-ticks.md`.
+//! `ce9bd32:reports/2026-11-11-linear-axis-ticks.md`.
 //!
 //! Locators and formatters are independent values. A locator receives an
 //! [`AxisRange`] and returns ascending data-space locations. A formatter

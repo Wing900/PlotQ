@@ -13,11 +13,8 @@ use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
 use std::error::Error;
 
-const SPEC: &str = include_str!(
-    "../../experiments/2026-11-12-c03-resources/specs/gpu-line-close-resources-v1.json"
-);
-const SPEC_V2: &str =
-    include_str!("../../experiments/2026-11-12-c03-resources/specs/gpu-line-resources-v2.json");
+const SPEC: &str = include_str!("../fixtures/resources/gpu-line-close-resources-v1.json");
+const SPEC_V2: &str = include_str!("../fixtures/resources/gpu-line-resources-v2.json");
 
 fn spec_sha() -> String {
     format!("{:x}", Sha256::digest(SPEC.as_bytes()))

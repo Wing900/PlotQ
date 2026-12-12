@@ -1,4 +1,0 @@
-loaded 128 points
-updated to 256 points and submitted in the same window
-suspend, resize and zoom passed
-GX native 3D | 60.1 submitted FPS | 800x600 Fifo | Drag / Wheel / Space / R reload / Esc

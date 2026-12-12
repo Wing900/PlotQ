@@ -11,7 +11,7 @@ use crate::{ExecutionFlags, Result, Standard, inventory_hash, sha256, source_ide
 use serde_json::Value;
 use std::{fs, path::Path, time::Duration};
 
-const EXPERIMENT: &str = "experiments/2026-11-11-gpu-line";
+const DRIVER: &str = "acceptance/gpu-line";
 
 pub(crate) fn supports_profile(id: &str) -> bool {
     matches!(

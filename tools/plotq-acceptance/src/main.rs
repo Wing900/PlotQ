@@ -7,7 +7,7 @@ use plotq_acceptance::resource_exec::{self, ExecutionStatus};
 use plotq_acceptance::{ExecutionFlags, Standard, evaluate, fresh_output, run, write_report};
 
 fn usage() -> &'static str {
-    "cargo accept plan --standard <path> | evaluate --standard <path> --evidence <dir> --output <NEW-dir> | run --standard <path> --output <NEW-dir> [--execute-tests] [--execute-images] [--execute-benchmarks] | resources --standard <path> --output <NEW-dir> [--execute]\n\nC04: cargo accept c04 plan/run/evaluate --standard <path> [--output <NEW-dir>] [--evidence <dir>] [--execute-tests] [--execute-surface] [--execute-images] [--execute-resources] [--execute-benchmarks]\n\nGPU line profiles: gpu-line-v2, gpu-line-round-v2 and gpu-line-square-v1 use render completion without readback; v1 profiles retain historical readback semantics. Default run executes engineering checks only. Resource probe execution requires `resources --execute`; plan, evaluate and run never start it. Resource exit codes: 0 PASS, 1 FAIL, 2 REVIEW_REQUIRED, 3 NOT_RUN, 4 UNSUPPORTED, 5 TIMEOUT, 6 MISSING_RESULT, 7 STALE, 8 TAMPERED, 64 CONFIG_ERROR, 70 TOOL_ERROR."
+    "cargo accept plan --standard <path> | evaluate --standard <path> --evidence <dir> --output <NEW-dir> | run --standard <path> --output <NEW-dir> [--execute-tests] [--execute-images] [--execute-benchmarks] | resources --standard <path> --output <NEW-dir> [--execute]\n\nGPU line profiles: gpu-line-v2, gpu-line-round-v2 and gpu-line-square-v1 use render completion without readback; v1 profiles retain historical readback semantics. Default run executes engineering checks only. Resource probe execution requires `resources --execute`; plan, evaluate and run never start it. Resource exit codes: 0 PASS, 1 FAIL, 2 REVIEW_REQUIRED, 3 NOT_RUN, 4 UNSUPPORTED, 5 TIMEOUT, 6 MISSING_RESULT, 7 STALE, 8 TAMPERED, 64 CONFIG_ERROR, 70 TOOL_ERROR."
 }
 
 fn main() {
@@ -24,10 +24,6 @@ fn main() {
 fn execute() -> std::result::Result<i32, (i32, String)> {
     let mut args = std::env::args().skip(1);
     let operation = args.next().ok_or((64, usage().into()))?;
-    if operation == "c04" {
-        return plotq_acceptance::c04::execute(args.collect())
-            .map_err(|error| (64, error.to_string()));
-    }
     if !matches!(
         operation.as_str(),
         "plan" | "evaluate" | "run" | "resources"

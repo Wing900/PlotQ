@@ -1,11 +1,8 @@
 # GPU 折线模块（render/line）
 
-**当前整合树状态：2026-11-11 完成 cap stride 修正与最终复验。cap stride 明确为 `3*N`，join stride 为 `3*ceil(N/2)+3`；CPU draw range、WGSL 解码和资源统计使用同一来源。最终 Round 运行 `output/2026-11-11/185313-final-round-correctness/` 为工程/语义 PASS、图像/性能 REVIEW_REQUIRED、资源 NOT_RUN，24 帧无硬失败。半圆 cap 与合并 cap draw 经过配对测速后没有稳定收益，已撤销；最终保留完整圆盘 cap 和每 run 两个 cap draw。见 `reports/2026-11-11-round-cap-stride-verification.md`。**
 
 状态：**2D GPU 折线已实现 Butt/Square/Round cap、Miter/Bevel/Round join，以及 Dash（pattern/offset/cap/join）；真实 DX12 离屏、官方 Agg 对照、typed rejection 与性能已执行；Dash/Square/Round 证据仍待阈值/Baseline 审核。**
 
-设计：`reports/2026-11-11-gpu-line-implementation-design.md`。
-交接：`reports/2026-11-11-gpu-line-implementation.md`；验证：`reports/2026-11-11-gpu-line-validation.md`。
 参考：pygfx commit `ef3907c3c7e8767b9028318b0be8cde63358ea9e`，BSD-2-Clause；许可证与修改说明见同目录 `LICENSE-pygfx.txt`、`NOTICE.md`。
 
 ## 首版范围
@@ -129,7 +126,6 @@ Dash 走独立资源与 pipeline；实线不创建 dash buffer，也不执行 da
 - cap：Round cap 走独立 pass，端点取自去重后的生成点：弹出“回到起点的尾记录”后，末个 cap 落在实际末点而不是子路径起点；全闭合路径的 `cap_count` 恒为 0，cap 上传字节为 0。
 - 退化：尾点等于子路径起点的直线记录先被弹出（不产生零长度接缝）；生成的设备顶点数 < 3 时按开放 run 描边并保留 cap（与 Agg 的 `< 3` 退化规则一致，曲线弦精确时同样适用）。
 - 之后继续绘制：`current` 重置为子路径起点，新 run 是带 cap 的开放 run；连续 `ClosePath` 被跳过；子路径之间不连接。
-- 证据：33 帧冻结图像（对官方 Agg 全部 ≤1 px 定向掩码半径），三个负例（漏闭合边、接缝上的 cap、跨子路径连桥）被检出；8 组 `curve-closed-v1` 配对测速。详见 `reports/2026-11-12-gpu-line-close.md`。
 ## 已知限制
 
 - fan 上限 32 时，0.2px 弦高目标仅在半宽约 41.53px 内可满足；更粗线条的误差策略待处理，不宣称质量已达标。
@@ -151,7 +147,6 @@ Dash 走独立资源与 pipeline；实线不创建 dash buffer，也不执行 da
 
 ClosePath 静态审查发现的两项 P1 已修复：末段曲线恰回起点时，接缝 join 由 `join_neighbours` 把闭合 run 末节点的后继回绕到首节点之后补齐，Miter/Bevel/Round 各走既有分支；退化 `A→B→A→ClosePath` 删除重复末点后，Round cap 端点改取去重后的首末生成点。准备级单测（`cap_endpoints_follow_the_topology_left_by_close`、`cap_endpoints_after_close_keep_the_next_subpath_intact`）与文本契约 `closed_seam_join_wraps_to_the_next_node_of_the_run_start` 已通过（`cargo test -p plotq-core --features gpu --lib`：54 passed，5 ignored）；两个设备用例（`degenerate_closed_run_caps_match_the_open_segment`、`closed_seam_join_covers_a_returning_curve_corner`）在 Intel Iris Xe / DX12 上通过（`gpu_curve_contract`：23 passed）。历史 33 帧图像与 8 组配对测速属于修复前源码；修复后按新源码重跑，`output/2026-11-12/100431-accept-close-seam-fix-final/` 的 33 帧图像闸门 PASS、性能 REVIEW_REQUIRED、资源 NOT_RUN，`output/2026-11-12/100736-accept-curve-seam-fix-final/` 为图像/性能 REVIEW_REQUIRED，两者 `image_source_relation` 都是 `same_source_content`。C03 仍因性能预算未冻结与资源 runner 缺失而尚未闭环。
 
-拆分后未运行测试或 GPU 图像，历史证据不能自动归属当前源码。定位和本轮检查见 [结构重构与审查报告](../../../../../reports/2026-11-12-render-modularity-review.md)。
 
 ## 2026-11-15 透明帧主路线
 

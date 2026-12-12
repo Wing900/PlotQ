@@ -286,8 +286,7 @@ remove / clear，不允许创建。无效或已删除句柄返回错误。ClipRe
 
 ### 运行时公式与文字混排设计扩展
 
-2026-12-05 用户确定采用运行时 TeX 数学排版，要求模块可解耦，并先编写
-[公式与混排计划](plotq-math-text-plan.md)。本次仅计划，不启动实现或测试。
+运行时 TeX 数学排版属于设计计划，排版模块应可独立替换。
 对外沿用 TextId、add_text/set_text 与原有绘制属性；普通字符串、公式和混排作为内容形态。
 数学解析与排版放入可选底层模块，输出 PlotQ 自有布局结果；胶水只接入创建、更新和绘制组织。
 复用既有文字与几何渲染资源，不新增独立资源池、自动变量依赖或公式动画系统。
@@ -313,7 +312,7 @@ FrameCtx 的 `set_line_owned`、`set_line_range`、`append_line` 由同一 Line2
 
 唯一视频构造入口为 `VideoWriter::new`，`VideoOptions.slots` 默认 2，可指定 2 或 3。普通 capture 在调用者线程提交快照，PendingReadback 持有设备与回读缓冲，后台线程按序消费快照并返还槽位。满时阻塞。capture 成功代表帧已入队，最终写入结果由 finish 确认。诊断接口按帧等待同一个编码线程返回计时。
 
-用户已授权按 [视频实施计划](plotq-video-plan.md) 开发 Canvas 与 VideoWriter。
+Canvas 与 VideoWriter 的使用方式见 [视频输出](plotq-video.md)。
 Canvas 允许显式更新和绘制，复用已有对象/上下文；VideoWriter 仅抓取已提交画面，
 不控制主循环或时间，不成为 SceneItem，不增加数学与物理职责。固定尺寸、固定
 播放 FPS、显式 capture/finish；可选编码依赖，通用胶水代码仍全部计入 7000 行。
@@ -338,8 +337,7 @@ Canvas 允许显式更新和绘制，复用已有对象/上下文；VideoWriter 
   AppError 提供稳定的 `kind()`：InvalidInput、InvalidHandle、Unsupported、Backend、
   Application。调用方不需要解析错误文本；Display 保留具体诊断。
 
-本规范记录设计方向，不作为实现完成或画面验证通过的证明。代码状态与单摆截图
-继续记录在 [plotq 开发与验证记录](plotq-app.md)。
+本规范记录设计方向，不作为实现完成或画面验证通过的证明。当前接口见 [API 手册](plotq-api.md)。
 
 现有外壳已接入 7 类 2D 和 3 类 3D 对象，创建时接收内容与样式，z_index、Space、
 clip 使用默认值并可按需设置；FrameCtx 提供更新与统一 remove / clear。

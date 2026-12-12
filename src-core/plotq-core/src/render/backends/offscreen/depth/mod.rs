@@ -6,7 +6,7 @@
 //! rank, so all primitives of one artist own the same sample and later artists
 //! blend exactly once per sample. The final resolve happens once. The
 //! independent Raw MSAA Resolve Probe measured the resolve over 24 cases
-//! (`reports/2026-11-15-raw-msaa-resolve-contract.md`): it averages each
+//! (`ce9bd32:reports/2026-11-15-raw-msaa-resolve-contract.md`): it averages each
 //! channel of the four samples with no alpha division, so the resolve stores
 //! exactly the representation the fragment stage wrote.
 //!

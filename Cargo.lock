@@ -661,35 +661,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "plotq-acceptance"
-version = "0.1.0"
-dependencies = [
- "serde",
- "serde_json",
- "sha2",
- "tiny-skia 0.12.0",
-]
-
-[[package]]
-name = "plotq"
-version = "0.1.0"
-dependencies = [
- "plotq-core",
- "mp4",
- "openh264",
- "winit",
-]
-
-[[package]]
-name = "gx-axis-ticks"
-version = "0.1.0"
-dependencies = [
- "plotq-core",
- "serde",
- "serde_json",
-]
-
-[[package]]
 name = "gx-gpu-line"
 version = "0.1.0"
 dependencies = [
@@ -700,60 +671,6 @@ dependencies = [
  "sha2",
  "tiny-skia 0.12.0",
  "wgpu",
-]
-
-[[package]]
-name = "gx-line2d-experiment"
-version = "0.1.0"
-dependencies = [
- "plotq-core",
-]
-
-[[package]]
-name = "gx-t1-text"
-version = "0.1.0"
-dependencies = [
- "plotq-core",
- "serde",
- "serde_json",
- "sha2",
-]
-
-[[package]]
-name = "gx-t3-glyphon"
-version = "0.1.0"
-dependencies = [
- "plotq-core",
- "pollster",
- "serde",
- "serde_json",
- "sha2",
- "wgpu",
-]
-
-[[package]]
-name = "gx-text-metrics"
-version = "0.1.0"
-dependencies = [
- "serde_json",
- "sha2",
- "ttf-parser",
-]
-
-[[package]]
-name = "gx-wgpu-probe"
-version = "0.1.0"
-dependencies = [
- "pollster",
- "wgpu",
-]
-
-[[package]]
-name = "gx-window-demo"
-version = "0.1.0"
-dependencies = [
- "plotq-core",
- "winit",
 ]
 
 [[package]]
@@ -986,31 +903,6 @@ name = "lru"
 version = "0.16.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7f66e8d5d03f609abc3a39e6f08e4164ebf1447a732906d39eb9b99b7919ef39"
-
-[[package]]
-name = "plotq-core"
-version = "0.1.0"
-dependencies = [
- "cosmic-text",
- "earcut",
- "glyphon",
- "pollster",
- "sha2",
- "swash",
- "unicode-script",
- "wgpu",
- "winit",
-]
-
-[[package]]
-name = "plotq-python"
-version = "0.1.0"
-dependencies = [
- "plotq-core",
- "numpy",
- "pyo3",
- "winit",
-]
 
 [[package]]
 name = "matrixmultiply"
@@ -1574,6 +1466,51 @@ name = "plain"
 version = "0.2.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b4596b6d070b27117e987119b4dac604f3c58cfb0b191112e24771b2faeac1a6"
+
+[[package]]
+name = "plotq"
+version = "0.1.0"
+dependencies = [
+ "mp4",
+ "openh264",
+ "plotq-core",
+ "winit",
+]
+
+[[package]]
+name = "plotq-acceptance"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "sha2",
+ "tiny-skia 0.12.0",
+]
+
+[[package]]
+name = "plotq-core"
+version = "0.1.0"
+dependencies = [
+ "cosmic-text",
+ "earcut",
+ "glyphon",
+ "pollster",
+ "sha2",
+ "swash",
+ "unicode-script",
+ "wgpu",
+ "winit",
+]
+
+[[package]]
+name = "plotq-python"
+version = "0.1.0"
+dependencies = [
+ "numpy",
+ "plotq-core",
+ "pyo3",
+ "winit",
+]
 
 [[package]]
 name = "png"

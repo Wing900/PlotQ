@@ -4,7 +4,7 @@ Simple-ring triangulation uses `georust/earcut` crate **0.4.12**, pinned in the
 workspace lockfile, licensed **MIT OR Apache-2.0**. It is a dependency, not
 vendored source. Upstream: https://github.com/georust/earcut .
 
-Role A supplied the Fill Spike investigation and independent Agg fixtures under
+Role A supplied the Fill Spike investigation and independent Agg fixtures in Git revision ce9bd32 under
 `experiments/primitive-spikes/fill/`. Product code does not import that standalone
 experiment or its per-Artist GPU resource owner.
 

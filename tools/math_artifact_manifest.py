@@ -30,7 +30,7 @@ def main():
     new = git("ls-files", "--others", "--exclude-standard", "python", "src-core",
               "examples/interactive_math", "examples/math_*", "tools/math_*",
               "tools/run_math_example.ps1",
-              "tests/python/test_math_*", "reports/math-*.md").splitlines()
+              "tests/python/test_math_*").splitlines()
     extra_sources = []
     for source in args.source:
         resolved = (root / source).resolve()
@@ -52,7 +52,7 @@ def main():
                 source = root / "python" / name
                 manifest["python_source_match"][name] = source.is_file() and digest(source.read_bytes()) == checksum
     manifest["logs"] = {str(p.relative_to(root)): digest(p.read_bytes())
-        for p in [*root.glob("reports/math-*.log"), *root.glob("output/math-engine/*.log")]}
+        for p in root.glob("output/math-engine/*.log")}
     evidence = []
     for evidence_root in args.evidence_root or [Path("output/math-engine")]:
         evidence_root = root / evidence_root

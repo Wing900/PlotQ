@@ -1,8 +1,6 @@
 # PlotQ Rust API 使用手册
 
-项目和 Rust API crate 已更名为 PlotQ / `plotq`。2026-12-12 更新三维网格透明度、折线增量编辑、对象变换、密集折线预览、离屏 GPU 复用、二维背景缓存和流水线视频输出接口。
-旧名映射见 [改名记录](plotq-rename-plan.md)，以下示例使用 `use plotq::*;`。
-设计原则见 [API 总纲](plotq-api-spec-v0.1.md)，实现历史见 [开发记录](plotq-app.md)。
+示例使用 `use plotq::*;`。设计原则见 [API 总纲](plotq-api-spec-v0.1.md)。
 
 ## 原语写到哪了
 
@@ -23,9 +21,6 @@
 | 三维网格 | `add_mesh3d` → `Mesh3dId` | `set_mesh3d`、`set_color` | 三角索引、统一 RGBA 色。同段透明面累积混色 |
 | 视频输出 | `VideoWriter::new` | `capture`、`finish` | 可选 feature，固定尺寸，H.264/MP4，无音频 |
 
-新增五类原语的详细证据见 [原语验收](../reports/gx-app-primitives-acceptance.md)。
-视频正常样片和相关回归见 [视频验收](../reports/gx-video-acceptance.md)：42 项既有
-绘制回归通过；视频故障路径、复杂文字/细线、4K 和长期压力尚未专项运行验证。
 现有边界不等于完整 Agg 支持，也不提供自动刻度、布局或物理解算。
 
 ## 第一个窗口
@@ -141,7 +136,7 @@ fn main() -> Result<(), AppError> {
 - 设备与队列由运行时共享。实线管线首次使用时按采样数创建，同一运行时后续复用。共享队列上的工作可能相互等待。
 - 每张画布独立持有绘制目标、场景、对象句柄、字体服务、上传和回读状态。禁止跨画布使用对象句柄。释放运行时后，已有画布仍可使用。
 - `offscreen(setup)` 保留独立设备路径。窗口 `run` 未接入共享运行时。设备丢失时需要重建运行时及受影响的画布。
-- 该接口用于减少重复初始化工作。首张画布仍有设备和管线开销。[本机离屏测量](../reports/plotq-acceleration-20261212.md)中，复用后创建画布到首帧可读的中位耗时为 7.75 ms。
+- 该接口用于减少重复初始化工作。首张画布仍有设备和管线开销。
 
 ## 坐标、样式与顺序
 
@@ -320,7 +315,7 @@ fn main() -> Result<(), AppError> {
 - 首帧绘制并保留背景，命中后按 MSAA 采样点恢复，再绘制前景。没有额外 CPU 像素回读。调用 `ctx.cache_background(None)` 后，下次绘制恢复全量路径并释放缓存。
 - 修改背景对象、改变绘制顺序、删除对象、调整视图、尺寸或 DPI 会触发重建。重复给背景对象设置相同值也可能失效。缓存阈值不限制对象更新。
 - 窗口和离屏 Canvas 共用该接口。当前仅支持纯二维 MSAA4。包含三维对象、没有可缓存内容或背景颜色附件估算超过 128 MiB 时使用全量绘制。附件按每物理像素 16 字节估算，1200 × 800 约 14.65 MiB，另有驱动和管线开销。
-- 适合前景频繁变化、背景复杂且稳定的场景。简单背景可能抵消收益。见[离屏数据与适用边界](../reports/plotq-acceleration-20261212.md)。
+- 适合前景频繁变化、背景复杂且稳定的场景。简单背景可能抵消收益。
 
 ## 如何更新二维折线
 
@@ -435,7 +430,6 @@ let summary = video.finish()?;
 
 该枚举为 `#[non_exhaustive]`，应用 match 时保留通配分支。
 单次 setter 的验证和渲染提交回滚有既有用例；不承诺一次 update 回调内多条 setter
-构成整体事务。文档整理未执行新增测试，示例按当前源码核对，尚未单独编译文档片段。
+构成整体事务。
 
-继续阅读：[内核模块导航](../src-core/README.md) · [文档索引](README.md) ·
-[原语验收](../reports/gx-app-primitives-acceptance.md) · [视频验收](../reports/gx-video-acceptance.md)。
+[内核模块导航](../src-core/README.md) · [文档索引](README.md) · [视频导出](plotq-video.md)

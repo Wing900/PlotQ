@@ -1,19 +1,18 @@
-# Generated runs and build artifacts; retain the output placeholder.
-/output/*
-!/output/.gitkeep
+# Generated files and local research
+/output/
+/reports/
+/experiments/
+/docx/
 # Local-only CJK fixture, credentials and exported example movies.
 /tests/fixtures/gx-t1-text/SimHei.ttf
 .env
 .env.local
 /orbit.mp4
 /conics-3d.mp4
-/tmp/*
-!/tmp/.gitkeep
+/tmp/
 /target/
 /playground/target/
-# Standalone experiments keep generated evidence/builds locally.
-/experiments/**/output/
-/experiments/**/target/
+/acceptance/**/target/
 /.venv/
 /.venv-baseline/
 /.venv-gx-build/

@@ -1,4 +1,4 @@
-use super::{EXPERIMENT, binary, checked_command, execute, python, read, write};
+use super::{DRIVER, binary, checked_command, execute, python, read, write};
 use crate::evidence::Receipt;
 use crate::{Result, Standard, Status, sha256, workspace_path};
 use serde_json::{Value, json};
@@ -114,11 +114,9 @@ fn commands(
             python(root),
             vec![
                 "-I".into(),
-                root.join(format!(
-                    "{EXPERIMENT}/validation/official_agg_validation.py"
-                ))
-                .display()
-                .to_string(),
+                root.join(format!("{DRIVER}/validation/official_agg_validation.py"))
+                    .display()
+                    .to_string(),
                 images.display().to_string(),
             ],
         ),
@@ -127,7 +125,7 @@ fn commands(
             python(root),
             vec![
                 "-I".into(),
-                root.join(format!("{EXPERIMENT}/validation/compare_validation.py"))
+                root.join(format!("{DRIVER}/validation/compare_validation.py"))
                     .display()
                     .to_string(),
                 images.display().to_string(),

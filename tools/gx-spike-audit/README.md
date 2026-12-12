@@ -22,7 +22,7 @@ Manifest schema 为 `gx-spike-handoff-v1`，包含：
   "limitations": ["explicit remaining scope"],
   "source_manifest": [{"path": "repo-relative/source.rs", "sha256": "actual digest"}],
   "todo": {
-    "source_review": {"state": "DONE", "evidence": [{"path": "reports/source-review.md", "sha256": "actual digest"}]}
+    "source_review": {"state": "DONE", "evidence": [{"path": "output/source-review.md", "sha256": "actual digest"}]}
   },
   "commands": [{
     "stage": "cpu-tests", "argv": ["cargo", "test", "--locked"], "cwd": "repo-relative-crate",

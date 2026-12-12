@@ -12,4 +12,4 @@ PlotQ 的双许可适用于项目原创代码。第三方代码、字体及其�
 | Matplotlib 接口和算法参考 | [上游项目](https://github.com/matplotlib/matplotlib) · [相机矩阵实现中的来源说明](src-core/plotq-core/src/solve/camera3d/matrix.rs) |
 | 可选视频导出 | [OpenH264](https://github.com/cisco/openh264) 通过 Rust 依赖编译。源码包不含预编译编码器或视频程序。 |
 
-SimHei 是历史实验的本地输入。仓库中的[字体清单](tests/fixtures/gx-t1-text/manifest.json)记录所需版本的摘要，源码快照不含该字体文件。历史提交可能包含该文件，请勿将旧历史随源码快照分发。
+SimHei 是历史实验的本地输入。仓库中的[字体清单](tests/fixtures/gx-t1-text/manifest.json)记录所需版本的摘要，源码快照不含该字体文件。

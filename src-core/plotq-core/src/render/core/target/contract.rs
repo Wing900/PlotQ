@@ -3,7 +3,7 @@
 //! This is the single truth for what the final colour target stores. The
 //! fragment stage writes `encoded * alpha`, the fixed premultiplied
 //! Source-over blend accumulates it and the probe-verified MSAA resolve
-//! (24 cases, `reports/2026-11-15-raw-msaa-resolve-contract.md`) preserves it,
+//! (24 cases, `ce9bd32:reports/2026-11-15-raw-msaa-resolve-contract.md`) preserves it,
 //! so the resolve holds sRGB-encoded **premultiplied** bytes in `Rgba8Unorm`.
 //!
 //! Every consumer selects its behaviour from this contract instead of

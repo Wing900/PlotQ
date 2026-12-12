@@ -210,7 +210,7 @@ fn resource_value() -> plotq_acceptance::Result<serde_json::Value> {
         "../../acceptance/standards/engineering-v1.json"
     ))?;
     value["resources"] = serde_json::json!({
-        "spec": "experiments/2026-11-12-c03-resources/specs/gpu-line-resources-v2.json",
+        "spec": "tests/fixtures/resources/gpu-line-resources-v2.json",
         "result": "resource-result.json",
         "envelope": "resource-envelope.json",
         "probe": {

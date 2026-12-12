@@ -13,7 +13,7 @@ use plotq_core::text::{FontFaceRecord, FontManifest, FontRole};
 ///
 /// `CARGO_MANIFEST_DIR` is the including crate's root. `tests/fixtures` is
 /// shared by the whole workspace, so the path climbs to the workspace root
-/// (`src-core/plotq-core` and `experiments/*` are one level below it).
+/// (relative to `src-core/plotq-core`).
 pub fn fixture_dir() -> PathBuf {
     Path::new(env!("CARGO_MANIFEST_DIR")).join("../../tests/fixtures/gx-t1-text")
 }

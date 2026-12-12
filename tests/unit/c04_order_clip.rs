@@ -1,10 +1,5 @@
 //! C04 draw order and rectangle clip cross-module contracts.
 //!
-//! Source only; every case is unrun. The product crate compiles this file once
-//! its `[[test]]` target is registered; until then the standalone package under
-//! `experiments/2026-11-12-c04-order-clip/` compiles the same file with
-//! `cargo check --tests`.
-//!
 //! The rule under test is the composition the renderer will run:
 //!
 //! ```text

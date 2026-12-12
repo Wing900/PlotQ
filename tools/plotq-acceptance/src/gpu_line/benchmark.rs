@@ -1,4 +1,4 @@
-use super::{EXPERIMENT, binary, checked_command, execute, python, read, write};
+use super::{DRIVER, binary, checked_command, execute, python, read, write};
 use crate::evidence::Receipt;
 use crate::standard::ENDPOINT_RENDER_COMPLETION;
 use crate::{Result, Standard, sha256, workspace_path};
@@ -251,7 +251,7 @@ fn command(
     let program = if side == "baseline" {
         args.push("-I".into());
         args.push(
-            root.join(format!("{EXPERIMENT}/validation/paired_agg.py"))
+            root.join(format!("{DRIVER}/validation/paired_agg.py"))
                 .display()
                 .to_string(),
         );

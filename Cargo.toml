@@ -3,14 +3,7 @@ members = [
     "src-core/plotq-core",
     "src-core/plotq",
     "src-core/plotq-python",
-    "experiments/2026-11-10-line2d",
-    "experiments/2026-11-10-wgpu-probe",
-    "experiments/2026-11-10-text-metrics",
-    "experiments/2026-11-11-linear-axis-ticks",
-    "experiments/2026-11-11-gpu-line",
-    "experiments/2026-11-15-gx-t1-text",
-    "experiments/2026-11-15-gx-t3-glyphon",
-    "experiments/gx-window-demo",
+    "acceptance/gpu-line",
     "tools/plotq-acceptance",
 ]
 default-members = ["src-core/plotq-core"]

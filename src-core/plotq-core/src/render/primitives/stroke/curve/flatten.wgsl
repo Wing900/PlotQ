@@ -8,7 +8,7 @@
 // exactly, and replaces the recursion with an explicit depth-bounded stack so
 // the traversal is legal WGSL.
 //
-// Deliberate divergences from Agg, all recorded in reports/:
+// Deliberate divergences from Agg:
 //   1. Agg's angle-tolerance and cusp-limit blocks are dead code for
 //      Matplotlib, which never calls approximation_scale or angle_tolerance.
 //      They are omitted.

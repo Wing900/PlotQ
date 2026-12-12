@@ -19,6 +19,10 @@ required-features = ["video"]
 name = "conics"
 required-features = ["video"]
 
+[[example]]
+name = "brand"
+required-features = ["video"]
+
 [dependencies]
 plotq = { path = "../src-core/plotq" }
 plotq-core = { path = "../src-core/plotq-core", features = ["gpu-marker", "gpu-fill", "gpu-image", "text"] }

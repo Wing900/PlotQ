@@ -6,8 +6,7 @@
 | --- | --- |
 | 用 Rust 创建图形/导出视频 | [PlotQ API 使用手册](../docs/plotq-api.md) |
 | 核对设计边界、7000 行约束 | [API 总纲](../docs/plotq-api-spec-v0.1.md) |
-| 看实现与验证状态 | [开发记录](../docs/plotq-app.md)、[原语验收](../reports/gx-app-primitives-acceptance.md)、[视频验收](../reports/gx-video-acceptance.md) |
-| 从 Matplotlib 使用 PlotQ | [仓库入口](../README.md) |
+| 从 Matplotlib 使用 PlotQ | [离屏示例](../examples/c07_offscreen_plot.py) |
 
 ## 三个 crate
 
@@ -54,12 +53,7 @@ Matplotlib 继续负责范围、刻度与布局计算，已有 solve 模块按�
 | `src/solve/` | 现有坐标变换、相机等求解模块 |
 | `src/interaction/`、`src/draw/` | 现有交互与绘制辅助入口，按调用方追踪 |
 
-## 演示、实验与产物归属
+## 示例与开发工具
 
-通用外壳留在 plotq，通用渲染留在 plotq-core；场景物理、玩法和控制面板属于
-`playground/` 或独立实验。`output/`、`tmp/` 为本地产物，排查目录状态时与源码区分。
-`experiments/` 中有现存工作区成员，整理前须核对 Cargo 与复现脚本引用。
-
-胶水层上限 **7000 个正常格式 Rust 物理行**，包含同职责的跨目录适配、示例和测试。
-当前计数 5198，剩余 1802；使用 `tools/check-plotq-glue-budget.ps1` 更新逐文件清单。
-测试仅在用户明确要求时启动。目录整理不隐式运行测试，也不改变原语支持承诺。
+场景示例位于 [playground](../playground/README.md)。内核不依赖示例或验收工具。
+胶水层预算为 7000 行，统计范围见 [检查脚本](../tools/check-plotq-glue-budget.ps1)。

@@ -24,7 +24,7 @@
   },
   "cases": [],
   "resources": {
-    "spec": "experiments/2026-11-12-c03-resources/specs/gpu-line-resources-v2.json",
+    "spec": "tests/fixtures/resources/gpu-line-resources-v2.json",
     "result": "probe-result.json",
     "envelope": "probe-envelope.json",
     "probe": {

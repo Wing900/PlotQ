@@ -432,33 +432,6 @@ fn thresholds(standard: &Standard, metric: &Metrics) -> Result<()> {
     Ok(())
 }
 
-/// Recompute whole-image metrics for the C04 adapter from decoded PNG pixels.
-pub(crate) fn c04_pixels(reference: &Pixmap, candidate: &Pixmap) -> Result<Value> {
-    if reference.width() != candidate.width() || reference.height() != candidate.height() {
-        return Err("C04 PNG dimensions differ".into());
-    }
-    let bounds = [0, 0, reference.width(), reference.height()];
-    let metric = measure(reference, candidate, bounds);
-    let bbox = match (
-        metric.reference_foreground_bbox,
-        metric.candidate_foreground_bbox,
-    ) {
-        (Some(a), Some(b)) => a
-            .into_iter()
-            .zip(b)
-            .map(|(x, y)| x.abs_diff(y))
-            .max()
-            .unwrap_or(0) as f64,
-        (None, None) => 0.0,
-        _ => f64::INFINITY,
-    };
-    Ok(
-        serde_json::json!({"rgb_mae":metric.rgb_mae,"rgb_rmse":metric.rgb_rmse,
-        "changed_pixel_fraction":metric.changed_pixel_fraction,"bbox_px":bbox,
-        "ssim":ssim(reference,candidate,bounds),"alpha_equal":metric.alpha_equal}),
-    )
-}
-
 /// Recompute opaque image invariants from pixels, independently of producer metrics.
 pub(crate) fn inspect_line_pixels(
     dir: &Path,

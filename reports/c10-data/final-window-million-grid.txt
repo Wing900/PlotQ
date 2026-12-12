@@ -1,8 +1,0 @@
-C10 request 1 point 221398: Accepted(Snapshot { id: 221398, revision: 1, xyz: [-0.32365917162384966, -0.7564343051627288, 0.39959889716709474] })
-C10 dense drag points=1000000 pick_handler_ms=220.699 input_to_submit_ms=39.535 Transfer3dStats { source_bytes: 32, source_writes: 1, index_bytes: 4000000, index_writes: 1, uniform_bytes: 80, uniform_writes: 1, buffer_creations: 0, bind_group_creations: 0, sort_rebuilds: 1 }
-C10 resize actual scatter=Transfer3dStats { source_bytes: 0, source_writes: 0, index_bytes: 4000000, index_writes: 1, uniform_bytes: 80, uniform_writes: 1, buffer_creations: 0, bind_group_creations: 0, sort_rebuilds: 1 }; line=Transfer3dStats { source_bytes: 0, source_writes: 0, index_bytes: 0, index_writes: 0, uniform_bytes: 160, uniform_writes: 2, buffer_creations: 6, bind_group_creations: 2, sort_rebuilds: 0 }
-suspend, resize and zoom passed
-C10 live event-loop owner confirmation after 600.5 ms (timer observation, not display latency)
-C10 request 2 point 2483608: Accepted(Snapshot { id: 2483608, revision: 1, xyz: [0.9620390828650064, -0.14749195560166, 0.0] })
-C10 idle probe >=350 ms: 0 submissions, 0 application redraw requests, 0 data-line/scatter transfers
-C10 motion / queue peak / rejected: (MotionStats { inputs: 1, coalesced: 0, consumed: 1, discarded: 0 }, 1, 0)

@@ -1,6 +1,6 @@
 //! GX-T1 text service contracts.
 //!
-//! Covers the acceptance list of `docx/20-gx-t-text-and-layout-plan.md` §4:
+//! Coverage
 //! Latin, Chinese and mixed shaping, `AV` kerning, Unicode minus versus ASCII
 //! hyphen, decimal points, empty and whitespace strings, baseline/advance/ink,
 //! zero re-shape on repeated measurement, zero re-shape when only color or

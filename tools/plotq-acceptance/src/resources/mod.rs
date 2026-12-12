@@ -1,15 +1,11 @@
 //! Resource-lifecycle acceptance adapter.
 //!
 //! This module is deliberately self-contained: it depends only on `serde` and
-//! `serde_json`, never on the acceptance crate's own types. That lets the
-//! integration owner drop it at `tools/plotq-acceptance/src/resources/` and wire a
-//! thin call site, and lets the standalone experiment crate in
-//! `experiments/2026-11-12-c03-resources/` compile the exact same source before
-//! the wiring exists.
+//! `serde_json`, never on the acceptance crate's own types. The CLI and standalone resource driver share this source.
 //!
 //! Division of labour:
 //!
-//! * the probe (`experiments/2026-11-12-c03-resources/`) drives the renderer and
+//! * the probe (`acceptance/resources/`) drives the renderer and
 //!   writes a raw result with production-time provenance; it asserts nothing the
 //!   gate cannot re-derive;
 //! * this module re-derives every lifecycle invariant from the recorded
@@ -37,16 +33,16 @@ pub use types::{
 /// Workspace-relative standalone probe manifest. The command and its arguments
 /// are fixed in the tool; a standard only selects data and evidence paths.
 #[allow(dead_code)]
-pub const PROBE_MANIFEST: &str = "experiments/2026-11-12-c03-resources/Cargo.toml";
+pub const PROBE_MANIFEST: &str = "acceptance/resources/Cargo.toml";
 /// Workspace-relative standalone probe lockfile.
 #[allow(dead_code)]
-pub const PROBE_LOCK: &str = "experiments/2026-11-12-c03-resources/Cargo.lock";
+pub const PROBE_LOCK: &str = "acceptance/resources/Cargo.lock";
 /// Cargo binary target name of the standalone probe.
 #[allow(dead_code)]
 pub const PROBE_BINARY_NAME: &str = "gx-c03-resources";
 /// Only specs below this workspace-relative prefix may be selected.
 #[allow(dead_code)]
-pub const PROBE_SPEC_PREFIX: &str = "experiments/2026-11-12-c03-resources/specs/";
+pub const PROBE_SPEC_PREFIX: &str = "tests/fixtures/resources/";
 
 fn valid_sha256(value: &str) -> bool {
     value.len() == 64

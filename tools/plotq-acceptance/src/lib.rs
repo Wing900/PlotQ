@@ -1,6 +1,5 @@
 //! Typed, conservative acceptance decisions for PlotQ development evidence.
 
-pub mod c04;
 mod evidence;
 mod gpu_line;
 mod performance;
@@ -233,8 +232,7 @@ pub fn source_identity(root: &Path) -> Result<Vec<FileIdentity>> {
         ".cargo/config.toml",
         "src-core",
         "tools/plotq-acceptance",
-        "acceptance/standards",
-        "experiments",
+        "acceptance",
         "tests",
     ] {
         let path = root.join(relative);

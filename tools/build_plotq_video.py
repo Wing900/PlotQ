@@ -74,7 +74,7 @@ def build_video(cargo_args, receipt):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--offline", action="store_true")
-    parser.add_argument("--example", nargs="?", const="video", choices=("video", "conics"),
+    parser.add_argument("--example", nargs="?", const="video", choices=("video", "conics", "brand"),
                         help="build a playground video example (default: video)")
     parser.add_argument("--diagnostics", action="store_true", help="include timing support in the library")
     args = parser.parse_args()

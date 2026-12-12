@@ -7,7 +7,7 @@ $projectRoot = Split-Path -Parent $PSScriptRoot
 $interpreter = Join-Path $projectRoot '.venv-baseline/Scripts/python.exe'
 $artifact = Join-Path $projectRoot 'output/math-m6/release-v7/artifact'
 if (-not (Test-Path -LiteralPath $interpreter) -or -not (Test-Path -LiteralPath $artifact)) {
-    throw 'The M6 interpreter/release artifact is missing; see reports/math-m6-merge.md.'
+    throw 'The M6 interpreter/release artifact is missing.'
 }
 $previousPythonPath = $env:PYTHONPATH
 $previousNoUserSite = $env:PYTHONNOUSERSITE

@@ -13,4 +13,4 @@ Python 路径按本机修改；不要把本机绝对路径写进产品实现。�
 
 `../matplotlib/` 是另行锁定的只读源码参考，wheel 并非此 checkout 的本地构建。做官方对照时分别记录 wheel 运行身份与源码参考 commit，禁止推定两者二进制内容相同。当前只核验 import 版本、路径与 Agg backend，尚未生成 Baseline 图片、字体 manifest 或冻结图集。
 
-调用官方入口请直接使用 `.venv-baseline/Scripts/python.exe`，设 `MPLCONFIGDIR` 到被忽略的 output 子目录，显式使用 Agg；避免用户配置和系统包污染。正式图像验收还需锁定字体、rcParams、DPI、输入及其他 [质量协议](../../docx/05-validation-and-baselines.md) 中的环境条件。
+调用官方入口请直接使用 `.venv-baseline/Scripts/python.exe`，设 `MPLCONFIGDIR` 到被忽略的 output 子目录，显式使用 Agg；避免用户配置和系统包污染。正式图像验收还需锁定字体、rcParams、DPI、输入及其他 [质量协议](https://github.com/Wing900/PlotQ/blob/ce9bd32904f8079e054d79df638ab485ee41d98d/docx/05-validation-and-baselines.md) 中的环境条件。
