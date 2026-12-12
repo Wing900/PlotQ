@@ -3,6 +3,8 @@ requires = ["maturin==1.16.0"]
 build-backend = "maturin"
 
 [project]
+license = "MIT OR Apache-2.0"
+license-files = ["LICENSE-MIT", "LICENSE-APACHE", "THIRD_PARTY.md"]
 name = "plotq"
 version = "0.1.0"
 description = "Experimental PlotQ owned-line bridge and opt-in offscreen Matplotlib backend"

@@ -78,6 +78,8 @@ python -m maturin build --release --locked --features render --interpreter pytho
 
 Matplotlib 是这个项目的起点，也始终是我尊重和感谢的开源实践。
 
-## 发布状态和第三方资源
+## 许可证
 
-项目原创代码的许可证待定。第三方内容见[来源和许可声明](THIRD_PARTY.md)。部分历史实验需要[本地中文字体](tests/fixtures/gx-t1-text/README.md)，源码包不附带该字体。
+PlotQ 的原创代码采用 `MIT OR Apache-2.0` 双许可。使用者可任选 [MIT](LICENSE-MIT) 或 [Apache License 2.0](LICENSE-APACHE) 中的一种。
+
+第三方内容见[来源和许可声明](THIRD_PARTY.md)。部分历史实验需要[本地中文字体](tests/fixtures/gx-t1-text/README.md)，源码包不附带该字体。
