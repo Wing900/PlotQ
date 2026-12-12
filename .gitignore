@@ -1,6 +1,12 @@
 # Generated runs and build artifacts; retain the output placeholder.
 /output/*
 !/output/.gitkeep
+# Local-only CJK fixture, credentials and exported example movies.
+/tests/fixtures/gx-t1-text/SimHei.ttf
+.env
+.env.local
+/orbit.mp4
+/conics-3d.mp4
 /tmp/*
 !/tmp/.gitkeep
 /target/

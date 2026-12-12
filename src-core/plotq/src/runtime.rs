@@ -165,6 +165,7 @@ where
             .take()
             .ok_or_else(|| AppError::input("setup already consumed"))?;
         self.state = Some(setup(&mut InitCtx {
+            phase: (),
             scene: &mut self.scene,
         })?);
         self.scene.rebuild_order();
@@ -199,14 +200,16 @@ where
             state,
             &mut FrameCtx {
                 scene: &mut self.scene,
-                input: &self.input,
-                view: &mut self.app.view,
-                logical: [
-                    f64::from(size.width) / scale,
-                    f64::from(size.height) / scale,
-                ],
-                delta: dt,
-                pan_applied: false,
+                phase: crate::context::FrameState {
+                    input: &self.input,
+                    view: &mut self.app.view,
+                    logical: [
+                        f64::from(size.width) / scale,
+                        f64::from(size.height) / scale,
+                    ],
+                    delta: dt,
+                    pan_applied: false,
+                },
             },
         )?;
         self.input.clear_frame();

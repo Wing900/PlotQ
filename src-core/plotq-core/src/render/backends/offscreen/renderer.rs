@@ -23,6 +23,9 @@ use crate::render::primitives::text::{TextRenderStats, TextResources};
 /// Reusable offscreen target: one instance, adapter, device, queue, line entry
 /// and fixed-size target textures live for the renderer's whole lifetime.
 pub struct OffscreenRenderer {
+    pub(crate) runtime_id: std::sync::Arc<()>,
+    #[cfg(feature = "text")]
+    pub(crate) backdrop: Option<crate::render::backends::composition::backdrop::Backdrop>,
     #[cfg(all(feature = "experimental-depth", feature = "text"))]
     pub(crate) instance: wgpu::Instance,
     #[cfg(all(feature = "experimental-depth", feature = "text"))]

@@ -37,19 +37,27 @@ pub use scatter3d::{Scatter3dBlend, Scatter3dFrameReceipt};
 
 use crate::render::{
     Antialiasing, RenderError, RendererConfig, RendererInfo, TARGET_FORMAT, multisample_view,
-    primitives::stroke::LineRenderer,
+    primitives::stroke::{LinePipelines, LineRenderer, create_pipelines},
 };
+use std::sync::Mutex;
 
-impl OffscreenRenderer {
-    /// Select a hardware DX12 adapter, create device/pipeline and target textures.
-    ///
-    /// This performs GPU initialization and therefore must not run at import
-    /// time of a Python module or in a library constructor.
-    pub fn new(config: RendererConfig) -> Result<Self, RenderError> {
-        let use_arena = config.storage.uses_arena();
-        if config.width == 0 || config.height == 0 {
-            return Err(RenderError::InvalidSize);
-        }
+/// A DX12 device and queue with a bounded cache for the fixed target format.
+/// Renderers retain their own handles and may outlive the runtime.
+pub struct GpuRuntime {
+    // wgpu resource IDs can repeat across independent instances.
+    identity: std::sync::Arc<()>,
+    #[cfg(all(feature = "experimental-depth", feature = "text"))]
+    instance: wgpu::Instance,
+    adapter: wgpu::Adapter,
+    device: wgpu::Device,
+    queue: wgpu::Queue,
+    single: Mutex<Option<LinePipelines>>,
+    msaa4: Mutex<Option<LinePipelines>>,
+}
+
+impl GpuRuntime {
+    /// Select a hardware adapter and request one device. Pipelines are created on demand.
+    pub fn new() -> Result<Self, RenderError> {
         let mut descriptor = wgpu::InstanceDescriptor::new_without_display_handle();
         descriptor.backends = wgpu::Backends::DX12;
         let instance = wgpu::Instance::new(descriptor);
@@ -63,10 +71,42 @@ impl OffscreenRenderer {
                 )
             })
             .ok_or(RenderError::NoHardwareAdapter)?;
-        let adapter_info = adapter.get_info();
-        let requests = config.antialiasing.sample_count();
+        let (device, queue) = pollster::block_on(adapter.request_device(&wgpu::DeviceDescriptor {
+            label: Some("PlotQ offscreen renderer"),
+            required_features: timestamp_features(&adapter),
+            ..Default::default()
+        }))
+        .map_err(|error| RenderError::DeviceRequest(error.to_string()))?;
+        Ok(Self {
+            identity: std::sync::Arc::new(()),
+            #[cfg(all(feature = "experimental-depth", feature = "text"))]
+            instance,
+            adapter,
+            device,
+            queue,
+            single: Mutex::new(None),
+            msaa4: Mutex::new(None),
+        })
+    }
+
+    fn line_renderer(&self, aa: Antialiasing) -> Result<LineRenderer, RenderError> {
+        let requests = aa.sample_count();
+        let slot = match aa {
+            Antialiasing::None => &self.single,
+            Antialiasing::Msaa4 => &self.msaa4,
+        };
+        let mut cache = slot
+            .lock()
+            .map_err(|_| RenderError::DeviceRequest("line pipeline cache poisoned".into()))?;
+        if let Some(pipelines) = cache.as_ref() {
+            return Ok(LineRenderer::from_pipelines(
+                pipelines.clone(),
+                TARGET_FORMAT,
+                requests,
+            ));
+        }
         if requests != 1 {
-            let features = adapter.get_texture_format_features(TARGET_FORMAT);
+            let features = self.adapter.get_texture_format_features(TARGET_FORMAT);
             let supported = format!(
                 "MULTISAMPLE_X4={} MULTISAMPLE_RESOLVE={}",
                 features
@@ -89,23 +129,45 @@ impl OffscreenRenderer {
                 });
             }
         }
-        let (device, queue) = pollster::block_on(adapter.request_device(&wgpu::DeviceDescriptor {
-            label: Some("PlotQ offscreen renderer"),
-            required_features: timestamp_features(&adapter),
-            ..Default::default()
-        }))
-        .map_err(|error| RenderError::DeviceRequest(error.to_string()))?;
-        let limit = device.limits().max_texture_dimension_2d;
+        let pipelines = create_pipelines(&self.device, TARGET_FORMAT, requests)?;
+        *cache = Some(pipelines.clone());
+        Ok(LineRenderer::from_pipelines(
+            pipelines,
+            TARGET_FORMAT,
+            requests,
+        ))
+    }
+}
+
+impl OffscreenRenderer {
+    /// Initialize a dedicated GPU device and a private target.
+    pub fn new(config: RendererConfig) -> Result<Self, RenderError> {
+        if config.width == 0 || config.height == 0 {
+            return Err(RenderError::InvalidSize);
+        }
+        Self::with_runtime(&GpuRuntime::new()?, config)
+    }
+
+    /// Allocate independent targets and mutable frame state on a shared GPU.
+    pub fn with_runtime(runtime: &GpuRuntime, config: RendererConfig) -> Result<Self, RenderError> {
+        if config.width == 0 || config.height == 0 {
+            return Err(RenderError::InvalidSize);
+        }
+        let limit = runtime.device.limits().max_texture_dimension_2d;
         if config.width > limit || config.height > limit {
             return Err(RenderError::DeviceRequest(format!(
                 "target exceeds device dimension limit {limit}"
             )));
         }
+        let device = runtime.device.clone();
+        let queue = runtime.queue.clone();
+        let adapter_info = runtime.adapter.get_info();
+        let requests = config.antialiasing.sample_count();
         let timestamp_support = device.features().contains(
             wgpu::Features::TIMESTAMP_QUERY | wgpu::Features::TIMESTAMP_QUERY_INSIDE_ENCODERS,
         );
-        let mut line = LineRenderer::new(&device, TARGET_FORMAT, requests)?;
-        if use_arena {
+        let mut line = runtime.line_renderer(config.antialiasing)?;
+        if config.storage.uses_arena() {
             line.enable_arena(&device);
         }
         #[cfg(feature = "experimental-depth")]
@@ -152,10 +214,13 @@ impl OffscreenRenderer {
                     .into(),
         };
         Ok(Self {
+            runtime_id: runtime.identity.clone(),
+            #[cfg(feature = "text")]
+            backdrop: None,
             #[cfg(all(feature = "experimental-depth", feature = "text"))]
-            instance,
+            instance: runtime.instance.clone(),
             #[cfg(all(feature = "experimental-depth", feature = "text"))]
-            adapter,
+            adapter: runtime.adapter.clone(),
             #[cfg(any(feature = "gpu-fill", feature = "gpu-image", feature = "gpu-marker"))]
             scene: None,
             info,

@@ -21,9 +21,9 @@ mod error;
 mod frame;
 mod instanced;
 mod pipeline;
+mod prepare;
 /// Experimental GPU-resident 3D input adapter for the solid stroke route.
 pub mod projected3d;
-mod prepare;
 mod renderer;
 pub(crate) mod resources;
 mod round_geometry;
@@ -48,6 +48,7 @@ pub use instanced::LineInstancing;
 #[cfg(feature = "experimental-depth")]
 pub(crate) use instanced::slot_draws_instanced;
 pub use pipeline::LineTargetInfo;
+pub(crate) use pipeline::{LinePipelines, create_pipelines};
 pub use prepare::{
     LinePrecision, LinePreparer, LineView, PrepareLimits, PrepareOutcome, PreparedLine,
 };

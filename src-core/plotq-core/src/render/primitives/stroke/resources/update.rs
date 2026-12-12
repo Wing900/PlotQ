@@ -32,6 +32,7 @@ impl LineResources {
             }
         }
         let resident_revision = self.resident_data_revision;
+        let patch = self.preparer.resident_patch(line, resident_revision);
         #[cfg(feature = "experimental-depth")]
         let scan_at = std::time::Instant::now();
         let outcome = self.preparer.prepare(line, view)?;
@@ -81,8 +82,22 @@ impl LineResources {
         // scratch is borrowed only at the write below, after every mutable
         // resource update, so the borrow cannot overlap them.
         let packs_points = needs_upload && point_count > 0;
+        // Keep the full precision and topology checks. Only reuse an unchanged
+        // lease with a one-to-one mapping on both sides of a single edit.
+        let patch = patch.filter(|_| {
+            wants_arena
+                && !arena_stale
+                && point_count == line.data().points().len()
+                && self
+                    .arena_lease
+                    .is_some_and(|lease| lease.point_capacity >= point_count as u64)
+        });
+        let upload_range = patch.clone().unwrap_or(0..point_count);
         if packs_points {
-            pack_points_into(prepared, &mut self.point_scratch)?;
+            pack_points_into(
+                &prepared.points()[upload_range.clone()],
+                &mut self.point_scratch,
+            )?;
         }
         // The run ranges are copied into the caller's scratch once, here, while
         // the prepared borrow is live. The copy is `runs`, not `points`: a
@@ -169,13 +184,25 @@ impl LineResources {
                 // The arena owns the merged upload for this frame. The line
                 // only records its payload in the shadow, so the frame can
                 // combine it with its neighbours into one copy.
+                let offset = lease.point_offset + upload_range.start as u64;
                 if arena.merge_points() {
-                    arena.shadow_write(lease, &self.point_scratch)?;
+                    // The shadow marks unused lease tails as padding. Bound an
+                    // edit to its own span to preserve the resident suffix.
+                    let span = if patch.is_some() {
+                        LineLease {
+                            point_offset: offset,
+                            point_capacity: upload_range.len() as u64,
+                            ..lease
+                        }
+                    } else {
+                        lease
+                    };
+                    arena.shadow_write(span, &self.point_scratch)?;
                 } else {
                     uploads.write_sourced(
                         queue,
                         arena.points(),
-                        lease.point_offset * POINT_STRIDE_BYTES,
+                        offset * POINT_STRIDE_BYTES,
                         &self.point_scratch,
                         UploadSource::ArenaPoints,
                     );
@@ -189,9 +216,9 @@ impl LineResources {
             // batch replaced it cleared `resident_run_ids`, which forces the
             // write back here before any per-artist encoder can read the slot.
             #[cfg(feature = "experimental-depth")]
-            let run_ids_stale = reupload || !self.resident_run_ids;
+            let run_ids_stale = (reupload && patch.is_none()) || !self.resident_run_ids;
             #[cfg(not(feature = "experimental-depth"))]
-            let run_ids_stale = reupload;
+            let run_ids_stale = reupload && patch.is_none();
             point_base =
                 u32::try_from(lease.point_offset).map_err(|_| LineError::LimitExceeded {
                     resource: "arena point base",

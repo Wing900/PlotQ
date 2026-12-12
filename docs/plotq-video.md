@@ -34,14 +34,31 @@ App::offscreen 消费配置，初始化对象一次，返回 Canvas 与用户状
 capture 接收封装已有 Renderer 的 Canvas，不公开 GPU buffer、纹理或设备。第一版
 限定统一 Figure/Composition 结果，避免旧 depth route 独立纹理的歧义。
 
+## 流水线输出
+
+唯一构造函数为 `VideoWriter::new(path, options)`。`VideoOptions.slots` 默认 2，仅接受 2 或 3。若旧代码列出全部配置字段，请补 `slots: 2`。
+
+```rust
+let mut video = VideoWriter::new(path, options)?;
+// 三槽写法为 VideoWriter::new(path, VideoOptions { slots: 3, ..options })?
+```
+
+接口合并前，优化构建的多波样例双槽 600 帧耗时 4.484 秒，三槽 4.554 秒。历史对照见[视频流水线报告](../reports/plotq-video-pipeline.md)。当前版本尚未重新计时。
+
+1. `capture(&mut self, canvas: &Canvas) -> Result<(), AppError>` 在调用线程按 GPU 队列顺序提交纹理复制和映射请求。返回成功即表示快照已入队，可继续绘制下一帧。槽满时等待空位，不覆盖旧帧。
+2. 单个后台线程依次等待回读、整理行对齐、转换 YUV420、编码并写 MP4。尺寸错误或未提交画面会立即拒绝。后台出错可能在后续 capture 或 finish 才报告，已失败的流无法继续。
+3. `finish(self) -> Result<VideoSummary, AppError>` 等待所有已接受的帧，封口并同步文件，核对写入数和接受数。空流报错。直接 Drop 会等待线程退出，无法代替 finish，可能留下不完整文件。
+
+每个槽按需保留一份 GPU 暂存和一份 CPU RGBA 数据。宽度 W、高度 H 的帧约需 `H × (向上对齐到 256 字节的 4W + 4W)` 字节。1280 × 800 两槽约 15.63 MiB，三槽约 23.44 MiB。另计编码器、YUV、MP4 索引和驱动开销。该路径仍使用 CPU OpenH264。实现见[后台写入器](../src-core/plotq/src/video/pipeline.rs)与[回读模块](../src-core/plotq-core/src/render/backends/readback/mod.rs)。
+
 ## 时序与失败
 
 - 用户可多次执行物理子步后抓一帧，也可按绝对时间计算对象。写入器不推进模型时间。
-- 每次成功 capture 追加一帧；重复拍摄同一画面合法。输出时长 = 帧数 / FPS。
+- 每次成功 capture 接受一帧；重复拍摄同一画面合法。输出时长 = 帧数 / FPS。
 - 没有成功 render 的 Canvas 会被底层帧状态检查拒绝。update 不会自动 render，
   因此更新后直接 capture 得到上一张已提交画面，这是显式抓拍的定义。
 - Canvas 要求不透明背景；固定尺寸，视频不自动裁剪、缩放或补帧。不支持音频。
-- 非法参数、文件已存在、回读失败会返回 AppError。回读失败尚未推进编码，可重试。
+- 无效尺寸、未绘制画布等入队前错误可修正后重试。后台回读或编码失败会终止写入器。
 - 编码/封装开始后的失败使 writer 失效；后续 capture 与 finish 返回错误。
 - finish 消费 writer，写索引与封口、flush 并同步文件。空流无法成功封口。
 - Drop 仅释放资源，不替代 finish；失败或中途退出可能留下未封口文件，需用户处理。
@@ -57,7 +74,7 @@ quantizer 越低通常量化越细、文件越大；complexity 可选 Low/Medium
 默认选择为实施起点，尚无实际画质、文件大小或速度达标证据。
 
 编码配置显式关闭跳帧，采用 Quality rate control 和固定 QP 范围；码率提示按
-像素数与 FPS 估计。编码器若未返回图像 NAL，capture 明确失败，不悄悄少写一帧。
+像素数与 FPS 估计。编码器若未返回图像 NAL，写入器在后续 capture 或 finish 报错，不悄悄少写一帧。
 样本时基为 FPS、duration=1；H.264 时间戳由帧编号生成，与墙上时钟无关。
 
 复用 GPU staging、CPU RGBA 容量、YUV 和 NAL 组装缓冲；RGBA→YUV 使用第三方库的
@@ -71,30 +88,29 @@ SIMD/标量实现。最终编码 sample 仍有复制，MP4 内部有 chunk 缓�
 
 ## 构建
 
-```powershell
-cargo check -p plotq --locked --offline
-cargo check -p plotq --features video --locked --offline
-cargo check --manifest-path playground/Cargo.toml --examples --features video --locked --offline
-cargo build --manifest-path playground/Cargo.toml --example video --features video --release --locked --offline
-./tools/check-plotq-glue-budget.ps1
-```
-
-OpenH264 的 NASM 优化取决于构建环境。缺少 NASM 时第三方构建脚本会回退为无该汇编
-优化的构建；追求 CPU 编码性能时应先配置 NASM，并重新构建 openh264-sys2。
-本机工具只存于 output/build-tools，未修改全局环境。本机 NASM 2.16.03 在中文
-Cargo 缓存路径下无法打开源文件；通过 output/build-tools/cargo-home 的 ASCII
-路径 Junction 指向现有 Cargo 缓存，在单次构建命令中设置 CARGO_HOME 与 NASM
-后重建解决，没有修改第三方源码。该 Junction 仅为本地构建缓存别名，不是源码归档。
-
-本机优化构建复现（先确保上述本地工具和缓存别名存在）：
+在 PlotQ 根目录使用正式的 Windows x86-64 视频构建入口。以下命令只构建，不运行示例。依赖已缓存时可追加 `--offline`。
 
 ```powershell
-$env:CARGO_HOME = Join-Path (Get-Location) 'output/build-tools/cargo-home'
-$env:NASM = Join-Path (Get-Location) 'output/build-tools/nasm-2.16.03/nasm-2.16.03/nasm.exe'
-cargo build --manifest-path playground/Cargo.toml --example video --features video --release --locked --offline
+python tools/build_plotq_video.py
+python tools/build_plotq_video.py --diagnostics
+python tools/build_plotq_video.py --example
+python tools/build_plotq_video.py --example conics
 ```
 
-编译记录：默认 plotq、video feature、全部 playground 示例、gpu-only 核心和
+- [构建工具](../tools/build_plotq_video.py)依次查找环境变量 NASM、项目本地 `output/build-tools/nasm-2.16.03/nasm-2.16.03/nasm.exe` 和 PATH。缺少工具时停止并提示配置，不下载或全局安装。
+- Windows 下 Cargo 缓存路径含中文时，工具在 `output/build-tools/cargo-home` 创建或核对指向当前 Cargo 缓存的 Junction。工具只为子进程设置环境变量。若项目目录本身含非 ASCII 字符，可自行指定 ASCII 路径的 CARGO_HOME。
+- Release 构建使用独立的 `output/build/video-nasm` 缓存。根据 Cargo 本次返回的 OpenH264 原生输出目录核对 19 个非空汇编对象及回退日志。工具缺失、显式禁用汇编、产物不匹配或汇编回退均会导致命令失败。升级 OpenH264 或切换架构时应重新核对对象清单。
+- 成功时查看目录下的 `library.json`、`diagnostics.json`、`example.json` 或 `conics.json`。示例程序为 `release/examples/video.exe` 或 `release/examples/conics.exe`。直接调用裸 Cargo 或在外部项目依赖 PlotQ 会绕过此工具的检查。其他应用可复用 Python 的 `build_video(cargo_args, receipt)` 传入自己的 Cargo 参数。
+
+## 圆锥曲线示例
+
+[时间轴和切面方程](../playground/examples/conics/main.rs)与[三维绘制](../playground/examples/conics/solid.rs)共享同一组交点。左侧为旋转相机下的双锥，右侧显示切面局部坐标。开曲线只展示切面和有限锥体内的部分。
+
+构建完成后，从仓库根目录执行 `.\output\build\video-nasm\release\examples\conics.exe .\output\conics.mp4`。生成 26 秒、1920 × 1080、60 FPS 的无声 MP4。路径已存在时请换一个文件名。源代码不依赖本机临时实验目录。
+
+## 历史构建与验证
+
+以下证据采集于接口合并前。编译记录：默认 plotq、video feature、全部 playground 示例、gpu-only 核心和
 Python render 绑定均通过 cargo check。Release 视频示例链接通过，生成文件
 9,375,232 字节（8.94 MiB，包含完整绘制示例，不能当作编码库增量体积）。最终
 OpenH264 构建有 19 个汇编对象、0 次 NASM 回退；本机记录保存在 output/gx-video-build.json。
@@ -134,7 +150,7 @@ OpenH264 提示屏幕内容模式自动关闭 AdaptiveQuant/BackgroundDetection�
 
 启用 `video-diagnostics` feature 会同时启用 video，并提供
 `VideoWriter::capture_timed(&Canvas) -> Result<VideoCaptureTiming, AppError>`。
-它执行与 capture 相同的抓拍，额外返回四个 CPU 墙钟时长：
+诊断调用会等待回读，并等待同一后台线程完成当前帧编码和样本写入。此时流水线并发度下降，不能用诊断吞吐替代普通 capture 的吞吐。返回四个 CPU 墙钟时长。
 
 | 字段 | 范围 |
 | --- | --- |

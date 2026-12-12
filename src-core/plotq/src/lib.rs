@@ -8,7 +8,7 @@ mod native3d;
 mod runtime;
 mod scene;
 mod types;
-pub use canvas::Canvas;
+pub use canvas::{Canvas, GpuRuntime};
 #[cfg(feature = "video")]
 mod video;
 #[cfg(feature = "video-diagnostics")]

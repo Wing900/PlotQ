@@ -66,13 +66,13 @@ pub use backends::offscreen::depth::{
     DEPTH_COLOR_FORMAT, DEPTH_COLOR_REPRESENTATION, DepthFrameReport, DepthUnsupported,
 };
 pub use backends::offscreen::{
-    Axis3dLabel, Line3dFrameReceipt, OffscreenRenderer, Scatter3dBlend, Scatter3dFrameReceipt,
-    Scene3dFrameReceipt,
+    Axis3dLabel, GpuRuntime, Line3dFrameReceipt, OffscreenRenderer, Scatter3dBlend,
+    Scatter3dFrameReceipt, Scene3dFrameReceipt,
 };
 pub use backends::offscreen::{
     CompletionTiming, DrawCpuStages, GpuTiming, ObservedWait, SplitTiming,
 };
-pub use backends::readback::{FrameReadback, ReadbackProfile, ReadbackTiming};
+pub use backends::readback::{FrameReadback, PendingReadback, ReadbackProfile, ReadbackTiming};
 pub use backends::surface::{
     OrderedSurfaceTiming, PresentOutcome, SurfaceAcquire, SurfaceRenderer, SurfaceTiming,
 };

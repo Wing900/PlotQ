@@ -1,11 +1,68 @@
 # PlotQ
 
-**Fast. Interactive. Beautiful.**
+**用 Rust 在原生窗口里画数学。**
 
-**高速、交互、美观**
+PlotQ 提供十种可组合的二维和三维绘图原语。程序保存图形句柄，按需更新数据、样式和相机。你可以用鼠标探索一个场景，也可以在无窗口画布上逐帧绘制，导出图片数据或无声 MP4。
 
-PlotQ 是一个使用 Rust 和 GPU 构建的交互式可视化引擎。我们希望用简洁、可组合的
-绘图原语，让函数、数据与图形持续运动，让人通过交互亲手探索其中的关系。
+![薄荷色和淡紫色的双圆锥被斜平面切开，左侧空间交线和右侧平面椭圆上的红点相互对应](docs/assets/conics.png)
+
+[圆锥曲线示例](playground/examples/conics/main.rs)让一个平面穿过双圆锥。左边的[透明网格](playground/examples/conics/solid.rs)和右边的平面图使用同一组交点。转动切面，圆逐渐变成椭圆、抛物线和双曲线。
+
+## 从这里开始
+
+开发预览版，目前在 Windows x64、DX12 上验证。使用 Rust 1.99.1 和 MSVC 工具链。以下命令均从仓库根目录执行。原生窗口示例无需 Python 或浏览器。
+
+```powershell
+cargo run --locked --release --manifest-path playground/Cargo.toml --example primitives
+```
+
+要把 PlotQ 嵌入已有 Rust 项目，可以在相邻目录的 `Cargo.toml` 中使用本地依赖。
+
+```toml
+[dependencies]
+plotq = { path = "../PlotQ/src-core/plotq" }
+```
+
+| 想做什么 | 入口 |
+|---|---|
+| 创建图形、更新数据、处理输入 | [Rust API 手册](docs/plotq-api.md) · [原语示例](playground/examples/primitives.rs) |
+| 写一个交互实验 | [单摆](playground/examples/pendulum.rs) · [斜抛](playground/examples/projectile.rs) · [碰撞](playground/examples/collision.rs) |
+| 省去每帧重复的绘制 | [折线更新、预览与背景缓存](reports/plotq-acceleration-20261212.md) |
+| 查找底层实现 | [内核导航](src-core/README.md) · [设计约定](docs/plotq-api-spec-v0.1.md) · [文档索引](docs/README.md) |
+
+### 导出圆锥曲线动画
+
+启用可选的 `video` 功能。以下构建脚本需要 Python、C++ 构建工具和 NASM。运行时由程序内嵌的 OpenH264 编码，无需外部 FFmpeg。输出路径须尚未存在。
+
+```powershell
+python tools/build_plotq_video.py --example conics
+.\output\build\video-nasm\release\examples\conics.exe .\output\conics.mp4
+```
+
+示例生成 26 秒、1080p、60 FPS 的视频。也可以从更短的[圆周运动示例](playground/examples/video.rs)入手。详见[视频构建与限制](docs/plotq-video.md)。
+
+## 性能证据
+
+在一次历史对照中，原生 Rust 工作进程保留了五条折线的数据，连续平移和缩放视图。下面是每次重绘的平均完成时间，包含进程通信。
+
+| 总点数 | PlotQ 原生路径（当时名为 GX） | Matplotlib 3.11.2 TkAgg |
+|---|---:|---:|
+| 10 万 | 6.86 ms | 28.53 ms |
+| 100 万 | 35.73 ms | 87.21 ms |
+
+这组结果来自 Windows、Intel Iris Xe、1200 × 800 窗口。画面没有坐标轴、文字或布局，抗锯齿算法不同。原生路径绕过了 Python 绑定。它说明保留密集折线对这个交互场景有帮助，不能用来推断静态出图、完整 Matplotlib 后端或其他设备的速度。
+
+[对照方法与限制](reports/agg-interactive-comparison.md) · [原始计时](reports/agg-interactive-comparison-data/uncapped/frames.csv) · [视频导出测量](reports/plotq-video-pipeline.md) · [其他报告](reports/README.md)
+
+## Matplotlib 接入
+
+仓库保留实验性后端 `module://plotq.frontend.backend`。Matplotlib 负责刻度和布局，PlotQ 接收受支持的图形。GPU 版本需要显式启用 `render`，当前可读回 RGBA，尚未实现 `savefig`。使用 Python 3.12 和 [pyproject.toml](pyproject.toml) 指定的依赖，在安装 maturin 的环境里构建。
+
+```powershell
+python -m maturin build --release --locked --features render --interpreter python
+```
+
+[离屏示例](examples/c07_offscreen_plot.py) · [二维支持范围](reports/c07-2d-capability-map.md) · [Agg 绘制缺口](reports/agg-rendering-gaps.md) · [交互瓶颈记录](reports/interactive-performance-perf-experiment.md)
 
 ## 从 Matplotlib-GX 到 PlotQ
 
@@ -21,88 +78,6 @@ PlotQ 是一个使用 Rust 和 GPU 构建的交互式可视化引擎。我们希
 
 Matplotlib 是这个项目的起点，也始终是我尊重和感谢的开源实践。
 
-## 当前实现
+## 发布状态和第三方资源
 
-- 已接入 7 类二维原语和 3 类三维原语，支持创建、更新与保留对象身份。
-- 提供原生窗口交互和无窗口 Canvas，实验逻辑与绘制引擎解耦。
-- 视频输出按需启用，用户控制循环，通过 `capture` 抓拍、`finish` 封口。
-- 当前为开发预览阶段；原生程序仅在本机 Windows / DX12 环境验证。
-- 按需编译以尽可能缩小分发体积为目标；多平台、持续算法与性能优化见开发计划。
-
-Fast、Interactive、Beautiful 是长期追求；已验证范围和性能证据分别记录，
-不将它们解释为所有场景已经达成的性能或画质保证。
-
-PlotQ 为引擎名称；**PlotCat** 为计划中的网站名称，网站尚未在本仓库交付。
-Rust API 已统一为 `plotq`，内核为 `plotq-core`，Python 命名空间为 `plotq`；
-迁移映射和保存点见 [改名记录](docs/plotq-rename-plan.md)。
-
-## 文档与开发方向
-
-- [PlotQ Rust API 使用手册](docs/plotq-api.md)：原语、坐标、样式、错误与视频输出。
-- [Rust 内核导航](src-core/README.md) 与 [文档索引](docs/README.md)。
-- [按需编译与多平台](docs/plotq-distribution-plan.md)。
-- [持续优化绘制性能与算法](docs/plotq-performance-plan.md)。
-- [运行时 TeX 公式与文字混排计划](docs/plotq-math-text-plan.md)：可选能力、统一 Text 对象与模块解耦，尚未实施。
-- [项目改名计划与保存点](docs/plotq-rename-plan.md)。
-
-## Matplotlib 兼容路径与历史证据
-
-仓库保留原有 Matplotlib 接入，入口为
-`matplotlib.use("module://plotq.frontend.backend")`。
-这条路径由 Matplotlib 负责范围、刻度、布局等计算；既有全面原生计算迁移仍处于
-停止和归档状态。接入支持范围有限，项目不等于完整替代 Agg，也尚未证明普遍更快。
-
-- [二维支持范围](reports/c07-2d-capability-map.md)
-- [常用二维图形交付结论](reports/c07-2d-completion.md)
-- [对标 Agg 的绘制缺口](reports/agg-rendering-gaps.md)
-- [保留的结果与性能记录](reports/README.md)
-- [架构和模块](docx/02-architecture-and-modules.md)
-- [PlotQ API Specification v0.1](docs/plotq-api-spec-v0.1.md)：胶水层强制设计依据，总代码量最多 7000 行。
-- [被动视频输出](docs/plotq-video.md)：用户显式循环、抓拍和封口，内嵌 OpenH264；基础样片验收通过，故障与压力覆盖仍有缺口。
-- [plotq 开发记录](docs/plotq-app.md)：保留式 2D/3D 外壳的实现、预算和演示记录。
-
-## 构建与验证入口
-
-Rust 工作区和依赖版本由 `Cargo.toml`、`Cargo.lock`、`rust-toolchain.toml` 定义。
-原生 Rust 示例可从项目根目录构建和运行：
-
-```powershell
-cargo run --manifest-path playground/Cargo.toml --example primitives --release --locked
-```
-
-视频示例额外启用 `--features video --example video`，完整命令见 [视频说明](docs/plotq-video.md)。
-Matplotlib 兼容包的 Python 构建由 `pyproject.toml` 定义，GPU wheel 需显式启用 `render` 功能。
-默认 CPU 构建不能当作完整 GPU 后端。构建示例：
-
-```powershell
-.venv-gx-build/Scripts/maturin.exe build --release --locked --features render --interpreter .venv-baseline/Scripts/python.exe
-```
-
-- `examples/c07_offscreen_plot.py`：标准 API 离屏绘图。
-- `examples/c07_2d_gallery.py`：常用二维图形示例。
-- `examples/c07_multiaxes.py`：多坐标轴示例。
-- `tests/python/`、`tests/unit/`：现有产品和底层验证入口。
-- `tests/fixtures/`：验证入口依赖的数据；当前仍保留。
-- [绘制验证标准](acceptance/standards/README.md) 与 [验收工具使用说明](docx/10-unified-acceptance.md)。
-- [独立官方 Matplotlib/Agg 环境](environments/baseline/README.md)。
-
-是否运行测试和基准测量遵从 `AGENTS.md`，本次品牌与文档改名没有运行测试。
-以后做性能对比，必须对齐画面、数据、尺寸与绘制完成端点，不能用 GPU 提交返回
-时间比较 Agg 绘制完成时间。历史局部通过记录不代表当前全部能力或性能通过。
-
-## 目录
-
-- `src-core/`：plotq-core 绘制内核、plotq Rust 外壳、plotq-python 绑定，详见模块导航。
-- `python/`：Matplotlib 绘图接入。
-- `tools/`、`acceptance/`、`tests/`：可复现验证工具、标准与输入。
-- `examples/`：使用示例。
-- `playground/`：独立 Rust 演示与场景代码。
-- `docs/`：Rust API 手册、总纲与开发记录。
-- `experiments/`：仍被工作区或复现实验引用的代码，保留。
-- `reports/`：精选结果、能力边界、性能问题及必要证据。
-- `docx/`：架构、开发和验证约定。
-- `output/`、`tmp/`：忽略的本机构建/运行产物，不属于核心源码。
-
-过时计划和中间记录已从当前文件树移除，历史可从
-`archive/before-original-cleanup-20261203` 分支恢复。
-整理方式和保留原则见 [清理说明](reports/repository-cleanup.md)。
+项目原创代码的许可证待定。第三方内容见[来源和许可声明](THIRD_PARTY.md)。部分历史实验需要[本地中文字体](tests/fixtures/gx-t1-text/README.md)，源码包不附带该字体。

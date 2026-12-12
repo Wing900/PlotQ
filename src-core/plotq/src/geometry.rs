@@ -96,8 +96,4 @@ impl FrameCtx<'_> {
         *target = corners;
         Ok(())
     }
-    /// Update rectangle fill without replacing its bounds or identity.
-    pub fn set_rect_style(&mut self, id: RectId, style: FillStyle) -> Result<(), AppError> {
-        self.set_color(id, style.color)
-    }
 }

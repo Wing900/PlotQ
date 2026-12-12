@@ -8,9 +8,11 @@ the staged resources. The surface entry acquires once and presents once.
 
 | File | Responsibility and state owner |
 | --- | --- |
+| `backdrop.rs`, `backdrop.wgsl` | Retain one MSAA4 2D prefix and restore its samples before foreground draws. The scene publishes its reuse key only after a successful submission. |
 | `mod.rs` | Resource contract, offscreen/surface entries and opt-in refusal hooks |
 | `transaction.rs` | Shared preflight, preparation, uploads, commit/abort and sole frame submit |
 | `encode.rs` | Ordered render chunks, scene insertion points and final resolve; no submit |
+| `../scene3d/transparency.rs` | Optional shared optical-depth target for translucent meshes. Each run resolves before foreground lines and markers. |
 | `figure_alpha.rs` | Existing lazy per-stroke coverage resource, separate from scene depth |
 | `figure_{fills,images,markers}.rs` | Existing typed authority preflight, moved without new algorithms |
 | `diagnostics.rs` | Explicit stamped completion endpoint, isolated from normal draws |

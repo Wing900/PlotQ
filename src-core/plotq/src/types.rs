@@ -259,7 +259,7 @@ impl FillStyle {
     pub fn new() -> Self {
         Self::default()
     }
-    /// Set straight RGBA8; 3D meshes currently require opaque alpha.
+    /// Set straight RGBA8, including uniform opacity for 3D meshes.
     pub fn color(mut self, color: Color) -> Self {
         self.color = color;
         self

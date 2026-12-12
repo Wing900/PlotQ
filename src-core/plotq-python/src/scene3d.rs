@@ -124,6 +124,7 @@ pub(crate) fn parse(entry: &Bound<'_, PyDict>) -> PyResult<ParsedScene> {
                 let indices: PyReadonlyArray1<'_, u32> = indices_value.extract()?;
                 Scene3dChange::Mesh {
                     id,
+                    alpha: 255,
                     vertices: points
                         .ok_or_else(|| err("missing mesh geometry"))?
                         .into_iter()

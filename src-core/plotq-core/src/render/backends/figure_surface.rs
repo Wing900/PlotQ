@@ -12,7 +12,7 @@ pub struct FigureSurface {
     surface: wgpu::Surface<'static>,
     config: wgpu::SurfaceConfiguration,
     bridge: DepthPresent,
-    device: wgpu::Device,
+    runtime_id: std::sync::Arc<()>,
     source: wgpu::Texture,
     reconfigure: bool,
     present_modes: Vec<wgpu::PresentMode>,
@@ -55,7 +55,7 @@ impl FigureSurface {
         &mut self,
         renderer: &OffscreenRenderer,
     ) -> Result<Option<wgpu::SurfaceTexture>, RenderError> {
-        if self.device != renderer.device {
+        if !std::sync::Arc::ptr_eq(&self.runtime_id, &renderer.runtime_id) {
             return Err(RenderError::Surface("foreign Figure device".into()));
         }
         let resized = [self.config.width, self.config.height] != [renderer.width, renderer.height];
@@ -121,7 +121,7 @@ impl OffscreenRenderer {
             surface,
             config,
             bridge,
-            device: self.device.clone(),
+            runtime_id: self.runtime_id.clone(),
             source: self.resolved.clone(),
             reconfigure: false,
             present_modes: caps.present_modes,

@@ -10,16 +10,17 @@ import statistics
 import subprocess
 import time
 
-ROOT = Path(__file__).resolve().parents[1]
-EXE = ROOT / 'output/build/cargo/release/gx-wave-lab.exe'
+from build_plotq_video import ROOT, build_video
 
 
 def create_output(prefix):
     out = ROOT / 'output' / time.strftime(prefix + '-%Y%m%d-%H%M%S')
     out.mkdir(parents=True)
-    environment = {'platform': platform.platform(), 'exe_sha256': hashlib.sha256(EXE.read_bytes()).hexdigest(), 'sources': {}}
+    exe, = build_video(["--offline", "--manifest-path", "tmp/wave-lab/Cargo.toml",
+                        "--features", "diagnostics,plotq/bundled-font"], out / "build.json")
+    environment = {'platform': platform.platform(), 'exe_sha256': hashlib.sha256(Path(exe).read_bytes()).hexdigest(), 'sources': {}}
     paths = ['tmp/wave-lab/src/main.rs', 'tmp/wave-lab/src/bench.rs',
-             'src-core/plotq/src/video.rs', 'src-core/plotq/src/canvas.rs',
+             'src-core/plotq/src/video.rs', 'src-core/plotq/src/video/pipeline.rs', 'src-core/plotq/src/canvas.rs',
              'src-core/plotq/src/scene.rs', 'src-core/plotq-core/src/render/backends/readback/mod.rs']
     for relative in paths:
         data = (ROOT / relative).read_bytes()
@@ -55,7 +56,8 @@ def export(out, name, scene, mode):
     directory.mkdir()
     with (directory / 'stdout.log').open('wb') as stdout, (directory / 'stderr.log').open('wb') as stderr:
         started = time.perf_counter()
-        with subprocess.Popen([str(EXE), '--benchmark', str(directory), scene, mode],
+        exe, = json.loads((out / 'build.json').read_text(encoding='utf-8'))['executables']
+        with subprocess.Popen([exe, '--benchmark', str(directory), scene, mode],
                               stdout=stdout, stderr=stderr, creationflags=subprocess.CREATE_NO_WINDOW) as child:
             try:
                 child.wait(timeout=180)

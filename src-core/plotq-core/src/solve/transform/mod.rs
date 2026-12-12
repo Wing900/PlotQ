@@ -63,6 +63,30 @@ impl LinearTransform {
         })
     }
 
+    /// Apply axis-wise scale then translation before this mapping, without
+    /// re-encoding source points. Negative scales reflect the corresponding axis.
+    pub fn with_local_transform(
+        &self,
+        scale: Point2,
+        offset: Point2,
+    ) -> Result<Self, TransformError> {
+        let mut mapping = *self;
+        for (i, axis) in ["x", "y"].into_iter().enumerate() {
+            if !scale[i].is_finite() || scale[i] == 0.0 || !offset[i].is_finite() {
+                return Err(TransformError::InvalidRange { axis });
+            }
+            mapping.origin[i] = (self.origin[i] - offset[i]) / scale[i];
+            mapping.span[i] = self.span[i] / scale[i];
+            if !mapping.origin[i].is_finite()
+                || !mapping.span[i].is_finite()
+                || mapping.span[i] == 0.0
+            {
+                return Err(TransformError::InvalidRange { axis });
+            }
+        }
+        Ok(mapping)
+    }
+
     /// Map a finite point without reducing precision to f32 or clipping.
     pub fn map(&self, point: Point2) -> Result<Point2, TransformError> {
         if !point.iter().all(|v| v.is_finite()) {

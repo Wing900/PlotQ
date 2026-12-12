@@ -177,6 +177,7 @@ pub struct Line2D {
     data: LineData,
     style: LineStyle,
     revisions: LineRevisions,
+    patch: Option<(Revision, std::ops::Range<usize>)>,
 }
 
 impl Line2D {
@@ -188,6 +189,7 @@ impl Line2D {
             data,
             style,
             revisions: LineRevisions::default(),
+            patch: None,
         })
     }
 
@@ -209,6 +211,57 @@ impl Line2D {
     /// Read commit and invalidation stamps.
     pub fn revisions(&self) -> LineRevisions {
         self.revisions
+    }
+
+    /// Overwrite a contiguous range in place. Even empty edits check the start.
+    pub fn replace_range(&mut self, start: usize, points: &[Point2]) -> Result<(), ModelError> {
+        let end = start
+            .checked_add(points.len())
+            .ok_or(ModelError::InvalidPointRange)?;
+        if end > self.data.points.len() {
+            return Err(ModelError::InvalidPointRange);
+        }
+        if points.is_empty() {
+            return Ok(());
+        }
+        let next = self.next_revision()?;
+        self.data.points[start..end].copy_from_slice(points);
+        self.patch = Some((self.revisions.data, start..end));
+        self.revisions.commit = next;
+        self.revisions.data = next;
+        Ok(())
+    }
+
+    /// Append without copying the existing prefix when capacity permits.
+    pub fn append_points(&mut self, points: &[Point2]) -> Result<(), ModelError> {
+        if points.is_empty() {
+            return Ok(());
+        }
+        let next = self.next_revision()?;
+        self.data
+            .points
+            .try_reserve(points.len())
+            .map_err(|_| ModelError::PointAllocationFailed)?;
+        self.data.points.extend_from_slice(points);
+        self.patch = None;
+        self.revisions.commit = next;
+        self.revisions.data = next;
+        Ok(())
+    }
+
+    #[cfg(feature = "gpu")]
+    pub(crate) fn patch_since(&self, revision: Revision) -> Option<std::ops::Range<usize>> {
+        let (base, range) = self.patch.as_ref()?;
+        (*base == revision).then(|| range.clone())
+    }
+
+    fn next_revision(&self) -> Result<Revision, ModelError> {
+        self.revisions
+            .commit
+            .0
+            .checked_add(1)
+            .map(Revision)
+            .ok_or(ModelError::RevisionExhausted { line: self.id })
     }
 
     /// Validate and atomically apply one update, returning the resulting stamps.
@@ -233,15 +286,10 @@ impl Line2D {
         if !data_changed && !style_changed {
             return Ok(self.revisions);
         }
-        let next = Revision(
-            self.revisions
-                .commit
-                .0
-                .checked_add(1)
-                .ok_or(ModelError::RevisionExhausted { line: self.id })?,
-        );
+        let next = self.next_revision()?;
 
         if let Some(data) = update.data {
+            self.patch = None;
             self.data = data;
             self.revisions.data = next;
         }

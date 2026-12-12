@@ -163,8 +163,18 @@ impl LineRenderer {
                 feature: "sample count other than 1 or 4",
             });
         }
-        Ok(Self {
-            pipelines: pipeline::create_pipelines(device, format, sample_count)?,
+        let pipelines = pipeline::create_pipelines(device, format, sample_count)?;
+        Ok(Self::from_pipelines(pipelines, format, sample_count))
+    }
+
+    /// Share immutable handles only. Frame identity, uploads and stores stay local.
+    pub(crate) fn from_pipelines(
+        pipelines: LinePipelines,
+        format: wgpu::TextureFormat,
+        sample_count: u32,
+    ) -> Self {
+        Self {
+            pipelines,
             dash_pipelines: None,
             curve_pipelines: None,
             format,
@@ -186,7 +196,7 @@ impl LineRenderer {
             id_scratch: IdScratch::default(),
             layout: None,
             identities: identities::RequestIdentities::default(),
-        })
+        }
     }
 
     /// Route solid lines through one shared storage arena.

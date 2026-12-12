@@ -1,4 +1,4 @@
-//! Explicit loop: `cargo run --manifest-path playground/Cargo.toml --features video --example video`.
+//! Build from the PlotQ root with `python tools/build_plotq_video.py --example`.
 use plotq::*;
 
 fn main() -> Result<(), AppError> {

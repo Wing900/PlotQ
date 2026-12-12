@@ -73,6 +73,6 @@ def validate(directory, executable):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path)
-    parser.add_argument("--executable", type=Path, default=Path("output/build/cargo/release/examples/video.exe"))
+    parser.add_argument("--executable", type=Path, default=Path("output/build/video-nasm/release/examples/video.exe"))
     args = parser.parse_args()
     validate(args.directory.resolve(), args.executable.resolve())

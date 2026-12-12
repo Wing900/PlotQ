@@ -59,6 +59,7 @@ ctx.set_clip(line, Some(ClipRect::new(20., 20., 500., 400.)?))?;
 以上是初始化闭包中的示例片段，句柄需要保存在用户 State 中。Space 默认 World，
 z_index 默认 0，clip 默认 None；同层按创建顺序绘制。无父子场景树或 Layer 系统。
 
+FrameCtx 通过 `set_scatter_style` 更新直径和颜色，通过 `set_text_style` 更新字号和颜色。
 FrameCtx 提供 `set_line`、`set_scatter`、`set_fill`、`set_text`、`set_image` 和图片局部
 更新；还提供 `set_line_style`、`set_color`、`set_visible`、`set_position(TextId, ...)`、
 `set_image_extent`。InitCtx 与 FrameCtx 都可设置 z_index、Space、clip 和图片范围。
@@ -163,10 +164,10 @@ cargo run --manifest-path playground/Cargo.toml --example pendulum --release --l
 | 对象 | 创建 / 数据更新 | 样式 |
 | --- | --- | --- |
 | 路径 | `add_path(commands, style)` / `set_path(id, commands)` | LineStyle；`set_path_style` |
-| 矩形 | `add_rect([[x0,y0],[x1,y1]], style)` / `set_rect(id, corners)` | FillStyle；`set_rect_style` |
+| 矩形 | `add_rect([[x0,y0],[x1,y1]], style)` / `set_rect(id, corners)` | FillStyle；`set_color` |
 | 3D 折线 | `add_line3d(points, style)` / `set_line3d(id, points)` | LineStyle；`set_line3d_style` |
 | 3D 散点 | `add_scatter3d(points, style)` / `set_scatter3d(id, points)` | ScatterStyle；`set_scatter3d_style` |
-| 3D 网格 | `add_mesh3d(points, indices, style)` / `set_mesh3d(id, points, indices)` | FillStyle；`set_mesh3d_style` |
+| 3D 网格 | `add_mesh3d(points, indices, style)` / `set_mesh3d(id, points, indices)` | FillStyle；`set_color` |
 
 所有对象复用稳定强类型句柄、z_index、clip、显隐及 remove/clear；路径与矩形支持
 World/Screen。矩形边界归一化，零面积合法。路径接收公开的 PathCommand，支持
@@ -175,19 +176,22 @@ PathUpdate 保留既有 Revision，颜色更新不修改路径数据版本。
 
 3D 绘制前须在 InitCtx 或 FrameCtx 调用 `set_camera3d(Camera3dRequest { ... })`。
 相机参数来自用户，沿用已有求解器；无自动范围或自动相机。对象只接受 World，
-设置 Screen 返回错误。折线仅支持不透明实线，网格仅支持不透明统一色；散点
+设置 Screen 返回错误。折线仅支持不透明实线，网格支持统一 RGBA 色；散点
 使用固定逻辑像素直径。无穷或 NaN 坐标、非法索引与不支持的样式会返回错误。
 空线/空散点/顶点和索引同时为空的网格合法，不产生绘制。
 
 全局顺序中连续且 clip 相同的 3D 对象组成原生 Scene3d 段；二维对象或不同裁剪
-分隔深度段，各段按 painter order 合成。段内沿用现有引擎的 mesh 深度绘制与
-line/scatter 前景绘制：线与散点暂不参加 mesh 遮挡，跨段不共享深度。
+分隔深度段，各段按 painter order 合成。段内先绘制不透明网格，再累积通过深度测试的半透明面，最后绘制前景线与散点。跨段不共享深度。
+透明面混色属于近似算法，见[三维网格透明度](plotq-api.md#三维网格透明度)。
 
 未改变的对象不提交几何变化；相机变化复用 XYZ。折线仅改样式时提交 points=None，
 复用源缓冲；scatter/mesh 样式变化沿用原生资源替换路径。数据或样式的 dirty 状态
 在提交成功后清除；窗口暂不可用或事务失败会保留状态。对象移入另一深度段时向
 该段提交其源数据；删除、隐藏或清空通过现有 active 清单与 Scene3d drop 释放资源。
-本机硬件验收已核对稳定帧、相机与样式更新的上传计数，具体边界见验收报告。
+既有硬件验收已核对稳定帧、相机与样式更新的上传计数，具体边界见验收报告。
+
+2026-12-12 新增网格透明度。Rust 编译检查通过，Naga 已将单采样和多采样着色器转换成 HLSL。
+[圆锥曲线样片](plotq-video.md#圆锥曲线示例)已通过原生离屏路径导出，核对了 1560 帧和关键画面。新增透明度、遮挡、顺序与尺寸变化的回归用例尚未运行。下方历史验收结果不覆盖透明网格。
 
 示例：[primitives.rs](../playground/examples/primitives.rs)，组合全部五类新增对象。
 五类对象均有样式更新接口；AppError::kind() 可区分参数无效、句柄失效、不支持的能力、

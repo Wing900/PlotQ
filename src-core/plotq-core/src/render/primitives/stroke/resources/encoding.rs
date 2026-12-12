@@ -1,4 +1,4 @@
-﻿//! Explicit byte packing for the solid shader ABI.
+//! Explicit byte packing for the solid shader ABI.
 #[cfg(test)]
 use super::arc_segments_for_half_width;
 use super::{
@@ -8,17 +8,10 @@ use super::{
 use super::{MAX_ARC_SEGMENTS, MIN_ARC_SEGMENTS};
 use crate::render::primitives::stroke::instanced::srgb_to_linear;
 
-/// Encode one prepared line's points into `bytes`, replacing its contents.
-///
-/// The buffer is reused across frames, so a steady-state frame pays no
-/// allocation here. Capacity is reserved before the clear so a failed reserve
-/// leaves the caller's buffer untouched rather than truncated.
-pub(super) fn pack_points_into(
-    prepared: &PreparedLine,
-    bytes: &mut Vec<u8>,
-) -> Result<(), LineError> {
-    let capacity = prepared
-        .point_count()
+/// Pack a full line or a contiguous edit into reusable upload storage.
+pub(super) fn pack_points_into(points: &[[f32; 2]], bytes: &mut Vec<u8>) -> Result<(), LineError> {
+    let capacity = points
+        .len()
         .checked_mul(POINT_STRIDE_BYTES as usize)
         .ok_or(LineError::LimitExceeded {
             resource: "point bytes",
@@ -29,7 +22,7 @@ pub(super) fn pack_points_into(
     bytes
         .try_reserve(capacity)
         .map_err(|_| LineError::AllocationFailed)?;
-    for point in prepared.points() {
+    for point in points {
         bytes.extend_from_slice(&point[0].to_le_bytes());
         bytes.extend_from_slice(&point[1].to_le_bytes());
     }

@@ -31,6 +31,8 @@ pub(crate) enum Kind {
     Line {
         model: Line2D,
         style: LineStyle,
+        preview: Option<Box<gx::solve::LinePreview>>,
+        local: Option<([f64; 2], [f64; 2])>,
     },
     Scatter {
         handle: MarkerHandle,
@@ -65,6 +67,8 @@ pub(crate) struct Node {
     pub kind: Kind,
 }
 pub(crate) struct Scene {
+    backdrop_z: Option<i32>,
+    backdrop_key: Option<([u32; 2], f64, [f64; 2], f64)>,
     pub owner: u64,
     nodes: BTreeMap<usize, Node>,
     next_index: usize,
@@ -89,6 +93,8 @@ impl Scene {
             .map_err(|_| AppError::input("canvas identity exhausted"))?;
         Ok(Self {
             owner,
+            backdrop_z: None,
+            backdrop_key: None,
             nodes: BTreeMap::new(),
             next_index: 0,
             order_dirty: false,
@@ -131,19 +137,56 @@ impl Scene {
         self.order_dirty = true;
         Ok(id)
     }
+    pub fn cache_background(&mut self, through: Option<i32>) {
+        if self.backdrop_z != through {
+            self.backdrop_z = through;
+            self.backdrop_key = None;
+        }
+    }
     pub fn node_mut(&mut self, id: Identity) -> Result<&mut Node, AppError> {
         if id.owner != self.owner {
             return Err(AppError::handle("handle belongs to another canvas"));
         }
-        self.nodes
+        let node = self
+            .nodes
             .get_mut(&id.index)
-            .ok_or_else(|| AppError::handle("invalid or deleted object handle"))
+            .ok_or_else(|| AppError::handle("invalid or deleted object handle"))?;
+        if self.backdrop_z.is_some_and(|z| node.z <= z) {
+            self.backdrop_key = None;
+        }
+        Ok(node)
     }
     pub fn rebuild_order(&mut self) {
+        self.backdrop_key = None;
         self.order = self.nodes.keys().copied().collect();
         self.order
             .sort_unstable_by_key(|&index| (self.nodes[&index].z, index));
         self.order_dirty = false;
+    }
+    pub(crate) fn update_scatter_style(
+        &mut self,
+        id: Identity,
+        next: ScatterStyle,
+    ) -> Result<(), AppError> {
+        let Kind::Scatter { handle, style, .. } = self.node_mut(id)?.kind else {
+            return Err(AppError::handle("handle is not a scatter"));
+        };
+        if style.size != next.size {
+            // The first draw installs the actual window scale.
+            let scale = if self.scale == 0. { 1. } else { self.scale };
+            self.markers
+                .set_geometry(handle, next.geometry(scale)?)
+                .map_err(AppError::backend)?;
+        }
+        if style.color != next.color {
+            self.markers
+                .set_style(handle, MarkerStyle::filled(marker_color(next.color)))
+                .map_err(AppError::backend)?;
+        }
+        if let Kind::Scatter { style, .. } = &mut self.node_mut(id)?.kind {
+            *style = next;
+        }
+        Ok(())
     }
     pub fn sync_scale(&mut self, scale: f64) -> Result<(), AppError> {
         if self.scale == scale {
@@ -153,14 +196,7 @@ impl Scene {
             match &mut node.kind {
                 Kind::Scatter { handle, style, .. } => self
                     .markers
-                    .set_geometry(
-                        *handle,
-                        MarkerGeometry {
-                            shape: MarkerShape::Circle,
-                            size: style.size * style.size,
-                            dpi: 72. * scale,
-                        },
-                    )
+                    .set_geometry(*handle, style.geometry(scale)?)
                     .map_err(AppError::backend)?,
                 Kind::Text { shaped, .. } => *shaped = None,
                 _ => {}
@@ -217,6 +253,21 @@ impl Scene {
         *target = extent;
         Ok(())
     }
+    pub fn set_line_preview(&mut self, id: LineId, enabled: bool) -> Result<(), AppError> {
+        let Kind::Line { model, preview, .. } = &mut self.node_mut(id.0)?.kind else {
+            return Err(AppError::handle("expected a line"));
+        };
+        if enabled && preview.is_none() {
+            // Scene indices are bounded by u32; the high bit belongs to preview geometry.
+            let key = gx::model::LineId::new(model.id().value() | (1_u64 << 63));
+            *preview = Some(Box::new(
+                gx::solve::LinePreview::new(key).map_err(AppError::backend)?,
+            ));
+        } else if !enabled && let Some(old) = preview.take() {
+            self.removed_lines.push(old.id());
+        }
+        Ok(())
+    }
     pub fn remove(&mut self, id: Identity) -> Result<(), AppError> {
         self.node_mut(id)?;
         let node = self
@@ -225,7 +276,12 @@ impl Scene {
             .ok_or_else(|| AppError::handle("deleted handle"))?;
         match &node.kind {
             Kind::Path { model, .. } => self.removed_paths.push(model.id()),
-            Kind::Line { model, .. } => self.removed_lines.push(model.id()),
+            Kind::Line { model, preview, .. } => {
+                self.removed_lines.push(model.id());
+                if let Some(preview) = preview {
+                    self.removed_lines.push(preview.id());
+                }
+            }
             Kind::Scatter { handle, .. } => {
                 self.markers.remove(*handle).map_err(AppError::backend)?
             }
@@ -282,6 +338,22 @@ impl Scene {
             self.rebuild_order();
         }
         self.sync_scale(scale)?;
+        // A single contiguous prefix keeps the original painter order. Avoid
+        // retaining unbounded surfaces and keep mixed 3D frames on the full path.
+        let key = (size, scale, view.center, view.height);
+        let split = self
+            .backdrop_z
+            .filter(|_| {
+                renderer.info().sample_count == 4
+                    && u64::from(size[0]) * u64::from(size[1]) <= 128 * 1024 * 1024 / 16
+                    && !self
+                        .nodes
+                        .values()
+                        .any(|n| matches!(n.kind, Kind::Three(_)))
+            })
+            .map_or(0, |z| self.order.partition_point(|i| self.nodes[i].z <= z));
+        let hit = split > 0 && self.backdrop_key == Some(key) && renderer.has_backdrop();
+        let start = if hit { split } else { 0 };
         let mut groups = self
             .native
             .prepare(renderer, &self.nodes, &self.order, scale)?;
@@ -318,14 +390,30 @@ impl Scene {
         let mut images = Vec::new();
         let mut labels = Vec::new();
         let mut items = Vec::new();
-        // Shape text before borrowing the immutable line models into the frame.
-        for &index in &self.order {
+        // Prepare derived geometry and text before borrowing models into the frame.
+        for &index in &self.order[start..] {
             let node = self
                 .nodes
                 .get_mut(&index)
                 .ok_or_else(|| AppError::input("invalid internal draw order"))?;
             if !node.visible {
                 continue;
+            }
+            if let Kind::Line {
+                model,
+                style,
+                preview: Some(preview),
+                local,
+            } = &mut node.kind
+                && style.dash.is_none()
+            {
+                let transform = match node.space {
+                    Space::World => world,
+                    Space::Screen => screen,
+                };
+                preview
+                    .prepare(model, line_mapping(transform, *local)?)
+                    .map_err(AppError::backend)?;
             }
             if let Kind::Text {
                 style,
@@ -356,7 +444,8 @@ impl Scene {
                 }
             }
         }
-        for &index in &self.order {
+        let mut prefix = 0;
+        for &index in &self.order[start..] {
             let node = self
                 .nodes
                 .get(&index)
@@ -403,14 +492,24 @@ impl Scene {
                         color: color.0.map(|v| f32::from(v) / 255.),
                     })
                 }
-                Kind::Line { model, style } => {
+                Kind::Line {
+                    model,
+                    style,
+                    preview,
+                    local,
+                } => {
                     if model.data().points().is_empty() {
                         continue;
                     }
                     let slot = strokes.len() as u32;
                     strokes.push(LineRenderRequest {
-                        line: model,
-                        view: LineView::new(transform, 72. * scale).map_err(AppError::backend)?,
+                        line: preview
+                            .as_ref()
+                            .filter(|_| style.dash.is_none())
+                            .and_then(|p| p.prepared())
+                            .unwrap_or(model),
+                        view: LineView::new(line_mapping(transform, *local)?, 72. * scale)
+                            .map_err(AppError::backend)?,
                         appearance: style.appearance,
                         dash: style.resolved_dash()?,
                     });
@@ -481,7 +580,19 @@ impl Scene {
                     .map(|clip| clip.physical(size[1], scale))
                     .transpose()?,
             });
+            if self.backdrop_z.is_some_and(|z| node.z <= z) {
+                prefix = items.len();
+            }
         }
+        let mode = if hit {
+            Some(0)
+        } else if split > 0 && prefix > 0 {
+            Some(prefix)
+        } else {
+            None
+        };
+        self.backdrop_key = None;
+        renderer.set_backdrop(mode).map_err(AppError::backend)?;
         let frame = FigureFrame {
             strokes: &strokes,
             labels: &labels,
@@ -525,9 +636,22 @@ impl Scene {
         }
         .map_err(AppError::backend)?;
         if receipt.is_some() {
+            self.backdrop_key = mode.map(|_| key);
             self.native.commit(&groups, &mut self.nodes, scale);
         }
         Ok(receipt)
+    }
+}
+
+fn line_mapping(
+    view: LinearTransform,
+    local: Option<([f64; 2], [f64; 2])>,
+) -> Result<LinearTransform, AppError> {
+    match local {
+        None => Ok(view),
+        Some((scale, offset)) => view
+            .with_local_transform(scale, offset)
+            .map_err(AppError::input),
     }
 }
 
@@ -536,6 +660,29 @@ pub(crate) fn validate_points(points: &[[f64; 2]]) -> Result<(), AppError> {
         Ok(())
     } else {
         Err(AppError::input("coordinates must be finite"))
+    }
+}
+
+impl ScatterStyle {
+    pub(crate) fn geometry(self, scale: f64) -> Result<MarkerGeometry, AppError> {
+        crate::context::nonnegative(self.size)?;
+        if !(self.size * self.size).is_finite() {
+            return Err(AppError::input("scatter diameter too large"));
+        }
+        Ok(MarkerGeometry {
+            shape: MarkerShape::Circle,
+            size: self.size * self.size,
+            dpi: 72. * scale,
+        })
+    }
+}
+
+impl TextStyle {
+    pub(crate) fn validate_size(self) -> Result<(), AppError> {
+        if !self.size.is_finite() || self.size <= 0. {
+            return Err(AppError::input("font size must be positive and finite"));
+        }
+        Ok(())
     }
 }
 

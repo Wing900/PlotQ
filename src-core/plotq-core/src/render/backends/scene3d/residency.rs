@@ -6,7 +6,7 @@ impl Scene3d {
     pub fn new(renderer: &OffscreenRenderer) -> Result<Self, RenderError> {
         let pipelines = ScenePipelines::get(renderer)?;
         Ok(Self {
-            device: renderer.device.clone(),
+            runtime_id: renderer.runtime_id.clone(),
             projection: pipelines.projection.clone(),
             stroke: pipelines.stroke.clone(),
             scatter: pipelines.scatter.clone(),
@@ -23,7 +23,7 @@ impl Scene3d {
         changes: Vec<Scene3dChange>,
         active: &[u64],
     ) -> Result<SceneDelta, RenderError> {
-        if self.device != renderer.device {
+        if !std::sync::Arc::ptr_eq(&self.runtime_id, &renderer.runtime_id) {
             return Err(error("foreign scene device"));
         }
         let ids: HashSet<_> = active.iter().copied().collect();
@@ -85,14 +85,29 @@ impl Scene3d {
                 }
                 Scene3dChange::Mesh {
                     id,
+                    alpha,
                     vertices,
                     indices,
                 } => {
-                    let object =
-                        ResidentMesh::new(&renderer.device, &self.mesh, &vertices, &indices)
-                            .map_err(error)?;
+                    let object = if alpha == 255 {
+                        Object::Mesh(
+                            ResidentMesh::new(&renderer.device, &self.mesh, &vertices, &indices)
+                                .map_err(error)?,
+                        )
+                    } else {
+                        let pipeline = &transparency::Transparency::get(renderer)?.accumulation;
+                        let mesh = ResidentMesh::with_alpha(
+                            &renderer.device,
+                            pipeline,
+                            &vertices,
+                            &indices,
+                            alpha,
+                        )
+                        .map_err(error)?;
+                        Object::Translucent(mesh, pipeline.clone())
+                    };
                     bytes += vertices.len() as u64 * 24 + indices.len() as u64 * 4;
-                    (id, Object::Mesh(object))
+                    (id, object)
                 }
             };
             if !ids.contains(&id) || pending.insert(id, object).is_some() {

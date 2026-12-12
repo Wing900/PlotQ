@@ -5,6 +5,10 @@ use super::{LineId, Revision};
 /// Recoverable failures at the model input/commit boundary.
 #[derive(Debug, Clone, PartialEq)]
 pub enum ModelError {
+    /// A fixed-length edit exceeded the existing point array.
+    InvalidPointRange,
+    /// Additional point storage could not be reserved.
+    PointAllocationFailed,
     /// X and Y must have equal lengths; broadcasting is not supported here.
     CoordinateLengthMismatch {
         /// Number of X coordinates.
@@ -43,6 +47,8 @@ pub enum ModelError {
 impl fmt::Display for ModelError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
+            Self::InvalidPointRange => write!(f, "point edit exceeds line length"),
+            Self::PointAllocationFailed => write!(f, "cannot reserve line point storage"),
             Self::CoordinateLengthMismatch { x, y } => {
                 write!(f, "Line2D coordinate length mismatch: x={x}, y={y}")
             }

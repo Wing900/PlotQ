@@ -308,6 +308,24 @@ pub struct LinePreparer {
 }
 
 impl LinePreparer {
+    /// A source index is also a GPU index only when neither version was compacted.
+    /// The caller checks the new count after preparation. Point zero sets the anchor.
+    pub(super) fn resident_patch(
+        &self,
+        line: &Line2D,
+        resident: Option<Revision>,
+    ) -> Option<Range<usize>> {
+        let old = self.prepared.as_ref()?;
+        let revision = resident?;
+        if self.line_id != Some(line.id())
+            || old.data_revision() != revision
+            || old.point_count() != line.data().points().len()
+        {
+            return None;
+        }
+        line.patch_since(revision).filter(|range| range.start > 0)
+    }
+
     /// Return the logical limits this cache validates against.
     pub fn limits(&self) -> PrepareLimits {
         self.limits

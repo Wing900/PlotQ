@@ -8,8 +8,17 @@ use openh264::{
 use plotq_core::render::{FrameReadback, ReadbackProfile};
 use std::time::{Duration, Instant};
 use std::{fs::File, io::BufWriter, path::Path};
+mod pipeline;
+pub use pipeline::VideoWriter;
 
 /// CPU wall-clock phases of one capture, available through video-diagnostics.
+#[cfg_attr(
+    not(feature = "video-diagnostics"),
+    allow(
+        dead_code,
+        reason = "only diagnostics exposes the timing fields to callers"
+    )
+)]
 #[derive(Clone, Copy, Debug, Default)]
 pub struct VideoCaptureTiming {
     /// Readback and synchronization, including any preceding unfinished GPU draw.
@@ -23,6 +32,7 @@ pub struct VideoCaptureTiming {
     /// NAL packaging and MP4 sample writes; final flush is measured by the caller.
     pub packetize_write: Duration,
 }
+#[cfg(feature = "video-diagnostics")]
 /// Diagnostic-only probes. Spinning uses CPU time; timestamp mode changes synchronization.
 #[derive(Clone, Copy, Debug, Default)]
 pub struct VideoCaptureProbe {
@@ -53,6 +63,8 @@ pub struct VideoOptions {
     pub quantizer: u8,
     /// CPU effort; Low favors speed, High favors compression effort.
     pub complexity: VideoComplexity,
+    /// In-flight readback slots. Two by default, optionally three.
+    pub slots: usize,
 }
 impl Default for VideoOptions {
     fn default() -> Self {
@@ -61,6 +73,7 @@ impl Default for VideoOptions {
             fps: 60,
             quantizer: 20,
             complexity: VideoComplexity::Medium,
+            slots: 2,
         }
     }
 }
@@ -72,19 +85,16 @@ pub struct VideoSummary {
     /// Fixed output parameters.
     pub options: VideoOptions,
 }
-/// Passive, synchronous writer. `capture` appends exactly one current canvas frame.
-/// Explicit `finish` is required; dropping an unfinished writer leaves a partial file.
-pub struct VideoWriter {
+/// One ordered encoder and MP4 muxer owned by the worker.
+struct VideoSink {
     options: VideoOptions,
     encoder: Encoder,
     muxer: Mp4Writer<BufWriter<File>>,
-    reader: FrameReadback,
     yuv: YUVBuffer,
     sample: Vec<u8>,
     frames: u32,
-    failed: bool,
 }
-impl VideoWriter {
+impl VideoSink {
     /// Create a new file without overwriting an existing path. No frames are captured here.
     pub fn new(path: impl AsRef<Path>, options: VideoOptions) -> Result<Self, AppError> {
         let [w, h] = options.size;
@@ -135,67 +145,33 @@ impl VideoWriter {
             options,
             encoder,
             muxer,
-            reader: FrameReadback::default(),
             yuv: YUVBuffer::new(w as usize, h as usize),
             sample: Vec::new(),
             frames: 0,
-            failed: false,
         })
     }
-    /// Append the canvas's latest committed frame. Repeated captures are permitted.
-    /// Blocks under readback/encoding pressure; never advances time or silently drops a frame.
-    pub fn capture(&mut self, canvas: &Canvas) -> Result<(), AppError> {
-        self.capture_inner::<false>(canvas, VideoCaptureProbe::default())
-            .map(|_| ())
+}
+
+fn validate_capture(canvas: &Canvas, options: VideoOptions, frames: u32) -> Result<(), AppError> {
+    if canvas.size != options.size || frames == u32::MAX {
+        return Err(AppError::input(
+            "capture requires a rendered canvas of the fixed video size",
+        ));
     }
-    /// Capture one frame with CPU phase timing. GPU execution can overlap render submission.
-    #[cfg(feature = "video-diagnostics")]
-    pub fn capture_timed(&mut self, canvas: &Canvas) -> Result<VideoCaptureTiming, AppError> {
-        self.capture_inner::<true>(canvas, VideoCaptureProbe::default())
-    }
-    /// Capture with explicit diagnostic probes; timestamp mode requires a profiled render.
-    #[cfg(feature = "video-diagnostics")]
-    pub fn capture_profiled(
+    Ok(())
+}
+
+impl VideoSink {
+    fn write_rgba(
         &mut self,
-        canvas: &mut Canvas,
-        probe: VideoCaptureProbe,
+        rgba: &[u8],
+        mut clock: Option<Instant>,
+        readback_wait: Duration,
+        readback_profile: ReadbackProfile,
     ) -> Result<VideoCaptureTiming, AppError> {
-        if probe.gpu_timestamps && !canvas.profile_ready {
-            return Err(AppError::input("GPU capture requires render_profiled"));
-        }
-        self.capture_inner::<true>(canvas, probe)
-    }
-    fn capture_inner<const TIMED: bool>(
-        &mut self,
-        canvas: &Canvas,
-        probe: VideoCaptureProbe,
-    ) -> Result<VideoCaptureTiming, AppError> {
-        if self.failed {
-            return Err(AppError::backend("video writer has failed"));
-        }
-        if canvas.size != self.options.size || self.frames == u32::MAX {
-            return Err(AppError::input(
-                "capture requires a rendered canvas of the fixed video size",
-            ));
-        }
-        let mut clock = TIMED.then(Instant::now);
-        let (rgba, readback_profile) = if TIMED {
-            self.reader
-                .read_profiled(&canvas.renderer, probe.spin_wait, probe.gpu_timestamps)
-                .map_err(AppError::backend)?
-        } else {
-            (
-                self.reader
-                    .read(&canvas.renderer)
-                    .map_err(AppError::backend)?,
-                ReadbackProfile::default(),
-            )
-        };
-        let readback_wait = lap(&mut clock).saturating_sub(readback_profile.timestamp_read);
-        self.failed = true;
         self.yuv.read_rgba8(RgbaSliceU8::new(
             rgba,
-            (canvas.size[0] as usize, canvas.size[1] as usize),
+            (self.options.size[0] as usize, self.options.size[1] as usize),
         ));
         let conversion = lap(&mut clock);
         let time =
@@ -241,8 +217,8 @@ impl VideoWriter {
                 return Err(invalid());
             }
             let mut track = TrackConfig::from(AvcConfig {
-                width: canvas.size[0] as u16,
-                height: canvas.size[1] as u16,
+                width: self.options.size[0] as u16,
+                height: self.options.size[1] as u16,
                 seq_param_set: sps,
                 pic_param_set: pps,
             });
@@ -262,7 +238,6 @@ impl VideoWriter {
             )
             .map_err(AppError::backend)?;
         self.frames += 1;
-        self.failed = false;
         Ok(VideoCaptureTiming {
             readback_wait,
             readback_profile,
@@ -273,8 +248,8 @@ impl VideoWriter {
     }
     /// Finalize sample tables, flush the file and report success. Empty or failed streams error.
     pub fn finish(mut self) -> Result<VideoSummary, AppError> {
-        if self.failed || self.frames == 0 {
-            return Err(AppError::backend("cannot finish an empty or failed video"));
+        if self.frames == 0 {
+            return Err(AppError::backend("cannot finish an empty video"));
         }
         self.muxer.write_end().map_err(AppError::backend)?;
         let file = self

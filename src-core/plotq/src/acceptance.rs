@@ -37,17 +37,20 @@ impl Harness {
     }
     fn init(&mut self) -> InitCtx<'_> {
         InitCtx {
+            phase: (),
             scene: &mut self.scene,
         }
     }
     fn frame(&mut self) -> FrameCtx<'_> {
         FrameCtx {
             scene: &mut self.scene,
-            input: &self.input,
-            view: &mut self.view,
-            logical: [128.; 2],
-            delta: 0.,
-            pan_applied: false,
+            phase: crate::context::FrameState {
+                input: &self.input,
+                view: &mut self.view,
+                logical: [128.; 2],
+                delta: 0.,
+                pan_applied: false,
+            },
         }
     }
     fn draw(&mut self) -> FigureFrameReceipt {
@@ -77,6 +80,68 @@ fn camera() -> Camera3dRequest {
         projection: Projection3d::Orthographic,
     }
 }
+#[cfg(feature = "bundled-font")]
+#[test]
+fn shared_runtime_keeps_targets_and_scene_handles_independent() {
+    let gpu = GpuRuntime::new().unwrap();
+    let setup = |ctx: &mut InitCtx<'_>| {
+        ctx.add_line([[-2., 0.], [2., 0.]], LineStyle::new().color(Color::RED))
+    };
+    let (mut a, line) = App::new("a", 128, 128).offscreen_with(&gpu, setup).unwrap();
+    let (mut b, _) = App::new("b", 64, 64)
+        .background(Color::BLACK)
+        .offscreen_with(&gpu, setup)
+        .unwrap();
+    drop(gpu);
+    assert!(b.update(0., |ctx| ctx.set_line(line, &[])).is_err());
+    a.render().unwrap();
+    b.render().unwrap();
+    let first = a.renderer.readback().unwrap().rgba;
+    let second = b.renderer.readback().unwrap().rgba;
+    assert_eq!(first.len(), 128 * 128 * 4);
+    assert_eq!(second.len(), 64 * 64 * 4);
+    assert_eq!(&first[..4], &[255; 4]);
+    assert_eq!(&second[..4], &[0, 0, 0, 255]);
+    drop(b);
+    a.render().unwrap();
+    assert_eq!(a.renderer.readback().unwrap().rgba, first);
+}
+
+#[test]
+fn retained_line_edits_preserve_geometry_and_fall_back_when_needed() {
+    let mut h = Harness::new(Antialiasing::Msaa4);
+    let mut points: Vec<_> = (0..128).map(|i| [i as f64 / 16. - 4., 0.]).collect();
+    let id = h.init().add_line(&points, LineStyle::new()).unwrap();
+    h.draw();
+    h.frame()
+        .set_line_transform(id, [-1., 2.], [0., 1.])
+        .unwrap();
+    let moved = h.draw().strokes.prepared;
+    assert_eq!(moved.data_point_scans, 0);
+    assert_eq!(moved.point_upload_bytes, 0);
+    assert!(h.frame().set_line_transform(id, [0., 1.], [0.; 2]).is_err());
+    assert!(
+        h.frame()
+            .set_line_range(id, usize::MAX, &[[0., 0.]])
+            .is_err()
+    );
+    assert!(h.frame().append_line(id, &[[0., f64::NAN]]).is_err());
+    points[32][1] = 1.;
+    h.frame().set_line_range(id, 32, &points[32..33]).unwrap();
+    assert_eq!(h.draw().strokes.prepared.point_upload_bytes, 8);
+    let partial = h.gpu.readback().unwrap().rgba;
+    h.frame().set_line_owned(id, points).unwrap();
+    h.draw();
+    assert_eq!(h.gpu.readback().unwrap().rgba, partial);
+    h.frame().set_line_range(id, 0, &[[-4., 1.]]).unwrap();
+    assert_eq!(h.draw().strokes.prepared.point_upload_bytes, 128 * 8);
+    h.frame().set_line_range(id, 2, &[[-3.9, 1.]]).unwrap();
+    h.frame().set_line_range(id, 4, &[[-3.7, 1.]]).unwrap();
+    assert_eq!(h.draw().strokes.prepared.point_upload_bytes, 128 * 8);
+    h.frame().append_line(id, &[[4., 1.]]).unwrap();
+    assert_eq!(h.draw().strokes.prepared.point_upload_bytes, 129 * 8);
+}
+
 #[test]
 fn paths_rectangles_order_clip_updates_and_release() {
     for aa in [Antialiasing::None, Antialiasing::Msaa4] {
@@ -169,6 +234,51 @@ fn paths_rectangles_order_clip_updates_and_release() {
     }
 }
 #[test]
+fn mesh_opacity_depth_order_and_resize() {
+    fn close(actual: [u8; 4], expected: [u8; 4]) {
+        assert!(
+            actual.iter().zip(expected).all(|(&a, b)| a.abs_diff(b) <= 2),
+            "{actual:?} vs {expected:?}"
+        );
+    }
+    for aa in [Antialiasing::None, Antialiasing::Msaa4] {
+        let mut h = Harness::new(aa);
+        let mut ctx = h.init();
+        ctx.set_camera3d(camera()).unwrap();
+        let mut plane = |z, color| {
+            ctx.add_mesh3d(
+                [[-1., -1., z], [1., -1., z], [1., 1., z], [-1., 1., z]],
+                &[0, 1, 2, 0, 2, 3],
+                FillStyle::new().color(color),
+            )
+            .unwrap()
+        };
+        let red = Color::rgba(255, 0, 0, 128);
+        let blue = Color::rgba(0, 0, 255, 128);
+        let front = plane(1., red);
+        let back = plane(-1., blue);
+        h.draw();
+        close(h.pixel(64, 64), [159, 63, 159, 255]);
+        h.frame().set_z_index(front, 1).unwrap();
+        h.draw();
+        close(h.pixel(64, 64), [159, 63, 159, 255]);
+        h.frame().set_color(front, Color::BLACK).unwrap();
+        h.draw();
+        close(h.pixel(64, 64), Color::BLACK.0);
+        h.frame().set_color(front, Color::rgba(0, 0, 0, 0)).unwrap();
+        h.draw();
+        close(h.pixel(64, 64), [127, 127, 255, 255]);
+        h.frame().set_color(front, red).unwrap();
+        h.frame().set_color(back, Color::BLACK).unwrap();
+        h.draw_at([160, 160], 1.);
+        close(h.pixel(80, 80), [128, 0, 0, 255]);
+        let stable = h.draw_at([160, 160], 1.);
+        assert_eq!(stable.scenes3d[0].geometry_upload_bytes, 0);
+        close(h.pixel(80, 80), [128, 0, 0, 255]);
+    }
+}
+
+#[test]
 fn native3d_residency_camera_rollback_and_lifecycle() {
     for aa in [Antialiasing::None, Antialiasing::Msaa4] {
         let mut h = Harness::new(aa);
@@ -233,9 +343,7 @@ fn native3d_residency_camera_rollback_and_lifecycle() {
         h.frame().set_visible(scatter, false).unwrap();
         h.draw();
         assert_eq!(h.pixel(64, 64), [0, 255, 0, 255]);
-        h.frame()
-            .set_mesh3d_style(mesh, FillStyle::new().color(Color::BLUE))
-            .unwrap();
+        h.frame().set_color(mesh, Color::BLUE).unwrap();
         h.gpu
             .refuse_next_composition_for_probe(CompositionFailure::AfterView(0));
         assert!(
@@ -268,7 +376,10 @@ fn native3d_residency_camera_rollback_and_lifecycle() {
 fn cpu_validation_handles_and_atomic_rejection() {
     let mut a = Scene::new().unwrap();
     let mut b = Scene::new().unwrap();
-    let mut ctx = InitCtx { scene: &mut a };
+    let mut ctx = InitCtx {
+        phase: (),
+        scene: &mut a,
+    };
     assert!(
         ctx.add_path([PathCommand::LineTo([0., 0.])], LineStyle::new())
             .is_err()
@@ -301,10 +412,13 @@ fn cpu_validation_handles_and_atomic_rejection() {
         AppErrorKind::InvalidHandle
     );
     assert_eq!(
-        InitCtx { scene: &mut a }
-            .add_rect([[f64::NAN; 2]; 2], FillStyle::new())
-            .unwrap_err()
-            .kind(),
+        InitCtx {
+            phase: (),
+            scene: &mut a
+        }
+        .add_rect([[f64::NAN; 2]; 2], FillStyle::new())
+        .unwrap_err()
+        .kind(),
         AppErrorKind::InvalidInput
     );
     assert_eq!(
@@ -340,7 +454,7 @@ fn mixed_epochs_clip_styles_resize_and_dpi() {
     assert_eq!(h.draw().scenes3d.len(), 1);
     assert_eq!(h.pixel(64, 64), Color::BLUE.0);
     h.frame()
-        .set_rect_style(rect, FillStyle::new().color(Color::rgba(0, 255, 0, 255)))
+        .set_color(rect, Color::rgba(0, 255, 0, 255))
         .unwrap();
     h.draw();
     assert_eq!(h.pixel(64, 64), [0, 255, 0, 255]);

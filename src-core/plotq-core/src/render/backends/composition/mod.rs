@@ -1,5 +1,6 @@
 //! One Figure preparation, ordered encoding, upload and submit owner.
 //! Existing 2D and single-3D entries delegate here.
+pub(crate) mod backdrop;
 #[cfg(feature = "experimental-depth")]
 mod diagnostics;
 mod encode;

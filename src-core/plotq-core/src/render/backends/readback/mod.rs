@@ -9,11 +9,62 @@ use crate::render::{OffscreenRenderer, RenderError, RenderImage};
 #[derive(Default)]
 pub struct FrameReadback {
     staging: Option<wgpu::Buffer>,
-    device: Option<wgpu::Device>,
+    runtime_id: Option<std::sync::Arc<()>>,
     size: [u32; 2],
     rgba: Vec<u8>,
 }
+
+struct SubmittedCopy {
+    staging: wgpu::Buffer,
+    submission: wgpu::SubmissionIndex,
+    receiver: mpsc::Receiver<Result<(), wgpu::BufferAsyncError>>,
+    unpadded: usize,
+    padded: usize,
+    height: usize,
+}
+
+/// Snapshot already queued on the originating device. No canvas borrow remains.
+pub struct PendingReadback {
+    device: wgpu::Device,
+    copy: SubmittedCopy,
+    slot: FrameReadback,
+}
+
+impl PendingReadback {
+    /// Wait for this snapshot, consume the tightly packed RGBA and recover the slot.
+    pub fn complete<T>(
+        mut self,
+        consume: impl FnOnce(&[u8]) -> T,
+    ) -> Result<(FrameReadback, T), RenderError> {
+        self.copy.resolve::<false, false>(
+            &self.device,
+            &mut self.slot.staging,
+            &mut self.slot.rgba,
+            None,
+        )?;
+        let result = consume(&self.slot.rgba);
+        Ok((self.slot, result))
+    }
+}
+
 impl FrameReadback {
+    /// Packed RGBA from the latest completed read. Empty on a new or submitted slot.
+    pub fn pixels(&self) -> &[u8] {
+        &self.rgba
+    }
+
+    /// Queue a texture copy before the next draw. On success the slot's buffers
+    /// move into the snapshot and are returned by PendingReadback::complete.
+    pub fn submit(&mut self, renderer: &OffscreenRenderer) -> Result<PendingReadback, RenderError> {
+        self.prepare(renderer)?;
+        let copy = renderer.submit_copy(&mut self.staging, None)?;
+        Ok(PendingReadback {
+            device: renderer.device.clone(),
+            copy,
+            slot: std::mem::take(self),
+        })
+    }
+
     /// Read a committed ordinary Figure target, retaining staging and CPU capacity.
     /// Independent legacy depth targets require their own readback entry.
     pub fn read<'a>(&'a mut self, renderer: &OffscreenRenderer) -> Result<&'a [u8], RenderError> {
@@ -82,9 +133,14 @@ impl FrameReadback {
             return Err(RenderError::Readback("no submitted frame".into()));
         }
         let size = [renderer.width, renderer.height];
-        if self.size != size || self.device.as_ref() != Some(&renderer.device) {
+        if self.size != size
+            || !self
+                .runtime_id
+                .as_ref()
+                .is_some_and(|id| std::sync::Arc::ptr_eq(id, &renderer.runtime_id))
+        {
             self.staging = None;
-            self.device = Some(renderer.device.clone());
+            self.runtime_id = Some(renderer.runtime_id.clone());
             self.size = size;
         }
         Ok(())
@@ -177,12 +233,25 @@ impl OffscreenRenderer {
         rgba: &mut Vec<u8>,
         query_set: Option<&wgpu::QuerySet>,
     ) -> Result<ReadbackTiming, RenderError> {
+        let started = TIMED.then(Instant::now);
+        self.submit_copy(cache, query_set)?.resolve::<TIMED, SPIN>(
+            &self.device,
+            cache,
+            rgba,
+            started,
+        )
+    }
+
+    fn submit_copy(
+        &self,
+        cache: &mut Option<wgpu::Buffer>,
+        query_set: Option<&wgpu::QuerySet>,
+    ) -> Result<SubmittedCopy, RenderError> {
         if self.readback_needs_frame && self.last_draw_submission.is_none() {
             return Err(RenderError::Readback(
                 "resized target has no successful frame".into(),
             ));
         }
-        let started = TIMED.then(Instant::now);
         let unpadded = self.width as usize * 4;
         let padded = unpadded
             .checked_add(255)
@@ -241,11 +310,38 @@ impl OffscreenRenderer {
             .map_async(wgpu::MapMode::Read, move |result| {
                 let _ = sender.send(result);
             });
+        Ok(SubmittedCopy {
+            staging,
+            submission,
+            receiver,
+            unpadded,
+            padded,
+            height: self.height as usize,
+        })
+    }
+}
+
+impl SubmittedCopy {
+    fn resolve<const TIMED: bool, const SPIN: bool>(
+        self,
+        device: &wgpu::Device,
+        cache: &mut Option<wgpu::Buffer>,
+        rgba: &mut Vec<u8>,
+        started: Option<Instant>,
+    ) -> Result<ReadbackTiming, RenderError> {
+        let Self {
+            staging,
+            submission,
+            receiver,
+            unpadded,
+            padded,
+            height,
+        } = self;
         let wait_started = TIMED.then(Instant::now);
         if SPIN {
-            crate::render::backends::offscreen::diagnostics::wait_spin(&self.device, &submission)?;
+            crate::render::backends::offscreen::diagnostics::wait_spin(device, &submission)?;
         } else {
-            self.device
+            device
                 .poll(wgpu::PollType::Wait {
                     submission_index: Some(submission),
                     timeout: Some(Duration::from_secs(10)),
@@ -262,8 +358,8 @@ impl OffscreenRenderer {
             .get_mapped_range()
             .map_err(|error| RenderError::Readback(error.to_string()))?;
         rgba.clear();
-        rgba.reserve(unpadded * self.height as usize);
-        for row in view.chunks_exact(padded).take(self.height as usize) {
+        rgba.reserve(unpadded * height);
+        for row in view.chunks_exact(padded).take(height) {
             rgba.extend_from_slice(&row[..unpadded]);
         }
         drop(view);

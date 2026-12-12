@@ -5,7 +5,16 @@
 - [当前透明颜色与 Agg 对齐结果](agg-color-alignment.md)
 
 优先阅读绘制缺口和二维能力总表。其他报告保留其历史源码身份，不能当作当前运行验收。
-本次只做清理，不运行测试。旧计划、中间审查和重复日志已归档到 Git 保存分支。
+旧计划、中间审查和重复日志已归档到 Git 保存分支。
+
+## 性能与适用范围
+
+- [原生窗口与 TkAgg 的密集折线重绘对照](agg-interactive-comparison.md)
+- [折线、背景缓存和共享画布的离屏对照](plotq-acceleration-20261212.md)
+- [MP4 导出流水线](plotq-video-pipeline.md)
+- [Matplotlib 接入的交互瓶颈](interactive-performance-perf-experiment.md)
+
+## 历史记录
 
 - [2026-11-11-linear-axis-ticks](2026-11-11-linear-axis-ticks.md)
 - [2026-11-14-c04-upload-batching](2026-11-14-c04-upload-batching.md)

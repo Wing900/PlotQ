@@ -39,10 +39,12 @@ pub enum Scene3dChange {
         /// Uniform physical-pixel diameter.
         diameter: f32,
     },
-    /// Opaque triangulated surface.
+    /// Triangulated surface with per-vertex RGB and uniform opacity.
     Mesh {
         /// Scene-local identity.
         id: u64,
+        /// Straight opacity, from invisible (0) to depth-writing (255).
+        alpha: u8,
         /// Owned data-space vertices and colors.
         vertices: Vec<Mesh3dVertex>,
         /// Triangle-list indices.
@@ -58,6 +60,7 @@ enum Object {
     },
     Scatter(Box<ResidentScatter>),
     Mesh(ResidentMesh),
+    Translucent(ResidentMesh, wgpu::RenderPipeline),
 }
 
 struct SceneDelta {
@@ -69,7 +72,7 @@ struct SceneDelta {
 
 /// Device-bound scene resources. Drop releases all geometry; no window ownership.
 pub struct Scene3d {
-    device: wgpu::Device,
+    runtime_id: std::sync::Arc<()>,
     projection: ProjectionPipeline,
     stroke: Stroke3dPipeline,
     scatter: wgpu::RenderPipeline,
@@ -112,6 +115,7 @@ mod frame;
 mod participant;
 mod pipelines;
 mod residency;
+mod transparency;
 pub(crate) use participant::Scene3dBatch;
 pub(crate) use pipelines::ScenePipelines;
 

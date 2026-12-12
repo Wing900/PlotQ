@@ -57,6 +57,7 @@ pub fn plane(id: u64, z: f64, rgb: [f32; 3]) -> Scene3dChange {
     }
     Scene3dChange::Mesh {
         id,
+        alpha: 255,
         vertices,
         indices,
     }

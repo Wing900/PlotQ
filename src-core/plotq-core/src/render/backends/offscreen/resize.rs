@@ -47,6 +47,10 @@ impl OffscreenRenderer {
         self.resolved = resolved;
         self.resolved_view = view;
         self.multisampled = msaa;
+        #[cfg(feature = "text")]
+        {
+            self.backdrop = None;
+        }
         self.width = width;
         self.height = height;
         self.last_draw_submission = None;
@@ -63,6 +67,9 @@ impl OffscreenRenderer {
         {
             self.figure_alpha = None;
             self.composition_depth = None;
+            if let Some(pipelines) = self.scene3d_pipelines.get_mut() {
+                pipelines.release_transparency_target();
+            }
         }
         Ok(())
     }

@@ -35,9 +35,10 @@ impl Object3d {
                 1
             }
             || matches!(self.style, Style3d::Line(s) if s.width == 0.)
+            || matches!(self.style, Style3d::Mesh(s) if s.color.0[3] == 0)
     }
     pub fn set_color(&mut self, color: Color) -> Result<(), AppError> {
-        if !matches!(self.style, Style3d::Scatter(_)) {
+        if matches!(self.style, Style3d::Line(_)) {
             opaque(color)?;
         }
         let target = match &mut self.style {
@@ -87,6 +88,7 @@ impl Object3d {
             },
             Style3d::Mesh(style) => Scene3dChange::Mesh {
                 id,
+                alpha: style.color.0[3],
                 indices: self.indices.clone(),
                 vertices: self
                     .points
@@ -233,9 +235,7 @@ fn opaque(color: Color) -> Result<(), AppError> {
     if color.0[3] == 255 {
         Ok(())
     } else {
-        Err(AppError::unsupported(
-            "3D lines and meshes require opaque colors",
-        ))
+        Err(AppError::unsupported("3D lines require opaque colors"))
     }
 }
 fn vertices(points: &[[f64; 3]]) -> Result<(), AppError> {
@@ -281,11 +281,14 @@ fn scatter_style(style: ScatterStyle) -> Result<(), AppError> {
         ))
     }
 }
-impl InitCtx<'_> {
+impl<P> crate::context::Context<'_, P> {
     /// Set an explicit shared 3D camera. Limits and projection use the existing engine.
     pub fn set_camera3d(&mut self, camera: Camera3dRequest) -> Result<(), AppError> {
         self.scene.native.set_camera(camera)
     }
+}
+
+impl InitCtx<'_> {
     fn add_three(
         &mut self,
         points: &[[f64; 3]],
@@ -322,7 +325,8 @@ impl InitCtx<'_> {
         self.add_three(points.as_ref(), &[], Style3d::Scatter(style))
             .map(Scatter3dId)
     }
-    /// Create an opaque triangle mesh with a uniform fill color.
+    /// Create a double-sided triangle mesh. Partial alpha uses order-independent
+    /// optical-depth averaging; hidden surfaces behind opaque geometry are rejected.
     pub fn add_mesh3d(
         &mut self,
         points: impl AsRef<[[f64; 3]]>,
@@ -330,16 +334,11 @@ impl InitCtx<'_> {
         style: FillStyle,
     ) -> Result<Mesh3dId, AppError> {
         mesh(points.as_ref(), indices)?;
-        opaque(style.color)?;
         self.add_three(points.as_ref(), indices, Style3d::Mesh(style))
             .map(Mesh3dId)
     }
 }
 impl FrameCtx<'_> {
-    /// Change the shared camera without replacing source geometry.
-    pub fn set_camera3d(&mut self, camera: Camera3dRequest) -> Result<(), AppError> {
-        self.scene.native.set_camera(camera)
-    }
     fn three(&mut self, id: Identity) -> Result<&mut Object3d, AppError> {
         match &mut self.scene.node_mut(id)?.kind {
             Kind::Three(object) => Ok(object),
@@ -395,9 +394,5 @@ impl FrameCtx<'_> {
         object.style = Style3d::Scatter(style);
         object.style_dirty = true;
         Ok(())
-    }
-    /// Update an opaque mesh fill while preserving its CPU geometry and handle.
-    pub fn set_mesh3d_style(&mut self, id: Mesh3dId, style: FillStyle) -> Result<(), AppError> {
-        self.set_color(id, style.color)
     }
 }

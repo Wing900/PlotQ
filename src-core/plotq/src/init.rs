@@ -1,5 +1,5 @@
 use crate::{
-    scene::{Kind, Scene, make_line, marker_color, validate_points},
+    scene::{Kind, make_line, marker_color, validate_points},
     types::*,
 };
 #[cfg(feature = "fill")]
@@ -9,9 +9,8 @@ use plotq_core::render::primitives::image::*;
 use plotq_core::render::primitives::marker::*;
 
 /// Setup-only object creation. FrameCtx cannot construct or obtain this context.
-pub struct InitCtx<'a> {
-    pub(crate) scene: &'a mut Scene,
-}
+pub type InitCtx<'a> = crate::context::Context<'a, ()>;
+
 impl InitCtx<'_> {
     /// Create a line with initial data. Metadata defaults to World, z=0 and no clip.
     pub fn add_line(
@@ -24,7 +23,14 @@ impl InitCtx<'_> {
         crate::context::nonnegative(style.width)?;
         style.appearance.validate().map_err(AppError::backend)?;
         let model = make_line(self.scene.next_index(), points, style)?;
-        self.scene.push(Kind::Line { model, style }).map(LineId)
+        self.scene
+            .push(Kind::Line {
+                model,
+                style,
+                preview: None,
+                local: None,
+            })
+            .map(LineId)
     }
     /// Create circular scatter with a fixed logical-pixel diameter.
     pub fn add_scatter(
@@ -34,20 +40,12 @@ impl InitCtx<'_> {
     ) -> Result<ScatterId, AppError> {
         let points = points.as_ref();
         validate_points(points)?;
-        crate::context::nonnegative(style.size)?;
-        if !(style.size * style.size).is_finite() {
-            return Err(AppError::input("scatter diameter too large"));
-        }
         let handle = self
             .scene
             .markers
             .insert(
                 points.to_vec(),
-                MarkerGeometry {
-                    shape: MarkerShape::Circle,
-                    size: style.size * style.size,
-                    dpi: 72.,
-                },
+                style.geometry(1.)?,
                 MarkerStyle::filled(marker_color(style.color)),
             )
             .map_err(AppError::backend)?;
@@ -94,9 +92,7 @@ impl InitCtx<'_> {
     ) -> Result<TextId, AppError> {
         validate_points(&[position])?;
         crate::context::validate_text(content)?;
-        if !style.size.is_finite() || style.size <= 0. {
-            return Err(AppError::input("font size must be positive and finite"));
-        }
+        style.validate_size()?;
         let slot = self.scene.text_count;
         let next = slot
             .checked_add(1)
@@ -156,27 +152,5 @@ impl InitCtx<'_> {
                 extent: [0., f64::from(width), 0., f64::from(height)],
             })
             .map(ImageId)
-    }
-    /// Set object order; equal z values retain creation order.
-    pub fn set_z_index(&mut self, id: impl Into<ObjectId>, z: i32) -> Result<(), AppError> {
-        self.scene.set_z_index(id.into().0, z)
-    }
-    /// Change coordinates without replacing model data or object identity.
-    pub fn set_space(&mut self, id: impl Into<ObjectId>, space: Space) -> Result<(), AppError> {
-        self.scene.set_space(id.into().0, space)
-    }
-    /// Set an independent screen-space clip, measured in logical pixels.
-    pub fn set_clip(
-        &mut self,
-        id: impl Into<ObjectId>,
-        clip: Option<ClipRect>,
-    ) -> Result<(), AppError> {
-        self.scene.node_mut(id.into().0)?.clip = clip;
-        Ok(())
-    }
-    /// Set an image's [left,right,lower-y,upper-y] bounds in its chosen space.
-    #[cfg(feature = "image")]
-    pub fn set_image_extent(&mut self, id: ImageId, extent: [f64; 4]) -> Result<(), AppError> {
-        self.scene.set_image_extent(id.0, extent)
     }
 }

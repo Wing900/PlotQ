@@ -32,7 +32,7 @@ pub fn dejavu_sans() -> FontFaceRecord {
     }
 }
 
-/// CJK fallback face: SimHei Regular.
+/// CJK fallback face: SimHei Regular. Supplied locally, never distributed.
 pub fn simhei() -> FontFaceRecord {
     FontFaceRecord {
         role: FontRole::Fallback,

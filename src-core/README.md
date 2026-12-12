@@ -34,12 +34,13 @@ Matplotlib 继续负责范围、刻度与布局计算，已有 solve 模块按�
 | `src/init.rs` | 初始化阶段创建二维对象 |
 | `src/context.rs` | 已有对象更新、生命周期和输入 |
 | `src/geometry.rs` | 路径与矩形适配 |
-| `src/native3d.rs` | 对接引擎 Scene3d、相机及三类 3D 对象 |
+| `src/native3d.rs` | 对接引擎 Scene3d、相机及三类 3D 对象，传递网格的统一透明度 |
 | `src/scene.rs` | 保留对象、排序、裁剪与绘制组织 |
 | `src/runtime.rs` | App 配置、窗口事件循环 |
 | `src/canvas.rs` | 无窗口绘制，显式 update/render |
 | `src/fonts.rs` | 字体服务配置 |
-| `src/video.rs` | 可选被动 capture/finish，H.264/MP4 |
+| `src/video.rs` | 视频参数、H.264 编码、MP4 封装 |
+| `src/video/pipeline.rs` | 有界回读槽、后台顺序编码、错误传递及排空 |
 | `src/acceptance.rs` | 既有离屏验收用例 |
 
 ## plotq-core 目录职责

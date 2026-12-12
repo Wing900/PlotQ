@@ -7,6 +7,7 @@ pub(crate) struct ScenePipelines {
     pub(super) projection: ProjectionPipeline,
     pub(super) stroke: Stroke3dPipeline,
     pub(super) scatter: wgpu::RenderPipeline,
+    pub(super) transparency: std::cell::OnceCell<super::transparency::Transparency>,
     pub(super) mesh: wgpu::RenderPipeline,
 }
 
@@ -29,6 +30,7 @@ impl ScenePipelines {
                     TARGET_FORMAT,
                 )
                 .map_err(error)?,
+                transparency: std::cell::OnceCell::new(),
                 mesh: ResidentMesh::pipeline(
                     &renderer.device,
                     renderer.info.sample_count,

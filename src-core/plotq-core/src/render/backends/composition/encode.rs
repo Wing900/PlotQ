@@ -113,7 +113,22 @@ impl OffscreenRenderer {
                 let _ = index;
                 None
             };
-            while first || cursor < frame.items.len() {
+            let mut layer = self.backdrop.as_ref();
+            if let Some(cache) = layer
+                && (cache.prefix > frame.items.len()
+                    || (0..frame.items.len()).any(|i| is_scene(i).is_some()))
+            {
+                return Err(RenderError::Figure("invalid 2D backdrop prefix".into()));
+            }
+            while first || cursor < frame.items.len() || layer.is_some() {
+                // Restore in the first ordinary foreground pass. A transparent
+                // stroke requires a separate depth attachment, so in that case
+                // the restore pass consumes zero items and the next pass draws it.
+                let restore = if layer.is_some_and(|cache| cursor == cache.prefix) {
+                    layer.take()
+                } else {
+                    None
+                };
                 #[cfg(feature = "experimental-depth")]
                 if let Some(index) = is_scene(cursor) {
                     if first {
@@ -136,13 +151,14 @@ impl OffscreenRenderer {
                     cursor += 1;
                     continue;
                 }
-                let depth_stroke = needs_depth(cursor);
+                let depth_stroke = restore.is_none() && needs_depth(cursor);
+                let limit = layer.map_or(frame.items.len(), |cache| cache.prefix);
                 let end = if depth_stroke {
                     cursor + 1
                 } else {
-                    (cursor..frame.items.len())
+                    (cursor..limit)
                         .find(|&index| needs_depth(index) || is_scene(index).is_some())
-                        .unwrap_or(frame.items.len())
+                        .unwrap_or(limit)
                 };
                 #[cfg(feature = "experimental-depth")]
                 let depth_attachment = if depth_stroke {
@@ -166,16 +182,16 @@ impl OffscreenRenderer {
                 let mut pass = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
                     label: Some("PlotQ ordered Figure pass"),
                     color_attachments: &[Some(wgpu::RenderPassColorAttachment {
-                        view,
+                        view: layer.map_or(view, |cache| &cache.view),
                         depth_slice: None,
                         // Keep all samples resident until the final chunk.
-                        resolve_target: if end == frame.items.len() {
+                        resolve_target: if layer.is_none() && end == frame.items.len() {
                             resolve_target
                         } else {
                             None
                         },
                         ops: wgpu::Operations {
-                            load: if first {
+                            load: if first || restore.is_some() {
                                 wgpu::LoadOp::Clear(self.background)
                             } else {
                                 wgpu::LoadOp::Load
@@ -189,6 +205,9 @@ impl OffscreenRenderer {
                     multiview_mask: None,
                 });
                 render_passes += 1;
+                if let Some(cache) = restore {
+                    cache.restore(&mut pass);
+                }
                 for (item, action) in frame.items[cursor..end]
                     .iter()
                     .zip(&metadata.actions[cursor..end])

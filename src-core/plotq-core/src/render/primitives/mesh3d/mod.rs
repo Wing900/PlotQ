@@ -1,7 +1,7 @@
 use crate::solve::camera3d::{Camera3d, Camera3dRequest, Projection3d};
 use wgpu::util::DeviceExt;
 
-/// Opaque mesh vertex with sRGB color and data-space position.
+/// Mesh vertex with sRGB color and data-space position.
 #[derive(Debug, Clone, Copy)]
 pub struct Mesh3dVertex {
     /// Position in data coordinates.
@@ -10,6 +10,7 @@ pub struct Mesh3dVertex {
     pub rgb: [f32; 3],
 }
 
+pub(crate) const ACCUMULATION_FORMAT: wgpu::TextureFormat = wgpu::TextureFormat::Rgba16Float;
 pub(crate) const DEPTH_FORMAT: wgpu::TextureFormat = wgpu::TextureFormat::Depth32Float;
 
 pub(crate) struct ResidentMesh {
@@ -27,6 +28,35 @@ impl ResidentMesh {
         samples: u32,
         format: wgpu::TextureFormat,
     ) -> Result<wgpu::RenderPipeline, String> {
+        Self::build_pipeline(device, samples, format, false)
+    }
+
+    pub(crate) fn accumulation_pipeline(
+        device: &wgpu::Device,
+        samples: u32,
+    ) -> Result<wgpu::RenderPipeline, String> {
+        Self::build_pipeline(device, samples, ACCUMULATION_FORMAT, true)
+    }
+
+    fn build_pipeline(
+        device: &wgpu::Device,
+        samples: u32,
+        format: wgpu::TextureFormat,
+        accumulate: bool,
+    ) -> Result<wgpu::RenderPipeline, String> {
+        let add = wgpu::BlendComponent {
+            src_factor: wgpu::BlendFactor::One,
+            dst_factor: wgpu::BlendFactor::One,
+            operation: wgpu::BlendOperation::Add,
+        };
+        let target = wgpu::ColorTargetState {
+            format,
+            blend: accumulate.then_some(wgpu::BlendState {
+                color: add,
+                alpha: add,
+            }),
+            write_mask: wgpu::ColorWrites::ALL,
+        };
         let scope = device.push_error_scope(wgpu::ErrorFilter::Validation);
         let shader = device.create_shader_module(wgpu::ShaderModuleDescriptor {
             label: Some("PlotQ mesh 3D"),
@@ -39,7 +69,11 @@ impl ResidentMesh {
             ),
         });
         let pipeline = device.create_render_pipeline(&wgpu::RenderPipelineDescriptor {
-            label: Some("PlotQ opaque mesh 3D"),
+            label: Some(if accumulate {
+                "PlotQ transparent mesh 3D"
+            } else {
+                "PlotQ opaque mesh 3D"
+            }),
             layout: None,
             vertex: wgpu::VertexState {
                 module: &shader,
@@ -54,7 +88,7 @@ impl ResidentMesh {
             primitive: Default::default(),
             depth_stencil: Some(wgpu::DepthStencilState {
                 format: DEPTH_FORMAT,
-                depth_write_enabled: Some(true),
+                depth_write_enabled: Some(!accumulate),
                 depth_compare: Some(wgpu::CompareFunction::Less),
                 stencil: Default::default(),
                 bias: Default::default(),
@@ -65,9 +99,15 @@ impl ResidentMesh {
             },
             fragment: Some(wgpu::FragmentState {
                 module: &shader,
-                entry_point: Some(if format.is_srgb() { "fs" } else { "fs_encoded" }),
+                entry_point: Some(if accumulate {
+                    "accumulate"
+                } else if format.is_srgb() {
+                    "fs"
+                } else {
+                    "fs_encoded"
+                }),
                 compilation_options: Default::default(),
-                targets: &[Some(format.into())],
+                targets: &[Some(target)],
             }),
             multiview_mask: None,
             cache: None,
@@ -83,6 +123,16 @@ impl ResidentMesh {
         pipeline: &wgpu::RenderPipeline,
         vertices: &[Mesh3dVertex],
         indices: &[u32],
+    ) -> Result<Self, String> {
+        Self::with_alpha(device, pipeline, vertices, indices, 255)
+    }
+
+    pub(crate) fn with_alpha(
+        device: &wgpu::Device,
+        pipeline: &wgpu::RenderPipeline,
+        vertices: &[Mesh3dVertex],
+        indices: &[u32],
+        alpha: u8,
     ) -> Result<Self, String> {
         let origin = vertices.first().ok_or("empty mesh")?.xyz;
         let limit = device.limits().max_buffer_size;
@@ -122,12 +172,22 @@ impl ResidentMesh {
         let vertices = upload(&data, wgpu::BufferUsages::VERTEX);
         let packed: Vec<_> = indices.iter().flat_map(|i| i.to_le_bytes()).collect();
         let index_buffer = upload(&packed, wgpu::BufferUsages::INDEX);
-        let uniform = device.create_buffer(&wgpu::BufferDescriptor {
-            label: None,
-            size: 80,
-            usage: wgpu::BufferUsages::UNIFORM | wgpu::BufferUsages::COPY_DST,
-            mapped_at_creation: false,
-        });
+        // Camera updates only replace the first 80 bytes. Density is immutable
+        // until the mesh style changes. WGSL rounds Frame to 16-byte alignment.
+        let usage = wgpu::BufferUsages::UNIFORM | wgpu::BufferUsages::COPY_DST;
+        let uniform = if alpha == 255 {
+            device.create_buffer(&wgpu::BufferDescriptor {
+                label: None,
+                size: 96,
+                usage,
+                mapped_at_creation: false,
+            })
+        } else {
+            let mut frame = [0_u8; 96];
+            let density = -(1.0 - f32::from(alpha) / 255.0).ln();
+            frame[80..84].copy_from_slice(&density.to_le_bytes());
+            upload(&frame, usage)
+        };
         let bindings = device.create_bind_group(&wgpu::BindGroupDescriptor {
             label: None,
             layout: &pipeline.get_bind_group_layout(0),

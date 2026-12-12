@@ -12,6 +12,7 @@ struct PendingView {
     delta: SceneDelta,
     receipt: Scene3dReceipt,
     compute: HashSet<u64>,
+    transparency: Option<super::transparency::Target>,
 }
 
 struct View<'a> {
@@ -68,7 +69,7 @@ impl<'a> Scene3dBatch<'a> {
         }
         let mut views = Vec::with_capacity(requests.len());
         for (input, scissor) in requests.into_iter().zip(scissors) {
-            if input.scene.device != renderer.device {
+            if !std::sync::Arc::ptr_eq(&input.scene.runtime_id, &renderer.runtime_id) {
                 return Err(error("foreign scene device"));
             }
             if !input.frame.labels.is_empty() {
@@ -122,6 +123,7 @@ impl<'a> Scene3dBatch<'a> {
                 },
                 delta,
                 compute: HashSet::new(),
+                transparency: None,
             });
             let pending = view
                 .pending
@@ -129,6 +131,13 @@ impl<'a> Scene3dBatch<'a> {
                 .ok_or_else(|| error("missing staged scene"))?;
             if view.scissor.is_none() {
                 continue;
+            }
+            if scene
+                .objects
+                .values()
+                .any(|o| matches!(o, Object::Translucent(..)))
+            {
+                pending.transparency = Some(super::transparency::Transparency::target(renderer)?);
             }
             let camera_changed = scene.camera_stamp != Some(view.stamp);
             for (&id, object) in &mut scene.objects {
@@ -142,7 +151,7 @@ impl<'a> Scene3dBatch<'a> {
                             .map_err(error)?;
                         pending.compute.insert(id);
                     }
-                    Object::Mesh(mesh) => mesh
+                    Object::Mesh(mesh) | Object::Translucent(mesh, _) => mesh
                         .stage_camera(uploads, token, &view.camera, view.input.frame.camera)
                         .map_err(error)?,
                     Object::Scatter(scatter) => {
@@ -174,7 +183,7 @@ impl<'a> Scene3dBatch<'a> {
         }
     }
 
-    /// Both passes Load color. The coordinator alone clears, resolves and submits.
+    /// Only the scratch accumulation pass clears its own color. The coordinator alone clears, resolves and submits.
     pub(crate) fn encode_view(
         &self,
         index: u32,
@@ -187,6 +196,7 @@ impl<'a> Scene3dBatch<'a> {
             return 0;
         };
         let scene = &view.input.scene;
+        let transparent = view.pending.as_ref().and_then(|p| p.transparency.as_ref());
         let color_attachment = || {
             Some(wgpu::RenderPassColorAttachment {
                 view: color,
@@ -206,7 +216,11 @@ impl<'a> Scene3dBatch<'a> {
                     view: depth,
                     depth_ops: Some(wgpu::Operations {
                         load: wgpu::LoadOp::Clear(1.0),
-                        store: wgpu::StoreOp::Discard,
+                        store: if transparent.is_some() {
+                            wgpu::StoreOp::Store
+                        } else {
+                            wgpu::StoreOp::Discard
+                        },
                     }),
                     stencil_ops: None,
                 }),
@@ -219,6 +233,35 @@ impl<'a> Scene3dBatch<'a> {
                 }
             }
         }
+        if let Some(target) = transparent {
+            let mut pass = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
+                label: Some("PlotQ composition mesh optical depth"),
+                color_attachments: &[Some(wgpu::RenderPassColorAttachment {
+                    view: &target.view,
+                    depth_slice: None,
+                    resolve_target: None,
+                    ops: wgpu::Operations {
+                        load: wgpu::LoadOp::Clear(wgpu::Color::TRANSPARENT),
+                        store: wgpu::StoreOp::Store,
+                    },
+                })],
+                depth_stencil_attachment: Some(wgpu::RenderPassDepthStencilAttachment {
+                    view: depth,
+                    depth_ops: Some(wgpu::Operations {
+                        load: wgpu::LoadOp::Load,
+                        store: wgpu::StoreOp::Discard,
+                    }),
+                    stencil_ops: None,
+                }),
+                ..Default::default()
+            });
+            pass.set_scissor_rect(x, y, width, height);
+            for id in view.input.frame.active {
+                if let Object::Translucent(mesh, pipeline) = &scene.objects[id] {
+                    mesh.draw(pipeline, &mut pass);
+                }
+            }
+        }
         {
             let mut pass = encoder.begin_render_pass(&wgpu::RenderPassDescriptor {
                 label: Some("PlotQ composition scene foreground"),
@@ -226,15 +269,18 @@ impl<'a> Scene3dBatch<'a> {
                 ..Default::default()
             });
             pass.set_scissor_rect(x, y, width, height);
+            if let Some(target) = transparent {
+                target.composite(&mut pass);
+            }
             for id in view.input.frame.active {
                 match &scene.objects[id] {
                     Object::Line { draw, .. } => draw.draw(&mut pass),
                     Object::Scatter(scatter) => scatter.draw(&scene.scatter, &mut pass),
-                    Object::Mesh(_) => {}
+                    Object::Mesh(_) | Object::Translucent(..) => {}
                 }
             }
         }
-        2
+        2 + u64::from(transparent.is_some())
     }
 
     pub(crate) fn receipts(&self) -> Vec<Scene3dReceipt> {
