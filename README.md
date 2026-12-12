@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="playground/examples/brand.rs"><img src="docs/assets/plotq.png" width="100%" alt="PlotQ · Fast. Interactive. Beautiful. 猫尾巴勾成字母 Q，右侧是 128 条彩色椭圆组成的曲面。"></a>
+  <a href="playground/examples/brand.rs"><img src="docs/assets/plotq.png" width="100%" alt="PlotQ · Fast. Interactive. Beautiful. 彩色细线勾勒出猫形字母 Q。"></a>
 </p>
 
 <p align="center">
@@ -63,7 +63,7 @@ plotq = { path = "../PlotQ/src-core/plotq" }
 | 单摆 | 修改初始角度，观察摆球的运动 | [pendulum.rs](playground/examples/pendulum.rs) |
 | 斜抛 | 观察发射速度与轨迹的关系 | [projectile.rs](playground/examples/projectile.rs) |
 | 圆锥曲线 | 改变切面倾角，导出无声 MP4 | [conics](playground/examples/conics/main.rs) |
-| 首页字标 | 调节 128 条椭圆的相位和配色 | [brand.rs](playground/examples/brand.rs) |
+| 首页字标 | 调节猫形 Q 的曲线层数和配色 | [brand.rs](playground/examples/brand.rs) |
 
 <details>
 <summary>导出上面的圆锥曲线动画</summary>

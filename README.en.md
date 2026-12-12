@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="playground/examples/brand.rs"><img src="docs/assets/plotq.png" width="100%" alt="PlotQ · Fast. Interactive. Beautiful. A cat’s tail forms the Q beside a ribbon of 128 colorful ellipses."></a>
+  <a href="playground/examples/brand.rs"><img src="docs/assets/plotq.png" width="100%" alt="PlotQ · Fast. Interactive. Beautiful. Layered Bézier curves form a cat with a tail that turns it into the letter Q."></a>
 </p>
 
 <p align="center">
@@ -63,7 +63,7 @@ Copy the [example](playground/examples/figure_eight.rs) into `src/main.rs`. Wind
 | Pendulum | Change the starting angle and watch the bob swing | [pendulum.rs](playground/examples/pendulum.rs) |
 | Projectile | Explore how launch speed changes the trajectory | [projectile.rs](playground/examples/projectile.rs) |
 | Conic sections | Tilt the plane and export a silent MP4 | [conics](playground/examples/conics/main.rs) |
-| PlotQ banner | Change the phase and colors of 128 ellipses | [brand.rs](playground/examples/brand.rs) |
+| PlotQ banner | Change the number and colors of the cat’s contours | [brand.rs](playground/examples/brand.rs) |
 
 <a id="export"></a>
 <details>

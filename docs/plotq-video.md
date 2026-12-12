@@ -108,7 +108,7 @@ python tools/build_plotq_video.py --example brand
 
 ## 生成首页头图
 
-[brand.rs](../playground/examples/brand.rs) 用路径绘制 PlotCat 的猫形 Q，用 128 条椭圆绘制右侧图案。按上面的命令构建 `brand`，在仓库根目录运行以下命令。PlotQ 输出单帧视频，FFmpeg 缩放并提取 PNG。请确保 `output/brand.mp4` 尚不存在。
+[brand.rs](../playground/examples/brand.rs) 用 19 层三次贝塞尔曲线绘制猫形 Q。中间一层保留 PlotCat 原图的猫身和尾巴轮廓，其余各层逐渐改变倾斜角度、大小和颜色。按上面的命令构建 `brand`，在仓库根目录运行以下命令。PlotQ 输出单帧视频，FFmpeg 缩放并提取 PNG。请确保 `output/brand.mp4` 尚不存在。
 
 ```powershell
 .\output\build\video-nasm\release\examples\brand.exe
