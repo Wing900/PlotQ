@@ -9,6 +9,7 @@ the staged resources. The surface entry acquires once and presents once.
 | File | Responsibility and state owner |
 | --- | --- |
 | `backdrop.rs`, `backdrop.wgsl` | Retain one MSAA4 2D prefix and restore its samples before foreground draws. The scene publishes its reuse key only after a successful submission. |
+| `retained.rs` | Track a stable opaque first stroke. Restore MSAA samples outside the active edit window and redraw seam neighbours. Explicit backdrop use takes priority. |
 | `mod.rs` | Resource contract, offscreen/surface entries and opt-in refusal hooks |
 | `transaction.rs` | Shared preflight, preparation, uploads, commit/abort and sole frame submit |
 | `encode.rs` | Ordered render chunks, scene insertion points and final resolve; no submit |
@@ -49,3 +50,13 @@ encoding and native scene rollback have separate files and state owners.
 Python composition/registry now delegate here.
 Full window acceptance, cross-device validation and full-product performance
 acceptance remain pending.
+
+
+The first stroke can reuse samples when all original nodes occupy one complete
+run. Its cache key includes identity, view, style, appearance, point count and
+background. Resize and line removal discard the entry. A patch requires the
+previous submitted data revision. The candidate belongs to the frame until
+submission. A failed frame can discard cached work without publishing it.
+A build adds one clear and one graphics pass. Prepared stroke counts describe
+the complete plan. Encoded stroke counts include the actual stable and active
+line draws, excluding the full-screen sample restore.

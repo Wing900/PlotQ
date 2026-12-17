@@ -18,6 +18,7 @@ pub struct LineTargetInfo {
 #[derive(Clone)]
 pub(crate) struct LinePipelines {
     pub(crate) bind_group_layout: wgpu::BindGroupLayout,
+    pub(crate) triangles: [wgpu::RenderPipeline; 2],
     pub(crate) segment: wgpu::RenderPipeline,
     pub(crate) join: wgpu::RenderPipeline,
     pub(crate) disc_cap: wgpu::RenderPipeline,
@@ -107,6 +108,20 @@ pub(crate) fn create_pipelines(
             label: "PlotQ line join pipeline",
         },
     );
+    let triangles = ["vs_segment", "vs_join"].map(|vertex_entry| {
+        create_pipeline(
+            device,
+            &shader,
+            &pipeline_layout,
+            PipelineSpec {
+                format,
+                sample_count,
+                topology: wgpu::PrimitiveTopology::TriangleList,
+                vertex_entry,
+                label: "PlotQ indexed stroke",
+            },
+        )
+    });
     let disc_cap = create_pipeline(
         device,
         &shader,
@@ -138,6 +153,7 @@ pub(crate) fn create_pipelines(
         bind_group_layout,
         segment,
         join,
+        triangles,
         disc_cap,
         disc_join,
     })
@@ -198,4 +214,46 @@ fn create_pipeline(
         multiview_mask: None,
         cache: None,
     })
+}
+
+#[cfg(feature = "experimental-join-filter")]
+impl LinePipelines {
+    pub(super) fn filtered_triangles(
+        &self,
+        device: &wgpu::Device,
+        shader: &wgpu::ShaderModule,
+    ) -> [wgpu::RenderPipeline; 2] {
+        let records = device.create_bind_group_layout(&wgpu::BindGroupLayoutDescriptor {
+            label: Some("PlotQ selected triangle records"),
+            entries: &[wgpu::BindGroupLayoutEntry {
+                binding: 0,
+                visibility: wgpu::ShaderStages::VERTEX,
+                ty: wgpu::BindingType::Buffer {
+                    ty: wgpu::BufferBindingType::Storage { read_only: true },
+                    has_dynamic_offset: false,
+                    min_binding_size: None,
+                },
+                count: None,
+            }],
+        });
+        let layout = device.create_pipeline_layout(&wgpu::PipelineLayoutDescriptor {
+            label: Some("PlotQ selected triangles"),
+            bind_group_layouts: &[Some(&self.bind_group_layout), Some(&records)],
+            immediate_size: 0,
+        });
+        ["filtered_join", "filtered_segment"].map(|entry| {
+            create_pipeline(
+                device,
+                shader,
+                &layout,
+                PipelineSpec {
+                    format: crate::render::TARGET_FORMAT,
+                    sample_count: 4,
+                    topology: wgpu::PrimitiveTopology::TriangleList,
+                    vertex_entry: entry,
+                    label: entry,
+                },
+            )
+        })
+    }
 }

@@ -5,6 +5,8 @@ use super::{LineId, Revision};
 /// Recoverable failures at the model input/commit boundary.
 #[derive(Debug, Clone, PartialEq)]
 pub enum ModelError {
+    /// Invalid sample axis, non-finite Y, incompatible length or storage.
+    InvalidSamples,
     /// A fixed-length edit exceeded the existing point array.
     InvalidPointRange,
     /// Additional point storage could not be reserved.
@@ -47,6 +49,7 @@ pub enum ModelError {
 impl fmt::Display for ModelError {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
+            Self::InvalidSamples => write!(f, "invalid sampled coordinates, buffer type or length"),
             Self::InvalidPointRange => write!(f, "point edit exceeds line length"),
             Self::PointAllocationFailed => write!(f, "cannot reserve line point storage"),
             Self::CoordinateLengthMismatch { x, y } => {

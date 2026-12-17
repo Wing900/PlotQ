@@ -318,8 +318,7 @@ impl LineRenderer {
                 if !style.visible || style.width_points == 0.0 || request.dash.is_some() {
                     continue;
                 }
-                let need =
-                    (request.line.data().points().len() as u64).next_multiple_of(POINT_ALIGN);
+                let need = (request.line.data().len() as u64).next_multiple_of(POINT_ALIGN);
                 let reuses = resolved[index]
                     .and_then(|reference| self.lines.get(reference))
                     .and_then(LineResources::arena_lease_capacity)
@@ -740,7 +739,7 @@ impl LineRenderer {
                 name: "line resource",
             })?;
         let mut uploads = uploads.borrow_mut();
-        let update = resources.update_geometry(
+        let mut update = resources.update_geometry(
             device,
             queue,
             &mut uploads,
@@ -757,8 +756,19 @@ impl LineRenderer {
             },
             runs,
         )?;
-        if update.update.runs.is_empty() || update.update.plan.point_count == 0 {
+        if update.update.plan.point_count == 0 {
             return Ok((None, Some(reference)));
+        }
+        if self.indices.is_none()
+            && request.dash.is_none()
+            && update
+                .update
+                .runs
+                .iter()
+                .any(super::super::indexed::eligible)
+        {
+            self.indices = Some(super::super::indexed::create(device)?);
+            update.update.buffer_creations += 1;
         }
         Ok((Some(update), Some(reference)))
     }

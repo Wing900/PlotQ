@@ -199,3 +199,10 @@ PlotQ modifications:
   vertices that differ by less than a device unit at the chosen anchor may
   therefore keep a short closing edge in PlotQ where Agg would drop it; that seam
   is still a join, never a cap.
+
+
+## PlotQ indexed solid strokes
+
+Long open Line2D runs reuse the existing vertex stages. The CPU index patterns
+in indexed.rs select the two live strip triangles per edge or interior join,
+preserving their original winding and omitting the strip connectors.

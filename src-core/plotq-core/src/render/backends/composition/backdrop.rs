@@ -22,6 +22,7 @@ impl OffscreenRenderer {
             self.backdrop = None;
             return Ok(());
         };
+        self.retained = None;
         if let Some(layer) = &mut self.backdrop {
             layer.prefix = count;
             return Ok(());
@@ -37,7 +38,7 @@ impl OffscreenRenderer {
 }
 
 impl Backdrop {
-    fn new(
+    pub(super) fn new(
         device: &wgpu::Device,
         width: u32,
         height: u32,

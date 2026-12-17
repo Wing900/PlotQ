@@ -20,9 +20,31 @@ impl InitCtx<'_> {
     ) -> Result<LineId, AppError> {
         let points = points.as_ref();
         validate_points(points)?;
+        self.insert_line(
+            plotq_core::model::LineData::from_points(points.to_vec()),
+            style,
+        )
+    }
+    /// Own Y samples at origin + i * step. The line keeps its X axis on Y exchanges.
+    pub fn add_sampled_line(
+        &mut self,
+        origin: f64,
+        step: f64,
+        y: Vec<f64>,
+        style: LineStyle,
+    ) -> Result<LineId, AppError> {
+        let data =
+            plotq_core::model::LineData::sampled(origin, step, y).map_err(AppError::input)?;
+        self.insert_line(data, style)
+    }
+    fn insert_line(
+        &mut self,
+        data: plotq_core::model::LineData,
+        style: LineStyle,
+    ) -> Result<LineId, AppError> {
         crate::context::nonnegative(style.width)?;
         style.appearance.validate().map_err(AppError::backend)?;
-        let model = make_line(self.scene.next_index(), points, style)?;
+        let model = make_line(self.scene.next_index(), data, style)?;
         self.scene
             .push(Kind::Line {
                 model,

@@ -4,6 +4,7 @@ pub(crate) mod backdrop;
 #[cfg(feature = "experimental-depth")]
 mod diagnostics;
 mod encode;
+pub(crate) mod retained;
 mod transaction;
 #[cfg(feature = "experimental-depth")]
 pub use diagnostics::CompositionTiming;

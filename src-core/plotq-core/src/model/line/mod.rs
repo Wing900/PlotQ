@@ -1,4 +1,7 @@
 use super::ModelError;
+mod samples;
+#[cfg(feature = "gpu")]
+pub(crate) use samples::SampleAxis;
 
 /// One f64 coordinate pair in data space, before scale/transform processing.
 pub type Point2 = [f64; 2];
@@ -40,7 +43,7 @@ impl Revision {
     }
 }
 
-/// Owned, contiguous f64 input; the committed model exposes read-only slices.
+/// Owned f64 input; the committed model exposes read-only slices.
 ///
 /// NaN and infinity are preserved as path breaks. Empty and singleton inputs
 /// are accepted; the initial solid-line geometry emits no edge for them.
@@ -48,12 +51,16 @@ impl Revision {
 #[derive(Debug, Default)]
 pub struct LineData {
     points: Vec<Point2>,
+    samples: Option<Box<samples::Samples>>,
 }
 
 impl LineData {
     /// Transfer ownership of an existing allocation without copying its points.
     pub fn from_points(points: Vec<Point2>) -> Self {
-        Self { points }
+        Self {
+            points,
+            samples: None,
+        }
     }
 
     /// Copy separate X/Y arrays into interleaved storage after checking lengths.
@@ -71,9 +78,9 @@ impl LineData {
         ))
     }
 
-    /// Borrow committed coordinates; mutation requires a new update.
+    /// Borrow committed XY. Sampled inputs lazily expand once per revision.
     pub fn points(&self) -> &[Point2] {
-        &self.points
+        self.samples.as_ref().map_or(&self.points, |s| s.points())
     }
 }
 
@@ -218,15 +225,17 @@ impl Line2D {
         let end = start
             .checked_add(points.len())
             .ok_or(ModelError::InvalidPointRange)?;
-        if end > self.data.points.len() {
+        if end > self.data.len() {
             return Err(ModelError::InvalidPointRange);
         }
         if points.is_empty() {
             return Ok(());
         }
         let next = self.next_revision()?;
+        let sampled = self.data.samples.is_some();
+        self.data.expand();
         self.data.points[start..end].copy_from_slice(points);
-        self.patch = Some((self.revisions.data, start..end));
+        self.patch = (!sampled).then_some((self.revisions.data, start..end));
         self.revisions.commit = next;
         self.revisions.data = next;
         Ok(())
@@ -238,6 +247,13 @@ impl Line2D {
             return Ok(());
         }
         let next = self.next_revision()?;
+        if self.data.samples.is_some() {
+            let mut all = Vec::new();
+            all.try_reserve(self.data.len().saturating_add(points.len()))
+                .map_err(|_| ModelError::PointAllocationFailed)?;
+            all.extend_from_slice(self.data.points());
+            self.data = LineData::from_points(all);
+        }
         self.data
             .points
             .try_reserve(points.len())

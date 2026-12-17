@@ -14,6 +14,12 @@
 
 PlotQ is a GPU drawing library for Rust. Build a scene from ten 2D and 3D primitives, keep the handles, then update the data, styles, or camera as things move. Explore the scene in a native window or render it offscreen, frame by frame. Native apps run without a browser or Python.
 
+For uniformly sampled curves, create a line with `add_sampled_line` and exchange Y buffers with `swap_line_y`. Use `swap_line` to reuse ordinary XY buffers. See [buffer exchange and precision](docs/plotq-api.md#交换折线数据) (中文).
+
+The optional [experimental stroke filter](docs/plotq-api.md#实验性拐角筛选) is disabled by default. It currently targets eligible long polylines in offscreen Metal rendering on Apple M3. It filters joins and selected segment blocks. Densely retraced lines with evenly spaced X values can also use two projections to identify and skip locally redundant segments. Hardware 4× MSAA determines final coverage.
+
+Use `set_line_range` for local edits. With a fixed view, PlotQ can reuse samples from an eligible long solid line drawn first. See [conditions and memory cost](docs/plotq-api.md#自动复用长实线的采样结果) (中文).
+
 ## From a circle to a hyperbola
 
 Tilt a plane through a double cone. On the left, the red curve traces the intersection in space. On the right, you see the same curve face-on. Follow the red dot to see how the two views correspond.
@@ -28,7 +34,9 @@ Tilt a plane through a double cone. On the left, the red curve traces the inters
 
 ## Quick start
 
-This developer preview has been verified on Windows x64 with DirectX 12. Install Rust 1.99.1 and the MSVC build tools, then run this command from the repository root to open a window with a dot tracing a figure eight.
+This developer preview has been verified on Windows x64 with DirectX 12. Windows and offscreen canvases use Metal on macOS and Vulkan on Linux. Window interaction on both platforms still awaits hardware verification.
+
+On Windows, install Rust 1.99.1 and the MSVC build tools, then run this command from the repository root to open a window with a dot tracing a figure eight.
 
 ```powershell
 cargo run --locked --release --manifest-path playground/Cargo.toml --example figure_eight

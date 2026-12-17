@@ -6,7 +6,7 @@ impl LineResources {
     #[cfg(feature = "experimental-depth")]
     pub(crate) fn invalidate_legacy_residency(&mut self) {
         self.uniform_key = None;
-        self.resident_run_ids = false;
+        self.resident_runs.clear();
     }
 
     #[cfg(feature = "experimental-depth")]
@@ -106,6 +106,7 @@ impl LineResources {
                 UploadSource::ArenaPoints,
             );
         }
+        self.resident_axis = None;
         self.resident_data_revision = Some(data_revision);
         self.arena_upload_generation = Some(arena.generation());
         Ok(payload.len() as u64)

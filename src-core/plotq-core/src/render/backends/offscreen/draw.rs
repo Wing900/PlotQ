@@ -58,6 +58,10 @@ impl OffscreenRenderer {
 
     /// Drop resident GPU buffers for one line.
     pub fn remove_line(&mut self, id: LineId) -> bool {
+        #[cfg(feature = "text")]
+        {
+            self.retained = None;
+        }
         self.line.remove_line(id)
     }
     /// Release the existing curve-path cache after its owning model is deleted.
@@ -67,6 +71,10 @@ impl OffscreenRenderer {
 
     /// Drop all resident line buffers and bind groups.
     pub fn clear_line_resources(&mut self) {
+        #[cfg(feature = "text")]
+        {
+            self.retained = None;
+        }
         self.line.clear();
     }
 

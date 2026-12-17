@@ -237,7 +237,10 @@ fn paths_rectangles_order_clip_updates_and_release() {
 fn mesh_opacity_depth_order_and_resize() {
     fn close(actual: [u8; 4], expected: [u8; 4]) {
         assert!(
-            actual.iter().zip(expected).all(|(&a, b)| a.abs_diff(b) <= 2),
+            actual
+                .iter()
+                .zip(expected)
+                .all(|(&a, b)| a.abs_diff(b) <= 2),
             "{actual:?} vs {expected:?}"
         );
     }
@@ -475,4 +478,105 @@ fn mixed_epochs_clip_styles_resize_and_dpi() {
     let stable = h.draw_at([256; 2], 2.);
     assert_eq!(stable.scenes3d[0].geometry_upload_bytes, 0);
     assert_eq!(stable.scenes3d[0].camera_upload_bytes, 0);
+}
+
+#[test]
+fn sampled_line_matches_xy_across_layout_changes() {
+    for (x0, step) in [(-4., 1. / 4096.), (4., -0.0002)] {
+        let mut h = Harness::new(Antialiasing::Msaa4);
+        let n = 32769;
+        let xy = |values: &[f64]| {
+            values
+                .iter()
+                .enumerate()
+                .map(|(i, y)| [x0 + i as f64 * step, *y])
+                .collect::<Vec<_>>()
+        };
+        let initial = vec![0.; n];
+        let mut y = (0..n)
+            .map(|i| (i as f64 * 0.0007).sin())
+            .collect::<Vec<_>>();
+        let mut ordinary = xy(&y);
+        // Allocate a different line before the sampled one to exercise nonzero bases.
+        h.init()
+            .add_line([[-2., 3.], [2., 3.]], LineStyle::new())
+            .unwrap();
+        let id = h
+            .init()
+            .add_sampled_line(x0, step, initial.clone(), LineStyle::new())
+            .unwrap();
+        h.draw();
+        let mut bad = vec![1.; n - 1];
+        assert!(h.frame().swap_line_y(id, &mut bad).is_err());
+        assert_eq!(bad.len(), n - 1);
+        assert_eq!(h.draw().strokes.prepared.point_upload_bytes, 0);
+        h.frame().swap_line_y(id, &mut y).unwrap();
+        assert_eq!(y, initial);
+        assert_eq!(h.draw().strokes.prepared.point_upload_bytes, n as u64 * 4);
+        let sampled = h.gpu.readback().unwrap().rgba;
+        for merge in [true, false] {
+            h.gpu.set_merge_points(merge);
+            h.draw();
+            assert_eq!(h.gpu.readback().unwrap().rgba, sampled);
+        }
+        h.frame().set_line(id, &ordinary).unwrap();
+        h.draw();
+        assert_eq!(h.gpu.readback().unwrap().rgba, sampled);
+        assert!(h.frame().swap_line_y(id, &mut y).is_err());
+        ordinary[7][1] += 1.;
+        h.frame().swap_line(id, &mut ordinary).unwrap();
+        assert_eq!(ordinary[7][1], (7f64 * 0.0007).sin());
+        h.draw();
+    }
+}
+
+#[cfg(feature = "experimental-join-filter")]
+#[test]
+fn line_join_filter_matches_full_clip_and_resets_between_frames() {
+    let mut h = Harness::new(Antialiasing::Msaa4);
+    let expected = u32::from(h.gpu.info().adapter == "Apple M3" && h.gpu.info().backend == "Metal");
+    let n = 262_145;
+    let id = h
+        .init()
+        .add_sampled_line(-4., 8. / (n - 1) as f64, vec![0.; n], LineStyle::new())
+        .unwrap();
+    let full = ClipRect::new(0., 0., 128., 128.).unwrap();
+    // Alternate smooth, locally retraced and flat inputs on the same line.
+    for (width, frequency, retrace) in [
+        (1.5, 0.001, false),
+        (1.5, 0.001, true),
+        (3., 0.015, false),
+        (3., 0.001, true),
+        (0.75, 0., false),
+        (2., 0.0001, false),
+    ] {
+        let mut values = (0..n)
+            .map(|i| {
+                let offset = if retrace { 0.07 * (i % 3) as f64 } else { 0. };
+                3. * (frequency * i as f64).sin() + offset
+            })
+            .collect();
+        h.frame().swap_line_y(id, &mut values).unwrap();
+        h.frame()
+            .set_line_style(id, LineStyle::new().width(width))
+            .unwrap();
+        h.frame().set_clip(id, None).unwrap();
+        let stats = h.draw().strokes;
+        assert_eq!(stats.compute.join_filter_calls, expected);
+        if expected == 0 {
+            assert_eq!(stats.encoded.indirect_draws, 0);
+        } else {
+            assert!(matches!(stats.encoded.indirect_draws, 2 | 4));
+        }
+        let filtered = h.gpu.readback().unwrap().rgba;
+        // A full clip keeps the viewport unchanged and forces direct joins.
+        h.frame().set_clip(id, Some(full)).unwrap();
+        assert_eq!(h.draw().strokes.compute.join_filter_calls, 0);
+        assert!(h.gpu.readback().unwrap().rgba == filtered, "width {width}");
+    }
+    h.frame().set_clip(id, None).unwrap();
+    h.frame()
+        .set_line_style(id, LineStyle::new().color(Color::rgba(0, 0, 0, 128)))
+        .unwrap();
+    assert_eq!(h.draw().strokes.compute.join_filter_calls, 0);
 }

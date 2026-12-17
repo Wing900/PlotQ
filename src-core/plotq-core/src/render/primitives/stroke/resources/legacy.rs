@@ -23,7 +23,7 @@ impl RunIdPayload {
     ///
     /// Called only from [`LineResources::finish_legacy`], so a slot an
     /// instanced batch draws pays the copy of `runs` and nothing more.
-    fn encode(self) -> Result<Vec<u8>, LineError> {
+    fn encode(&self) -> Result<Vec<u8>, LineError> {
         let capacity = (self.point_count as usize)
             .checked_mul(RUN_ID_STRIDE_BYTES as usize)
             .ok_or(LineError::LimitExceeded {
@@ -83,13 +83,15 @@ impl LineResources {
                 UploadSource::ArenaRunIds,
             );
             run_id_bytes = run_ids.len() as u64;
-            #[cfg(feature = "experimental-depth")]
-            {
-                self.resident_run_ids = true;
-            }
+            self.resident_runs = payload.runs;
         }
         if let Some(input) = legacy.uniforms {
-            let bytes = LineUniforms::new(input)?.to_bytes();
+            let mut bytes = LineUniforms::new(input)?.to_bytes();
+            if let Some(axis) = &self.resident_axis {
+                let layout = if axis.cached.is_some() { 2u32 } else { 1 };
+                bytes[68..72].copy_from_slice(&layout.to_le_bytes());
+                bytes[72..76].copy_from_slice(&(axis.step as f32).to_le_bytes());
+            }
             arena.note_uniform_write(lease.uniform_slot, &bytes);
             uploads.write_sourced(
                 queue,

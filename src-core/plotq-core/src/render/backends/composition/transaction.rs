@@ -174,9 +174,14 @@ impl OffscreenRenderer {
         };
         #[cfg(feature = "gpu-marker")]
         let marker_token = FrameToken::new(plan.frame_id());
+        let mut retained =
+            super::retained::Retained::next(self.retained.take(), self, &frame, &plan);
         let result = (|| {
             // Validate the native generation/selection before any pass begins.
             self.line.validate_plan(&plan)?;
+            if let Some(state) = &mut retained {
+                state.allocate(self)?;
+            }
             #[cfg(feature = "experimental-depth")]
             if scenes.has_views() {
                 let mut uploads = self.line.shared_uploads(&plan)?;
@@ -337,6 +342,33 @@ impl OffscreenRenderer {
                 encoder.write_timestamp(queries, 0);
             }
             let compute = self.line.encode_compute_tracked(&mut encoder, &plan)?;
+            #[cfg(feature = "experimental-join-filter")]
+            let compute = {
+                let mut stats = compute;
+                // Retained::next already excludes clips, partial runs, dashes,
+                // transparency, backdrops and targets other than 4x MSAA.
+                if output.is_none()
+                    && frame.items.len() == 1
+                    && retained.as_ref().is_some_and(|r| r.layer.is_none())
+                    && self.info.backend == "Metal"
+                    && self.info.adapter == "Apple M3"
+                    && self.adapter.get_downlevel_capabilities().flags.contains(
+                        wgpu::DownlevelFlags::INDIRECT_EXECUTION
+                            | wgpu::DownlevelFlags::COMPUTE_SHADERS,
+                    )
+                    && let [request] = frame.strokes
+                    && self.line.filter_joins(
+                        &self.device,
+                        &self.queue,
+                        &mut encoder,
+                        &plan,
+                        request,
+                    )
+                {
+                    stats.join_filter_calls = 1;
+                }
+                stats
+            };
             #[cfg(feature = "experimental-depth")]
             if scenes.has_views() {
                 if !self.line.shared_uploads(&plan)?.last_flush().is_encoded() {
@@ -369,6 +401,9 @@ impl OffscreenRenderer {
             let graphics = self.encode_composition_graphics(
                 &mut encoder,
                 super::encode::GraphicsInput {
+                    #[cfg(feature = "experimental-join-filter")]
+                    filtered: compute.join_filter_calls != 0,
+                    retained: retained.as_ref(),
                     frame: &frame,
                     metadata: &metadata,
                     plan: &plan,
@@ -442,6 +477,7 @@ impl OffscreenRenderer {
             {
                 renderer.commit();
             }
+            self.retained = retained;
             self.last_draw_submission = Some(submission);
             self.readback_needs_frame = false;
             // Do not expose stale CPU stage timings from a previous entry.
@@ -462,7 +498,7 @@ impl OffscreenRenderer {
             self.last_line_stats = Some(prepared);
             self.last_frame_stats = Some(strokes);
             Ok(FigureFrameReceipt {
-                clear_count: 1,
+                clear_count: 1 + u64::from(self.retained.as_ref().is_some_and(|s| s.build)),
                 render_passes,
                 frame_submissions: 1,
                 command_buffers,

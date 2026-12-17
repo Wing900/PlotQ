@@ -41,7 +41,7 @@ use crate::render::{
 };
 use std::sync::Mutex;
 
-/// A DX12 device and queue with a bounded cache for the fixed target format.
+/// A GPU device and queue with a bounded cache for the fixed target format.
 /// Renderers retain their own handles and may outlive the runtime.
 pub struct GpuRuntime {
     // wgpu resource IDs can repeat across independent instances.
@@ -58,10 +58,8 @@ pub struct GpuRuntime {
 impl GpuRuntime {
     /// Select a hardware adapter and request one device. Pipelines are created on demand.
     pub fn new() -> Result<Self, RenderError> {
-        let mut descriptor = wgpu::InstanceDescriptor::new_without_display_handle();
-        descriptor.backends = wgpu::Backends::DX12;
-        let instance = wgpu::Instance::new(descriptor);
-        let adapters = pollster::block_on(instance.enumerate_adapters(wgpu::Backends::DX12));
+        let instance = super::native_instance()?;
+        let adapters = pollster::block_on(instance.enumerate_adapters(super::NATIVE_BACKEND));
         let adapter = adapters
             .into_iter()
             .find(|adapter| {
@@ -73,7 +71,7 @@ impl GpuRuntime {
             .ok_or(RenderError::NoHardwareAdapter)?;
         let (device, queue) = pollster::block_on(adapter.request_device(&wgpu::DeviceDescriptor {
             label: Some("PlotQ offscreen renderer"),
-            required_features: timestamp_features(&adapter),
+            required_features: offscreen_features(&adapter),
             ..Default::default()
         }))
         .map_err(|error| RenderError::DeviceRequest(error.to_string()))?;
@@ -216,6 +214,8 @@ impl OffscreenRenderer {
         Ok(Self {
             runtime_id: runtime.identity.clone(),
             #[cfg(feature = "text")]
+            retained: None,
+            #[cfg(feature = "text")]
             backdrop: None,
             #[cfg(all(feature = "experimental-depth", feature = "text"))]
             instance: runtime.instance.clone(),
@@ -288,9 +288,13 @@ impl OffscreenRenderer {
     }
 }
 
-fn timestamp_features(adapter: &wgpu::Adapter) -> wgpu::Features {
+fn offscreen_features(adapter: &wgpu::Adapter) -> wgpu::Features {
     let available = adapter.features();
     let mut requested = wgpu::Features::empty();
+    #[cfg(all(target_os = "macos", feature = "experimental-join-filter"))]
+    if adapter.get_info().name == "Apple M3" {
+        requested |= available & wgpu::Features::SUBGROUP;
+    }
     if available.contains(wgpu::Features::TIMESTAMP_QUERY) {
         requested |= wgpu::Features::TIMESTAMP_QUERY;
     }

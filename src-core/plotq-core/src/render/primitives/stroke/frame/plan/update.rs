@@ -45,7 +45,8 @@ impl LineFramePlan {
     /// [`Self::set_legacy_counts`], because the frame records those writes only
     /// after the instanced decision is known.
     pub(crate) fn push_geometry(&mut self, slot: u32, id: LineId, update: LineUpdate) {
-        if update.runs.is_empty() {
+        // A culled line still owns this frame's pending GPU writes.
+        if update.plan.point_count == 0 {
             return;
         }
         self.stats.line_count += 1;

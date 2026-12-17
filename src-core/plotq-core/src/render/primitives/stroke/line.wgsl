@@ -44,8 +44,8 @@ struct Uniforms {
     cap_mode: u32,       // 0 butt, 1 round, 2 square
     arc_segments: u32,   // triangle-list fan sectors per disc
     point_base: u32,     // first point/run index in the bound storage buffer
-    padding0: u32,
-    padding1: u32,
+    coordinate_layout: u32, // 0 XY, 1 implicit X, 2 resident X after Y
+    sample_step: f32,
     padding2: u32,
 };
 
@@ -54,6 +54,14 @@ struct Uniforms {
 @group(0) @binding(2) var<storage, read> run_ids: array<u32>;
 
 fn point_at(index: u32) -> vec2<f32> {
+    if u.coordinate_layout != 0u {
+        let y = points[u.point_base + index/2u][index%2u];
+        if u.coordinate_layout == 2u {
+            let k = index + u.point_count;
+            return vec2(points[u.point_base + k/2u][k%2u], y);
+        }
+        return vec2(f32(index) * u.sample_step, y);
+    }
     return points[u.point_base + index];
 }
 
@@ -158,8 +166,10 @@ fn join_neighbours(node: u32) -> vec2<u32> {
 // V3=start_left, V4=start_left, V5=start_right.
 @vertex
 fn vs_segment(@builtin(vertex_index) vertex_index: u32) -> @builtin(position) vec4<f32> {
-    let node = vertex_index / 6u;
-    let corner = vertex_index % 6u;
+    return to_ndc(segment_corners(vertex_index / 6u)[vertex_index % 6u]);
+}
+
+fn segment_corners(node: u32) -> array<vec2<f32>, 6> {
     let run = run_at(node);
     let p = screen_point(point_at(node));
 
@@ -209,17 +219,13 @@ fn vs_segment(@builtin(vertex_index) vertex_index: u32) -> @builtin(position) ve
         start_left,
         start_right,
     );
-    return to_ndc(corners[corner]);
+    return corners;
 }
 
 // Join pass:
 // V0=V1=A (outer end of previous segment), V2/V3=join points,
 // V4=V5=C (outer start of next segment).
-@vertex
-fn vs_join(@builtin(vertex_index) vertex_index: u32) -> @builtin(position) vec4<f32> {
-    let node = vertex_index / 6u;
-    let corner = vertex_index % 6u;
-    let run = run_at(node);
+fn join_corners(node: u32) -> array<vec2<f32>, 6> {
     let p = screen_point(point_at(node));
 
     let neighbours = join_neighbours(node);
@@ -266,7 +272,12 @@ fn vs_join(@builtin(vertex_index) vertex_index: u32) -> @builtin(position) vec4<
             corners = array<vec2<f32>, 6>(a, a, p, c, c, c);
         }
     }
-    return to_ndc(corners[corner]);
+    return corners;
+}
+
+@vertex
+fn vs_join(@builtin(vertex_index) vertex_index: u32) -> @builtin(position) vec4<f32> {
+    return to_ndc(join_corners(vertex_index / 6u)[vertex_index % 6u]);
 }
 
 // Round cap pass. End caps use a full disc; the adjacent segment covers the

@@ -97,6 +97,23 @@ pub(crate) fn create_depth_stages(
             config,
         },
     );
+    let triangles = ["vs_segment", "vs_join"].map(|vertex_entry| {
+        create_pipeline(
+            device,
+            &vertex,
+            &fragment,
+            &layout,
+            PipelineSpec {
+                color_format,
+                depth_format,
+                config,
+                sample_count,
+                topology: wgpu::PrimitiveTopology::TriangleList,
+                vertex_entry,
+                label: "PlotQ indexed stroke",
+            },
+        )
+    });
     let disc_cap = create_pipeline(
         device,
         &vertex,
@@ -155,6 +172,7 @@ pub(crate) fn create_depth_stages(
             bind_group_layout: bind_group_layout.clone(),
             segment,
             join,
+            triangles,
             disc_cap,
             disc_join,
         },

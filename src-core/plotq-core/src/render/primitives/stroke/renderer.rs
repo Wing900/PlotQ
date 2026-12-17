@@ -6,17 +6,20 @@ mod diagnostics;
 mod identities;
 #[cfg(feature = "experimental-depth")]
 mod instancing;
+#[cfg(feature = "experimental-join-filter")]
+mod join_filter;
 mod layout;
 mod prepare;
 mod store;
 use super::curve::{CurvePending, CurvePipelines, CurveResources};
 use super::dash::DashPending;
 use super::dash::pipeline::DashPipelines;
-use super::draw_ranges::{round_pass_ranges, vertex_range};
+use super::draw_ranges::round_pass_ranges;
 use super::frame::{
     DrawTarget, FrameAlphaMode, LineEncodeStats, LineFramePlan, LineRendererInstance, PlannedCurve,
     PlannedLine, check_plan_binding,
 };
+use super::indexed::Part;
 #[cfg(feature = "experimental-depth")]
 use super::instanced::InstancedState;
 use super::instanced::LineInstancing;
@@ -56,6 +59,9 @@ struct PendingCompute {
 /// Resident resources are keyed by the model's stable `LineId`. Reusing one ID
 /// for a different line object requires `remove_line` first.
 pub struct LineRenderer {
+    #[cfg(feature = "experimental-join-filter")]
+    join_filter: Option<join_filter::JoinFilter>,
+    indices: Option<wgpu::Buffer>,
     pipelines: LinePipelines,
     dash_pipelines: Option<DashPipelines>,
     curve_pipelines: Option<CurvePipelines>,
@@ -175,6 +181,9 @@ impl LineRenderer {
     ) -> Self {
         Self {
             pipelines,
+            #[cfg(feature = "experimental-join-filter")]
+            join_filter: None,
+            indices: None,
             dash_pipelines: None,
             curve_pipelines: None,
             format,
@@ -528,7 +537,7 @@ impl LineRenderer {
                     .items()
                     .get(index)
                     .ok_or(LineError::InvalidConfiguration { name: "line item" })?;
-                let (line_draws, dash_draws) = self.encode_line(pass, item, stages)?;
+                let (line_draws, dash_draws) = self.encode_line(pass, item, stages, &item.runs)?;
                 result.line_draws = line_draws;
                 result.dash_draws = dash_draws;
                 result.outcome = SlotEncodeOutcome::Encoded;
@@ -546,11 +555,34 @@ impl LineRenderer {
         Ok(result)
     }
 
+    #[cfg(feature = "text")]
+    pub(crate) fn encode_opaque_span(
+        &self,
+        pass: &mut wgpu::RenderPass<'_>,
+        plan: &LineFramePlan,
+        span: std::ops::Range<u32>,
+    ) -> Result<u64, LineError> {
+        let item = plan
+            .items()
+            .first()
+            .ok_or(LineError::InvalidConfiguration {
+                name: "missing retained line",
+            })?;
+        let stages = Stages::Color {
+            line: &self.pipelines,
+            dash: None,
+        };
+        Ok(self
+            .encode_line(pass, item, &stages, std::slice::from_ref(&span))?
+            .0)
+    }
+
     fn encode_line(
         &self,
         pass: &mut wgpu::RenderPass<'_>,
         item: &PlannedLine,
         stages: &Stages<'_>,
+        runs: &[std::ops::Range<u32>],
     ) -> Result<(u64, u64), LineError> {
         #[cfg(feature = "experimental-depth")]
         if item.batch.is_some() {
@@ -589,20 +621,24 @@ impl LineRenderer {
                 pass.set_bind_group(0, arena.bind_group(), &[uniform_offset]);
             }
         }
-        pass.set_pipeline(&line.segment);
-        for run in &item.runs {
-            pass.draw(vertex_range(run.start, run.end)?, 0..1);
-            draws = draws.saturating_add(1);
-        }
+        draws += Part::Segment.draw(
+            pass,
+            runs,
+            &line.segment,
+            &line.triangles[0],
+            self.indices.as_ref(),
+        )?;
         if item.join != LineJoin::Round {
-            pass.set_pipeline(&line.join);
-            for run in &item.runs {
-                pass.draw(vertex_range(run.start, run.end)?, 0..1);
-                draws = draws.saturating_add(1);
-            }
+            draws += Part::Join.draw(
+                pass,
+                runs,
+                &line.join,
+                &line.triangles[1],
+                self.indices.as_ref(),
+            )?;
         }
         if item.cap == LineCap::Round || item.join == LineJoin::Round {
-            let ranges = round_pass_ranges(&item.runs, item.cap, item.join, item.arc_segments)?;
+            let ranges = round_pass_ranges(runs, item.cap, item.join, item.arc_segments)?;
             if item.cap == LineCap::Round && !ranges.caps.is_empty() {
                 pass.set_pipeline(&line.disc_cap);
                 for range in ranges.caps {
@@ -843,6 +879,10 @@ impl LineRenderer {
     /// without that the arena's live count would leak and the range would
     /// never be recycled.
     pub fn clear(&mut self) {
+        #[cfg(feature = "experimental-join-filter")]
+        {
+            self.join_filter = None;
+        }
         let frame_id = self.frame_id;
         let mut arena = self.arena.as_mut();
         self.lines.clear_with(|mut resources| {
@@ -858,6 +898,10 @@ impl LineRenderer {
 
     /// Drop every line and path and start the arena from empty buffers.
     pub fn clear_with_arena_reset(&mut self, device: &wgpu::Device) {
+        #[cfg(feature = "experimental-join-filter")]
+        {
+            self.join_filter = None;
+        }
         self.lines.clear_with(|_| {});
         self.paths.clear();
         self.layout = None;

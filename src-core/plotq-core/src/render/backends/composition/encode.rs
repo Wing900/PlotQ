@@ -5,6 +5,9 @@ use crate::render::primitives::text::resident::OverlayBindings;
 use crate::render::{LineEncodeStats, LineFramePlan, OffscreenRenderer, RenderError};
 
 pub(super) struct GraphicsInput<'a, 'b, 'c> {
+    #[cfg(feature = "experimental-join-filter")]
+    pub filtered: bool,
+    pub retained: Option<&'a super::retained::Retained>,
     pub frame: &'a FigureFrame<'b>,
     pub metadata: &'a PreparedFigure,
     pub plan: &'a LineFramePlan,
@@ -42,6 +45,9 @@ impl OffscreenRenderer {
         input: GraphicsInput<'_, '_, '_>,
     ) -> Result<GraphicsStats, RenderError> {
         let GraphicsInput {
+            #[cfg(feature = "experimental-join-filter")]
+            filtered,
+            retained,
             frame,
             metadata,
             plan,
@@ -69,6 +75,12 @@ impl OffscreenRenderer {
         #[cfg(feature = "gpu-fill")]
         let mut fill_draws = 0;
         let mut render_passes = 0;
+        let cached = retained.and_then(|s| s.layer.as_ref().map(|layer| (s, layer)));
+        let mut stable_draws = 0;
+        if let Some((state, _)) = cached {
+            stable_draws = state.populate(self, encoder, plan)?;
+            render_passes += u64::from(state.build);
+        }
         let encoded = {
             let (view, resolve_target) = match self.multisampled.as_ref() {
                 Some(msaa) => (msaa, Some(&self.resolved_view)),
@@ -230,6 +242,32 @@ impl OffscreenRenderer {
                             rect_index += 1;
                         }
                         FigurePrimitive::Stroke(_) | FigurePrimitive::Path(_) => {
+                            #[cfg(feature = "experimental-join-filter")]
+                            if filtered {
+                                encoded.add(&self.line.draw_filtered(&mut pass, plan)?);
+                                stroke_draw_index += 1;
+                                continue;
+                            }
+                            if stroke_draw_index == 0
+                                && let Some((state, layer)) = cached
+                            {
+                                layer.restore(&mut pass);
+                                let span = state.foreground();
+                                if !span.is_empty() {
+                                    stable_draws +=
+                                        self.line.encode_opaque_span(&mut pass, plan, span)?;
+                                }
+                                encoded.add(&LineEncodeStats {
+                                    slots_total: 1,
+                                    slots_prepared: 1,
+                                    slots_drawn: 1,
+                                    line_draws: stable_draws,
+                                    draws_emitted: stable_draws,
+                                    ..Default::default()
+                                });
+                                stroke_draw_index += 1;
+                                continue;
+                            }
                             let stats = {
                                 #[cfg(feature = "experimental-depth")]
                                 {

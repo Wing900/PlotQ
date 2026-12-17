@@ -212,13 +212,11 @@ impl<'window> SurfaceRenderer<'window> {
         if config.width == 0 || config.height == 0 {
             return Err(RenderError::InvalidSize);
         }
-        let mut descriptor = wgpu::InstanceDescriptor::new_without_display_handle();
-        descriptor.backends = wgpu::Backends::DX12;
-        let instance = wgpu::Instance::new(descriptor);
+        let instance = super::native_instance()?;
         let surface = instance
             .create_surface(target)
             .map_err(|error| RenderError::Surface(error.to_string()))?;
-        let adapter = pollster::block_on(instance.enumerate_adapters(wgpu::Backends::DX12))
+        let adapter = pollster::block_on(instance.enumerate_adapters(super::NATIVE_BACKEND))
             .into_iter()
             .find(|adapter| {
                 adapter.is_surface_supported(&surface)

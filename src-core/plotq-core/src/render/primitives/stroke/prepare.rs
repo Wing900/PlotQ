@@ -152,6 +152,9 @@ pub struct LinePrecision {
 /// upload-ready encoding boundary.
 #[derive(Debug)]
 pub struct PreparedLine {
+    // Only used by the private solid path. Public prepare always returns XY.
+    pub(super) axis: Option<std::sync::Arc<crate::model::SampleAxis>>,
+    pub(super) blocks: Vec<super::visibility::Bounds>,
     data_revision: Revision,
     anchor: [f64; 2],
     points: Vec<[f32; 2]>,
@@ -183,7 +186,7 @@ impl PreparedLine {
 
     /// Return the compact point count.
     pub fn point_count(&self) -> usize {
-        self.points.len()
+        self.runs.last().map_or(0, |r| r.end as usize)
     }
 
     /// Return the largest absolute f64 local component before f32 encoding.
@@ -216,7 +219,7 @@ impl PreparedLine {
                 name: "precision budget",
             });
         }
-        if self.points.is_empty() {
+        if self.point_count() == 0 {
             return Ok(LinePrecision {
                 local_span_px: [0.0, 0.0],
                 anchor_offset_px: [0.0, 0.0],
@@ -305,6 +308,8 @@ pub struct LinePreparer {
     last_view: Option<LineView>,
     prepared: Option<PreparedLine>,
     last_precision: Option<LinePrecision>,
+    // Local edits preserve a conservative extent and defer exact dash length.
+    solid_only: bool,
 }
 
 impl LinePreparer {
@@ -319,7 +324,7 @@ impl LinePreparer {
         let revision = resident?;
         if self.line_id != Some(line.id())
             || old.data_revision() != revision
-            || old.point_count() != line.data().points().len()
+            || old.point_count() != line.data().len()
         {
             return None;
         }
@@ -360,6 +365,17 @@ impl LinePreparer {
         line: &Line2D,
         view: &LineView,
     ) -> Result<PrepareOutcome<'_>, LineError> {
+        self.prepare_draw(line, view, false)
+    }
+
+    /// Only solid draws can skip the exact path length. Public preparation
+    /// and dash draws always rebuild after a solid-only patch.
+    pub(super) fn prepare_draw(
+        &mut self,
+        line: &Line2D,
+        view: &LineView,
+        solid: bool,
+    ) -> Result<PrepareOutcome<'_>, LineError> {
         let identity_changed = self.line_id != Some(line.id());
         if identity_changed {
             self.line_id = Some(line.id());
@@ -368,19 +384,33 @@ impl LinePreparer {
             self.last_view = None;
             self.last_precision = None;
         }
-        let data_changed = self.data_revision != Some(line.revisions().data);
+        let wants_samples = solid && line.data().packed_samples().is_some();
+        let layout_changed = self
+            .prepared
+            .as_ref()
+            .is_some_and(|p| p.axis.is_some() != wants_samples);
+        let data_changed = layout_changed || self.data_revision != Some(line.revisions().data);
         let view_changed = self.last_view != Some(*view);
-        let scanned_points = if data_changed {
-            line.data().points().len()
+        let mut scanned_points = 0;
+        let budget = self.limits.max_error_px;
+        let patch = if solid && data_changed && !view_changed && !layout_changed && !wants_samples {
+            self.resident_patch(line, self.data_revision)
         } else {
-            0
+            None
         };
-        if data_changed {
-            let (prepared, precision) = PreparedLine::build(line, view, self.limits)?;
-            self.data_revision = Some(line.revisions().data);
-            self.last_view = Some(*view);
-            self.last_precision = Some(precision);
-            self.prepared = Some(prepared);
+        let patched = patch.and_then(|range| {
+            let prepared = self.prepared.as_mut()?;
+            let count = range.len();
+            let precision = prepared.patch_solid(line, range, view, budget)?;
+            scanned_points = count;
+            Some(precision)
+        });
+        let precision = if let Some(precision) = patched {
+            self.solid_only = true;
+            precision
+        } else if data_changed || (self.solid_only && !solid) {
+            scanned_points = line.data().len();
+            self.rebuild(line, view, solid)?
         } else {
             let prepared = self
                 .prepared
@@ -388,10 +418,19 @@ impl LinePreparer {
                 .ok_or(LineError::InvalidConfiguration {
                     name: "prepared line cache",
                 })?;
-            let precision = prepared.precision_for(view, self.limits.max_error_px)?;
-            self.last_view = Some(*view);
-            self.last_precision = Some(precision);
-        }
+            match prepared.precision_for(view, budget) {
+                // A former extremum may have moved inward. Recheck the exact
+                // extent before reporting a precision failure on zoom.
+                Err(_) if self.solid_only => {
+                    scanned_points = line.data().len();
+                    self.rebuild(line, view, solid)?
+                }
+                result => result?,
+            }
+        };
+        self.data_revision = Some(line.revisions().data);
+        self.last_view = Some(*view);
+        self.last_precision = Some(precision);
         let prepared = self
             .prepared
             .as_ref()
@@ -405,24 +444,93 @@ impl LinePreparer {
             scanned_points,
         })
     }
+    fn rebuild(
+        &mut self,
+        line: &Line2D,
+        view: &LineView,
+        solid: bool,
+    ) -> Result<LinePrecision, LineError> {
+        // Recycle only obsolete storage. On failure the old revision cannot be reused.
+        let storage = if solid && self.data_revision != Some(line.revisions().data) {
+            self.data_revision = None;
+            self.last_precision = None;
+            self.prepared.take().map(|p| p.points).unwrap_or_default()
+        } else {
+            Vec::new()
+        };
+        let (mut prepared, precision) = if solid {
+            PreparedLine::build::<false>(line, view, self.limits, storage)?
+        } else {
+            PreparedLine::build::<true>(line, view, self.limits, storage)?
+        };
+        if solid && prepared.axis.is_none() {
+            prepared.blocks = super::visibility::Bounds::build(&prepared.points, &prepared.runs);
+        }
+        self.prepared = Some(prepared);
+        self.solid_only = solid;
+        Ok(precision)
+    }
 }
 
 impl PreparedLine {
+    /// The previous view already validated every unchanged point. Validate
+    /// both seams and the interior before committing any bytes to the cache.
+    fn patch_solid(
+        &mut self,
+        line: &Line2D,
+        range: Range<usize>,
+        view: &LineView,
+        budget: f64,
+    ) -> Option<LinePrecision> {
+        let source = &line.data().points()[range.clone()];
+        let mut previous = self.points[range.start - 1];
+        let mut extent = self.max_abs_local;
+        let scale = view.scale();
+        let anchor = self.anchor;
+        let local = |p: &[f64; 2]| [p[0] - anchor[0], p[1] - anchor[1]];
+        for p in source {
+            let delta = local(p);
+            let encoded = delta.map(|v| v as f32);
+            if previous == encoded {
+                return None;
+            }
+            for axis in 0..2 {
+                let error = (f64::from(encoded[axis]) - delta[axis]).abs() * scale[axis].abs();
+                if !error.is_finite() || error > budget {
+                    return None;
+                }
+                extent[axis] = extent[axis].max(delta[axis].abs());
+            }
+            previous = encoded;
+        }
+        if self.points.get(range.end) == Some(&previous) {
+            return None;
+        }
+        let precision = encoding_precision(anchor, extent, view, budget).ok()?;
+        for (dst, p) in self.points[range.clone()].iter_mut().zip(source) {
+            *dst = local(p).map(|v| v as f32);
+        }
+        super::visibility::Bounds::extend(&mut self.blocks, range.start, &self.points[range]);
+        self.max_abs_local = extent;
+        self.data_revision = line.revisions().data;
+        Some(precision)
+    }
+
     /// Build the prepared encoding for one line and view.
     ///
     /// This is the only O(N) scan in the line route. It reads the authoritative
     /// f64 points, encodes `f32(p - anchor)` and records the finite runs.
-    fn build(
+    fn build<const LENGTH: bool>(
         line: &Line2D,
         view: &LineView,
         limits: PrepareLimits,
+        mut points: Vec<[f32; 2]>,
     ) -> Result<(Self, LinePrecision), LineError> {
         let limits = limits.validate()?;
-        let source_points = line.data().points();
-        if source_points.len() > limits.max_points {
+        if line.data().len() > limits.max_points {
             return Err(LineError::LimitExceeded {
                 resource: "input points",
-                required: source_points.len() as u64,
+                required: line.data().len() as u64,
                 limit: limits.max_points as u64,
             });
         }
@@ -433,13 +541,58 @@ impl PreparedLine {
                 budget_px: limits.max_error_px,
             });
         }
-        let mut points = Vec::new();
+        if !LENGTH && let Some((axis, y)) = line.data().packed_samples() {
+            let anchor = [axis.origin, y[0]];
+            let extent = y
+                .iter()
+                .map(|v| (v - anchor[1]).abs().to_bits())
+                .max()
+                .unwrap_or(0);
+            let max_abs_local = [axis.extent, f64::from_bits(extent)];
+            if max_abs_local[1] > f32::MAX as f64 {
+                return Err(LineError::PrecisionBudgetExceeded {
+                    error_px: f64::INFINITY,
+                    budget_px: limits.max_error_px,
+                });
+            }
+            let precision = encoding_precision(anchor, max_abs_local, view, limits.max_error_px)?;
+            return Ok((
+                Self {
+                    axis: Some(axis.clone()),
+                    blocks: Vec::new(),
+                    points: Vec::new(),
+                    data_revision: line.revisions().data,
+                    anchor,
+                    runs: std::iter::once(0..y.len() as u32).collect(),
+                    max_abs_local,
+                    data_total_length: 0.,
+                },
+                precision,
+            ));
+        }
+        let source_points = line.data().points();
+        points.clear();
         points
             .try_reserve(source_points.len())
             .map_err(|_| LineError::AllocationFailed)?;
         let mut runs = Vec::new();
-        let scan = encode_points(line.data(), scale, limits, &mut points, &mut runs)?;
+        // Only speculate for large solid lines. A failed pass rescans the input.
+        const DENSE_MIN_POINTS: usize = 32 * 1024;
+        let scan = if !LENGTH
+            && source_points.len() >= DENSE_MIN_POINTS
+            && let Ok(end) = u32::try_from(source_points.len())
+            && let Some(scan) = dense_run(source_points, scale, limits.max_error_px, &mut points)
+        {
+            runs.try_reserve(1)
+                .map_err(|_| LineError::AllocationFailed)?;
+            runs.push(0..end);
+            scan
+        } else {
+            encode_points::<LENGTH>(line.data(), scale, limits, &mut points, &mut runs)?
+        };
         let prepared = Self {
+            axis: None,
+            blocks: Vec::new(),
             data_revision: line.revisions().data,
             anchor: scan.anchor,
             points,
@@ -459,7 +612,7 @@ pub(crate) struct PointScan {
     pub(crate) anchor: [f64; 2],
     /// Largest absolute f64 local component before f32 encoding.
     pub(crate) max_abs_local: [f64; 2],
-    /// Summed f64 data-space length of all finite runs.
+    /// Summed f64 length when requested for dash or public preparation.
     pub(crate) data_total_length: f64,
 }
 
@@ -474,7 +627,7 @@ pub(crate) struct PointScan {
 /// The anchor is the first finite point of the line, matching the per-line
 /// path exactly. `scale` is display pixels per data unit and is used only for
 /// the error check.
-pub(crate) fn encode_points(
+pub(crate) fn encode_points<const LENGTH: bool>(
     data: &crate::model::LineData,
     scale: [f64; 2],
     limits: PrepareLimits,
@@ -491,7 +644,7 @@ pub(crate) fn encode_points(
         let mut last_encoded: Option<[f32; 2]> = None;
         let mut previous_source: Option<[f64; 2]> = None;
         for point in run {
-            if let Some(previous) = previous_source {
+            if LENGTH && let Some(previous) = previous_source {
                 data_total_length += (point[0] - previous[0]).hypot(point[1] - previous[1]);
             }
             previous_source = Some(*point);
@@ -548,5 +701,78 @@ pub(crate) fn encode_points(
         anchor,
         max_abs_local,
         data_total_length,
+    })
+}
+
+/// Speculatively encode a single finite run. Keep all error reporting and
+/// compaction in the general encoder if any lane fails validation.
+fn dense_run(
+    source: &[[f64; 2]],
+    scale: [f64; 2],
+    budget: f64,
+    points: &mut Vec<[f32; 2]>,
+) -> Option<PointScan> {
+    let anchor = source[0];
+    points.resize(source.len(), [0.; 2]);
+    let encode = |src: &[[f64; 2]], dst: &mut [[f32; 2]]| {
+        let mut max = [0u64; 2];
+        let mut invalid = false;
+        let mut previous = [f32::INFINITY; 2];
+        for (p, out) in src.iter().zip(dst) {
+            for axis in 0..2 {
+                let value = p[axis] - anchor[axis];
+                let encoded = value as f32;
+                out[axis] = encoded;
+                max[axis] = max[axis].max(value.abs().to_bits());
+                let error = (f64::from(encoded) - value).abs() * scale[axis].abs();
+                invalid |= !error.is_finite() | (error > budget);
+            }
+            invalid |= previous == *out;
+            previous = *out;
+        }
+        (!invalid).then_some(max)
+    };
+    let workers = if source.len() >= 131072 {
+        std::thread::available_parallelism().map_or(1, |n| n.get().min(4))
+    } else {
+        1
+    };
+    let chunk = source.len().div_ceil(workers);
+    let result = if workers == 1 {
+        encode(source, points)
+    } else {
+        std::thread::scope(|scope| {
+            let mut pieces = source.chunks(chunk).zip(points.chunks_mut(chunk));
+            let (src, out) = pieces.next()?;
+            let mut jobs = Vec::new();
+            for (input, output) in pieces {
+                jobs.push(
+                    std::thread::Builder::new()
+                        .spawn_scoped(scope, move || encode(input, output))
+                        .ok()?,
+                );
+            }
+            let mut max = encode(src, out)?;
+            for job in jobs {
+                let other = job.join().ok()??;
+                for axis in 0..2 {
+                    max[axis] = max[axis].max(other[axis]);
+                }
+            }
+            Some(max)
+        })
+    };
+    let Some(max) = result.filter(|_| {
+        (chunk..points.len())
+            .step_by(chunk)
+            .all(|i| points[i - 1] != points[i])
+    }) else {
+        points.clear();
+        return None;
+    };
+    Some(PointScan {
+        anchor,
+        max_abs_local: max.map(f64::from_bits),
+        data_total_length: 0.,
     })
 }

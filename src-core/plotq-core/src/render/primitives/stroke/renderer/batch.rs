@@ -102,7 +102,7 @@ pub(super) fn prepare_one(
         return Ok(None);
     }
     let appearance = request.appearance;
-    if appearance.cap != LineCap::Butt || line.data().points().len() != 2 {
+    if appearance.cap != LineCap::Butt || line.data().len() != 2 {
         return Ok(None);
     }
     let width_px = request.view.width_px(style.width_points)?;
@@ -116,7 +116,7 @@ pub(super) fn prepare_one(
     let view = &request.view;
     let scale = view.scale();
     let limits = resources.prepare_limits();
-    let source_count = line.data().points().len();
+    let source_count = line.data().len();
     if source_count > limits.max_points {
         return Err(LineError::LimitExceeded {
             resource: "input points",
@@ -133,7 +133,7 @@ pub(super) fn prepare_one(
         None => {
             scratch.points.clear();
             scratch.runs.clear();
-            let scan = encode_points(
+            let scan = encode_points::<false>(
                 line.data(),
                 scale,
                 limits,

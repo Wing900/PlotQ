@@ -43,9 +43,9 @@ pub struct LineDrawStats {
     pub line_count: u32,
     /// Compact point count across drawn lines.
     pub point_count: u32,
-    /// Vertices submitted by segment strips.
+    /// Segment vertices or index entries submitted.
     pub segment_vertex_count: u64,
-    /// Vertices submitted by join strips. Zero when Round joins replace the strip.
+    /// Join vertices or index entries submitted. Zero for Round joins.
     pub join_vertex_count: u64,
     /// Vertices submitted by the Round cap/join disc pass.
     pub disc_vertex_count: u64,
@@ -150,6 +150,9 @@ pub enum LineSlotKind {
 /// reported regardless of any later clip decision.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
 pub struct LineComputeStats {
+    /// GPU stroke triangle selection passes encoded before the solid draw.
+    #[cfg(feature = "experimental-join-filter")]
+    pub join_filter_calls: u32,
     /// Prepared curves handed to the compute encoder, including fully cached
     /// curves whose encoder may issue no pass.
     pub curve_compute_calls: u32,
@@ -183,13 +186,13 @@ pub struct LineEncodeStats {
     pub slots_skipped_empty_clip: u64,
     /// `set_scissor_rect` calls, including full-target restores.
     pub scissor_sets: u64,
-    /// Non-indexed `draw` calls for solid line strips and discs.
+    /// Indexed and non-indexed draws for solid lines and discs.
     pub line_draws: u64,
     /// `draw_indirect` calls for curve paths.
     pub curve_draws: u64,
     /// `draw_indirect` calls for dash lines.
     pub dash_draws: u64,
-    /// `curve_draws + dash_draws`.
+    /// Curve and dash indirect calls plus selected segment and join draws.
     pub indirect_draws: u64,
     /// `line_draws + curve_draws + dash_draws`.
     pub draws_emitted: u64,
@@ -257,7 +260,7 @@ pub(crate) struct SlotEncode {
     pub(crate) outcome: SlotEncodeOutcome,
     /// Whether one `set_scissor_rect` call was encoded.
     pub(crate) scissor_set: bool,
-    /// Non-indexed solid line draws.
+    /// Indexed and non-indexed solid line draws.
     pub(crate) line_draws: u64,
     /// Curve indirect draws.
     pub(crate) curve_draws: u64,

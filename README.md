@@ -14,6 +14,12 @@
 
 PlotQ 是一个原生 Rust GPU 绘图库。用十种二维和三维原语搭出场景，保留图形句柄，按需更新数据、样式和相机。可以在窗口里拖动图形，也可以在后台逐帧渲染。原生程序无需浏览器或 Python。
 
+等间距曲线可以用 `add_sampled_line` 创建，逐帧调用 `swap_line_y` 交换 Y 数组。普通 XY 可用 `swap_line` 取回旧缓冲区。见[数据交换与精度边界](docs/plotq-api.md#交换折线数据)。
+
+可选的 [实验性折线筛选](docs/plotq-api.md#实验性拐角筛选) 默认关闭。目前只在 Apple M3 上对符合条件的 Metal 离屏长折线启用。它筛选拐角和部分线身。对等间距 X 的密集往返折线，还可用双投影估计局部采样覆盖并去重。最终覆盖由硬件 4× MSAA 计算。
+
+更新长曲线的一小段时，可用 `set_line_range`。固定视图下，符合条件的首条实线可自动复用未变部分的采样，见[适用范围和显存成本](docs/plotq-api.md#自动复用长实线的采样结果)。
+
 ## 从一个圆到两支双曲线
 
 让平面缓缓穿过双圆锥。左边是空间里的交线，右边是把切面铺平后看到的形状。跟着红点看，两幅图展示的是同一个交点。
@@ -28,7 +34,9 @@ PlotQ 是一个原生 Rust GPU 绘图库。用十种二维和三维原语搭出�
 
 ## 快速开始
 
-当前为开发预览版，已在 Windows x64 和 DX12 上验证。安装 Rust 1.99.1 和 MSVC 构建工具后，在仓库根目录运行即可看到一个沿着 8 字曲线运动的点。
+当前为开发预览版。Windows x64 使用已验证的 DX12 路径。macOS 默认使用 Metal，Linux 默认使用 Vulkan。两者的窗口交互仍待实机验收。详见 [GPU 平台与窗口](docs/plotq-api.md#gpu-平台与窗口)。
+
+在 Windows 上安装 Rust 1.99.1 和 MSVC 构建工具后，在仓库根目录运行即可看到一个沿着 8 字曲线运动的点。
 
 ```powershell
 cargo run --locked --release --manifest-path playground/Cargo.toml --example figure_eight

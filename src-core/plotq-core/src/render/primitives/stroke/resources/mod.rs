@@ -204,25 +204,12 @@ pub(crate) struct LineResources {
     uniform_key: Option<UniformKey>,
     resident_data_revision: Option<Revision>,
     buffer_epoch: u64,
-    /// Reused point byte buffer for the geometry pass.
-    ///
-    /// A line re-encodes its points on every data change, and the encoding is
-    /// the same size every frame a two-point line moves. Keeping the buffer on
-    /// the resource turns that per-frame allocation into a per-frame copy.
+    /// Little-endian packing for independent storage and big-endian hosts.
     point_scratch: Vec<u8>,
-    /// Reused buffer for the deferred run-id payload.
-    ///
-    /// The legacy write copies the prepared runs into a payload that outlives
-    /// the geometry pass. Keeping the buffer on the resource turns that copy
-    /// into a refill, so a frame that keeps the write allocates nothing.
-    run_id_scratch: Vec<Range<u32>>,
-    /// Whether the run-id bytes this line recorded reached the GPU.
-    ///
-    /// Kept apart from `resident_data_revision` because the point payload and
-    /// the run-id payload travel in separate writes. A frame that drops only
-    /// the run-id write must force exactly that write back, not the points.
-    #[cfg(feature = "experimental-depth")]
-    resident_run_ids: bool,
+    /// Complete compact runs whose IDs were scheduled for this arena lease.
+    /// Empty while a deferred write is pending or has been discarded.
+    resident_runs: Vec<Range<u32>>,
+    resident_axis: Option<std::sync::Arc<crate::model::SampleAxis>>,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -252,9 +239,8 @@ impl LineResources {
             resident_data_revision: None,
             buffer_epoch: 0,
             point_scratch: Vec::new(),
-            run_id_scratch: Vec::new(),
-            #[cfg(feature = "experimental-depth")]
-            resident_run_ids: false,
+            resident_runs: Vec::new(),
+            resident_axis: None,
         }
     }
 
@@ -276,9 +262,8 @@ impl LineResources {
             resident_data_revision: None,
             buffer_epoch: 0,
             point_scratch: Vec::new(),
-            run_id_scratch: Vec::new(),
-            #[cfg(feature = "experimental-depth")]
-            resident_run_ids: false,
+            resident_runs: Vec::new(),
+            resident_axis: None,
         }
     }
 
@@ -308,6 +293,7 @@ impl LineResources {
             arena.release(frame_id, lease);
         }
         self.arena_upload_generation = None;
+        self.resident_axis = None;
     }
 
     /// A shadow-mode change may discard an unflushed CPU payload. Require a
@@ -315,6 +301,7 @@ impl LineResources {
     pub(crate) fn invalidate_point_residency(&mut self) {
         self.resident_data_revision = None;
         self.arena_upload_generation = None;
+        self.resident_axis = None;
     }
 
     /// Forget that this line's per-artist uniform and run ids reached the GPU.

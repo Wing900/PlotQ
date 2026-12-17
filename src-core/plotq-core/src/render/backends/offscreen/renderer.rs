@@ -25,6 +25,8 @@ use crate::render::primitives::text::{TextRenderStats, TextResources};
 pub struct OffscreenRenderer {
     pub(crate) runtime_id: std::sync::Arc<()>,
     #[cfg(feature = "text")]
+    pub(crate) retained: Option<crate::render::backends::composition::retained::Retained>,
+    #[cfg(feature = "text")]
     pub(crate) backdrop: Option<crate::render::backends::composition::backdrop::Backdrop>,
     #[cfg(all(feature = "experimental-depth", feature = "text"))]
     pub(crate) instance: wgpu::Instance,
@@ -174,6 +176,10 @@ impl OffscreenRenderer {
 
     /// Drop every resident line and start the arena from empty buffers.
     pub fn clear_line_resources_with_arena_reset(&mut self) {
+        #[cfg(feature = "text")]
+        {
+            self.retained = None;
+        }
         self.line.clear_with_arena_reset(&self.device);
     }
 }

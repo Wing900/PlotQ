@@ -498,7 +498,7 @@ impl Scene {
                     preview,
                     local,
                 } => {
-                    if model.data().points().is_empty() {
+                    if model.data().is_empty() {
                         continue;
                     }
                     let slot = strokes.len() as u32;
@@ -692,12 +692,12 @@ pub(crate) fn marker_color(color: Color) -> MarkerColor {
 }
 pub(crate) fn make_line(
     index: usize,
-    points: &[[f64; 2]],
+    data: LineData,
     style: LineStyle,
 ) -> Result<Line2D, AppError> {
     Line2D::new(
         gx::model::LineId::new(index as u64 + 1),
-        LineData::from_points(points.to_vec()),
+        data,
         model_style(style),
     )
     .map_err(AppError::backend)

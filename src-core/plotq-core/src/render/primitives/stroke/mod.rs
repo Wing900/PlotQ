@@ -19,6 +19,7 @@ mod depth;
 mod draw_ranges;
 mod error;
 mod frame;
+mod indexed;
 mod instanced;
 mod pipeline;
 mod prepare;
@@ -28,6 +29,7 @@ mod renderer;
 pub(crate) mod resources;
 mod round_geometry;
 mod types;
+mod visibility;
 
 pub use curve::CurveStatus;
 pub use curve::{

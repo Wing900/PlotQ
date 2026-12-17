@@ -26,29 +26,35 @@ impl LineResources {
             self.resident_data_revision = None;
             self.uniform_key = None;
             self.arena_upload_generation = None;
-            #[cfg(feature = "experimental-depth")]
-            {
-                self.resident_run_ids = false;
-            }
+            self.resident_runs.clear();
         }
         let resident_revision = self.resident_data_revision;
         let patch = self.preparer.resident_patch(line, resident_revision);
         #[cfg(feature = "experimental-depth")]
         let scan_at = std::time::Instant::now();
-        let outcome = self.preparer.prepare(line, view)?;
+        // The merged CPU shadow and independent/dash routes consume ordinary XY.
+        let solid = wants_arena
+            && !(line.data().packed_samples().is_some()
+                && arena.as_ref().is_some_and(|a| a.merge_points()));
+        let outcome = self.preparer.prepare_draw(line, view, solid)?;
         #[cfg(feature = "experimental-depth")]
         let scan_time = scan_at.elapsed();
         let prepared = outcome.prepared;
         let half_width = width_px * 0.5;
         let arc_segments = arc_segments_for_half_width(f64::from(half_width))?;
-        let plan = LineResourcePlan::from_prepared_with(prepared, appearance, arc_segments)?;
-        let mut plan = plan;
+        let visible = if wants_arena {
+            prepared.visible_span(view, [target.width, target.height], half_width, appearance)
+        } else {
+            None
+        };
+        let mut plan =
+            LineResourcePlan::for_span(prepared, appearance, arc_segments, visible.as_ref())?;
         let data_changed =
             outcome.data_changed || resident_revision != Some(prepared.data_revision());
         let scanned_points = outcome.scanned_points;
         let point_count = prepared.point_count();
         let anchor = prepared.anchor();
-        let data_total_length = prepared.data_total_length();
+        let dash_input = input.dash.map(|dash| (dash, prepared.data_total_length()));
         let anchor_offset = view.anchor_offset(anchor);
         let scale = view.scale();
         let data_revision = prepared.data_revision();
@@ -68,37 +74,32 @@ impl LineResources {
             _ => false,
         };
         let needs_upload = data_changed || arena_stale;
-        // Run ids are packed by the legacy pass, which is the only consumer of
-        // those bytes and which the frame skips for slots an instanced batch
-        // draws. Packing them here would charge every line for a payload that
-        // most frames discard. The independent path has no batch and always
-        // writes them, so it packs now, while the prepared borrow is live.
-        // The point bytes are encoded into the line's own scratch buffer, so a
-        // frame that re-encodes the same point count allocates nothing. The
-        // payload is only borrowed between here and the write below, which is
-        // why the scratch can live on the resource.
-        // The point bytes are encoded into the line's own scratch buffer, so a
-        // frame that re-encodes the same point count allocates nothing. The
-        // scratch is borrowed only at the write below, after every mutable
-        // resource update, so the borrow cannot overlap them.
         let packs_points = needs_upload && point_count > 0;
         // Keep the full precision and topology checks. Only reuse an unchanged
         // lease with a one-to-one mapping on both sides of a single edit.
         let patch = patch.filter(|_| {
             wants_arena
+                && self.resident_axis.is_none()
+                && prepared.axis.is_none()
                 && !arena_stale
-                && point_count == line.data().points().len()
+                && point_count == line.data().len()
                 && self
                     .arena_lease
                     .is_some_and(|lease| lease.point_capacity >= point_count as u64)
         });
         let upload_range = patch.clone().unwrap_or(0..point_count);
-        if packs_points {
+        // Arena writes can borrow the encoded f32 pairs until staging.
+        let point_bytes: &[u8] = if !packs_points || prepared.axis.is_some() {
+            &[]
+        } else if wants_arena && cfg!(target_endian = "little") {
+            bytemuck::cast_slice(&prepared.points()[upload_range.clone()])
+        } else {
             pack_points_into(
                 &prepared.points()[upload_range.clone()],
                 &mut self.point_scratch,
             )?;
-        }
+            &self.point_scratch
+        };
         // The run ranges are copied into the caller's scratch once, here, while
         // the prepared borrow is live. The copy is `runs`, not `points`: a
         // two-point line carries one range, and the run-id payload is expanded
@@ -110,7 +111,6 @@ impl LineResources {
         } else {
             None
         };
-        // The prepared borrow ends here; mutable resource updates follow.
         #[cfg(feature = "experimental-depth")]
         let instanced_candidate = self.use_arena
             && qualifies(
@@ -156,7 +156,7 @@ impl LineResources {
         let mut arena_uniform_span: Option<UniformSpan> = None;
         let mut legacy = None;
 
-        if self.use_arena && input.dash.is_none() {
+        if wants_arena {
             let arena = arena.ok_or(LineError::InvalidConfiguration { name: "line arena" })?;
             // The arena owns the storage; drop any independent buffers left
             // over from a previous frame.
@@ -166,11 +166,13 @@ impl LineResources {
                 Some(lease) if lease.point_capacity >= need => lease,
                 Some(lease) => {
                     arena.release(frame_id, lease);
+                    self.resident_runs.clear();
                     let lease = arena.acquire(need)?;
                     self.arena_lease = Some(lease);
                     lease
                 }
                 None => {
+                    self.resident_runs.clear();
                     let lease = arena.acquire(need)?;
                     self.arena_lease = Some(lease);
                     lease
@@ -179,13 +181,53 @@ impl LineResources {
             // A growth replaces the buffers without copying, so the generation
             // changes and every line must re-upload into the new buffers.
             let arena_generation = arena.generation();
-            let reupload = data_changed || self.arena_upload_generation != Some(arena_generation);
+            // IDs depend on every compact run boundary, even outside the visible span.
+            let generation_changed = self.arena_upload_generation != Some(arena_generation);
+            let run_ids_stale = generation_changed || self.resident_runs != *runs;
+            let reupload = data_changed || generation_changed;
             if reupload {
                 // The arena owns the merged upload for this frame. The line
                 // only records its payload in the shadow, so the frame can
                 // combine it with its neighbours into one copy.
                 let offset = lease.point_offset + upload_range.start as u64;
-                if arena.merge_points() {
+                if let Some(axis) = &prepared.axis {
+                    let (_, y) =
+                        line.data()
+                            .packed_samples()
+                            .ok_or(LineError::InvalidConfiguration {
+                                name: "sample axis",
+                            })?;
+                    let base = lease.point_offset * POINT_STRIDE_BYTES;
+                    let len = std::mem::size_of::<f32>() * y.len();
+                    uploads.generate_points(queue, arena.points(), base, len, |dst| {
+                        if let Ok(values) = bytemuck::try_cast_slice_mut::<u8, f32>(dst) {
+                            for (value, p) in values.iter_mut().zip(y) {
+                                *value = (p - anchor[1]) as f32;
+                            }
+                        } else {
+                            for (value, p) in dst.chunks_exact_mut(4).zip(y) {
+                                value.copy_from_slice(&((p - anchor[1]) as f32).to_le_bytes());
+                            }
+                        }
+                    });
+                    point_upload_bytes = len as u64;
+                    if let Some(x) = &axis.cached
+                        && (generation_changed
+                            || !self
+                                .resident_axis
+                                .as_ref()
+                                .is_some_and(|old| std::sync::Arc::ptr_eq(old, axis)))
+                    {
+                        uploads.write_sourced(
+                            queue,
+                            arena.points(),
+                            base + len as u64,
+                            bytemuck::cast_slice(x),
+                            UploadSource::ArenaPoints,
+                        );
+                        point_upload_bytes += len as u64;
+                    }
+                } else if arena.merge_points() {
                     // The shadow marks unused lease tails as padding. Bound an
                     // edit to its own span to preserve the resident suffix.
                     let span = if patch.is_some() {
@@ -197,28 +239,21 @@ impl LineResources {
                     } else {
                         lease
                     };
-                    arena.shadow_write(span, &self.point_scratch)?;
+                    arena.shadow_write(span, point_bytes)?;
                 } else {
                     uploads.write_sourced(
                         queue,
                         arena.points(),
                         offset * POINT_STRIDE_BYTES,
-                        &self.point_scratch,
+                        point_bytes,
                         UploadSource::ArenaPoints,
                     );
                 }
-                point_upload_bytes = self.point_scratch.len() as u64;
+                point_upload_bytes += point_bytes.len() as u64;
+                self.resident_axis = prepared.axis.clone();
                 self.resident_data_revision = Some(data_revision);
                 self.arena_upload_generation = Some(arena_generation);
             }
-            // Run ids travel in their own write, so they follow their own
-            // residency. A frame that skipped the write because an instanced
-            // batch replaced it cleared `resident_run_ids`, which forces the
-            // write back here before any per-artist encoder can read the slot.
-            #[cfg(feature = "experimental-depth")]
-            let run_ids_stale = (reupload && patch.is_none()) || !self.resident_run_ids;
-            #[cfg(not(feature = "experimental-depth"))]
-            let run_ids_stale = reupload && patch.is_none();
             point_base =
                 u32::try_from(lease.point_offset).map_err(|_| LineError::LimitExceeded {
                     resource: "arena point base",
@@ -269,7 +304,7 @@ impl LineResources {
                 lease,
                 run_ids: run_ids_stale.then(|| {
                     RunIdPayload::fill(
-                        &mut self.run_id_scratch,
+                        &mut self.resident_runs,
                         runs,
                         u32::try_from(point_count).unwrap_or(u32::MAX),
                     )
@@ -278,6 +313,7 @@ impl LineResources {
                 key,
             });
         } else {
+            self.resident_axis = None;
             // Independent path: one point buffer, one run-id buffer and one
             // uniform buffer per line.
             if self.arena_lease.is_some() {
@@ -289,10 +325,7 @@ impl LineResources {
                     self.arena_lease = None;
                 }
                 self.arena_upload_generation = None;
-                #[cfg(feature = "experimental-depth")]
-                {
-                    self.resident_run_ids = false;
-                }
+                self.resident_runs.clear();
             }
             if self.buffers.is_none()
                 || self.buffers.as_ref().is_some_and(|buffers| {
@@ -363,7 +396,7 @@ impl LineResources {
             }
         }
 
-        let dash_update = if let Some(dash) = input.dash {
+        let dash_update = if let Some((dash, data_total_length)) = dash_input {
             let layouts = input
                 .dash_layouts
                 .cloned()
@@ -443,6 +476,13 @@ impl LineResources {
             ],
         });
 
+        // Delay trimming until the complete run-id payload has been staged.
+        if let Some(span) = visible {
+            runs.clear();
+            if !span.is_empty() {
+                runs.push(span);
+            }
+        }
         Ok(PendingLineUpdate {
             update: LineUpdate {
                 runs: std::mem::take(runs),

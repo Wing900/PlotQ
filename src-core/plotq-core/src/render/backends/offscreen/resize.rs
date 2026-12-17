@@ -49,6 +49,7 @@ impl OffscreenRenderer {
         self.multisampled = msaa;
         #[cfg(feature = "text")]
         {
+            self.retained = None;
             self.backdrop = None;
         }
         self.width = width;

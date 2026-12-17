@@ -9,3 +9,4 @@
 | 逐帧渲染并导出 MP4 | [视频输出](plotq-video.md) |
 | 复现首页作品 | [圆锥曲线](plotq-video.md#圆锥曲线示例) · [PlotQ 字标](plotq-video.md#生成首页头图) |
 | 了解模块边界 | [Rust 内核导航](../src-core/README.md) · [API 设计](plotq-api-spec-v0.1.md) |
+| 了解折线优化的实施顺序 | [性能研究计划](plotq-performance-plan.md) |

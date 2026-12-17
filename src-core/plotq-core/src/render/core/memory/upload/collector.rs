@@ -141,6 +141,40 @@ impl FrameUploads {
             self.arena.resize(start, 0);
         }
         self.arena.extend_from_slice(bytes);
+        self.finish_span(target, offset, start, source, recover);
+    }
+
+    /// Fill the transaction's owned span in place, retaining recovery and trace semantics.
+    pub(crate) fn generate_points(
+        &mut self,
+        queue: &wgpu::Queue,
+        target: &wgpu::Buffer,
+        offset: u64,
+        len: usize,
+        fill: impl FnOnce(&mut [u8]),
+    ) {
+        debug_assert!(offset.is_multiple_of(COPY_ALIGN) && (len as u64).is_multiple_of(COPY_ALIGN));
+        if !self.transaction.is_open() {
+            let mut bytes = vec![0; len];
+            fill(&mut bytes);
+            queue.write_buffer(target, offset, &bytes);
+            return;
+        }
+        let start = align_up(self.arena.len() as u64) as usize;
+        self.arena.resize(start + len, 0);
+        fill(&mut self.arena[start..]);
+        self.finish_span(target, offset, start, UploadSource::ArenaPoints, true);
+    }
+
+    fn finish_span(
+        &mut self,
+        target: &wgpu::Buffer,
+        offset: u64,
+        start: usize,
+        source: UploadSource,
+        recover: bool,
+    ) {
+        let bytes = &self.arena[start..];
         let payload = self.is_tracing().then(|| bytes.to_vec());
         let span = Span {
             target: Some(target.clone()),

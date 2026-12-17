@@ -117,6 +117,21 @@ impl FrameCtx<'_> {
         validate_points(&points)?;
         self.replace_line(id, points)
     }
+    /// Swap a complete finite XY vector with an ordinary line, returning the old storage in place.
+    pub fn swap_line(&mut self, id: LineId, points: &mut Vec<[f64; 2]>) -> Result<(), AppError> {
+        validate_points(points)?;
+        let Kind::Line { model, .. } = &mut self.scene.node_mut(id.0)?.kind else {
+            return Err(wrong_kind());
+        };
+        model.exchange_points(points).map_err(AppError::input)
+    }
+    /// Swap same-length finite Y values on a sampled line. X stays resident.
+    pub fn swap_line_y(&mut self, id: LineId, y: &mut Vec<f64>) -> Result<(), AppError> {
+        let Kind::Line { model, .. } = &mut self.scene.node_mut(id.0)?.kind else {
+            return Err(wrong_kind());
+        };
+        model.exchange_y(y).map_err(AppError::input)
+    }
     fn replace_line(&mut self, id: LineId, points: Vec<[f64; 2]>) -> Result<(), AppError> {
         let Kind::Line { model, .. } = &mut self.scene.node_mut(id.0)?.kind else {
             return Err(wrong_kind());

@@ -175,7 +175,8 @@ impl fmt::Display for RenderError {
             }
             Self::NoHardwareAdapter => write!(
                 f,
-                "no hardware DX12 integrated/discrete adapter found; software adapters rejected"
+                "no integrated or discrete GPU found for {:?}; software adapters rejected",
+                backends::NATIVE_BACKEND
             ),
             Self::DeviceRequest(message) => write!(f, "device request failed: {message}"),
             Self::UnsupportedAntialiasing {
@@ -273,7 +274,7 @@ impl From<primitives::text::TextRenderError> for RenderError {
 pub struct RendererInfo {
     /// Adapter name reported by wgpu.
     pub adapter: String,
-    /// Backend name (for this task, `Dx12`).
+    /// Backend name, e.g. `Metal` or `Dx12`.
     pub backend: String,
     /// Device type; software adapters are rejected before this point.
     pub device_type: String,
