@@ -1,102 +1,140 @@
 <p align="center">
-  <a href="playground/examples/brand.rs"><img src="docs/assets/plotq.png" width="100%" alt="PlotQ · Fast. Interactive. Beautiful. Layered Bézier curves form a cat with a tail that turns it into the letter Q."></a>
+  <a href="playground/examples/brand.rs"><img src="docs/assets/plotq.png" width="100%" alt="PlotQ · Fast. Interactive. Beautiful. Colorful Bézier curves trace a cat whose tail forms the letter Q."></a>
+</p>
+
+<p align="center"><a href="README.md">简体中文</a>　·　<strong>English</strong></p>
+
+<h1 align="center">Build interactive experiments and animate math in Rust</h1>
+
+<p align="center">
+  PlotQ is a native GPU drawing engine. Use the same 2D and 3D primitives to explore a scene in a window or render it frame by frame for video.
 </p>
 
 <p align="center">
-  <a href="README.md">简体中文</a>　·　<strong>English</strong>
+  <a href="#quick-start"><strong>Quick start</strong></a>　 /　 <a href="playground/README.md">Examples</a>　 /　 <a href="docs/plotq-api.md">Rust API (中文)</a>　 /　 <a href="#export-video">Video export</a>　 /　 <a href="docs/README.md">Docs (中文)</a>
 </p>
 
-<h1 align="center">Draw math in a native Rust window</h1>
+---
+
+### One plane, four curves
 
 <p align="center">
-  <a href="#quick-start">Quick start</a>　·　<a href="docs/plotq-api.md">Rust API (中文)</a>　·　<a href="playground/README.md">Examples</a>　·　<a href="#export">Video export</a>
+  <a href="playground/examples/conics/main.rs"><img src="docs/assets/conics.gif" width="100%" alt="A plane tilts through a double cone. The left view shows the intersection in space. The right view shows a circle, an ellipse, a parabola and a hyperbola."></a>
 </p>
 
-PlotQ is a GPU drawing library for Rust. Build a scene from ten 2D and 3D primitives, keep the handles, then update the data, styles, or camera as things move. Explore the scene in a native window or render it offscreen, frame by frame. Native apps run without a browser or Python.
-
-For uniformly sampled curves, create a line with `add_sampled_line` and exchange Y buffers with `swap_line_y`. Use `swap_line` to reuse ordinary XY buffers. See [buffer exchange and precision](docs/plotq-api.md#交换折线数据) (中文).
-
-The optional [experimental stroke filter](docs/plotq-api.md#实验性拐角筛选) is disabled by default. It currently targets eligible long polylines in offscreen Metal rendering on Apple M3. It filters joins and selected segment blocks. Densely retraced lines with evenly spaced X values can also use two projections to identify and skip locally redundant segments. Hardware 4× MSAA determines final coverage.
-
-Use `set_line_range` for local edits. With a fixed view, PlotQ can reuse samples from an eligible long solid line drawn first. See [conditions and memory cost](docs/plotq-api.md#自动复用长实线的采样结果) (中文).
-
-## From a circle to a hyperbola
-
-Tilt a plane through a double cone. On the left, the red curve traces the intersection in space. On the right, you see the same curve face-on. Follow the red dot to see how the two views correspond.
+Follow the red dot. On the left it traces the intersection of a plane and a double cone. On the right you see the same point looking straight at the plane. Tilt the plane and the circle becomes an ellipse, then a parabola, then the two branches of a hyperbola.
 
 <p align="center">
-  <a href="playground/examples/conics/main.rs"><img src="docs/assets/conics.gif" width="100%" alt="As the plane tilts, the cross section changes from a circle to an ellipse, a parabola, and finally a hyperbola."></a>
-</p>
-
-<p align="center">
-  <a href="playground/examples/conics/main.rs">Section equations</a>　·　<a href="playground/examples/conics/solid.rs">Transparent meshes</a>　·　<a href="docs/assets/conics.png">Still image</a>
+  <a href="playground/examples/conics/main.rs">Section equations</a>　·　<a href="playground/examples/conics/solid.rs">Transparent meshes</a>　·　<a href="docs/assets/conics.png">Still image</a>　·　<a href="#export-video">Render the MP4</a>
 </p>
 
 ## Quick start
 
-This developer preview has been verified on Windows x64 with DirectX 12. Windows and offscreen canvases use Metal on macOS and Vulkan on Linux. Window interaction on both platforms still awaits hardware verification.
+The repository pins Rust 1.99.1. Install the build tools for your platform and a compatible GPU driver. Windows requires the MSVC build tools. From the repository root, run the following command.
 
-On Windows, install Rust 1.99.1 and the MSVC build tools, then run this command from the repository root to open a window with a dot tracing a figure eight.
-
-```powershell
+```sh
 cargo run --locked --release --manifest-path playground/Cargo.toml --example figure_eight
 ```
 
-The [complete example](playground/examples/figure_eight.rs) creates the path once. The path and the dot share one function, so each frame only needs to update the dot’s position.
+A red dot follows a blue figure eight. **Create the path once, then move just the dot each frame.** Try changing `2.0` to `3.0` in `curve`. Both the path and the dot follow the new equation.
 
 ```rust
+use plotq::*;
+use std::f64::consts::TAU;
+
 fn curve(t: f64) -> [f64; 2] {
     [t.cos(), 0.55 * (2.0 * t).sin()]
+}
+
+fn main() -> Result<(), AppError> {
+    App::new("PlotQ", 800, 500).view_world([0., 0.], 1.6).run(
+        |ctx| {
+            let path: Vec<_> = (0..=360).map(|i| curve(TAU * i as f64 / 360.)).collect();
+            ctx.add_line(path, LineStyle::new().width(3.).color(Color::BLUE))?;
+            let dot =
+                ctx.add_scatter([curve(0.)], ScatterStyle::new().size(16.).color(Color::RED))?;
+            Ok((dot, 0_f64))
+        },
+        |(dot, time), ctx| {
+            *time += f64::from(ctx.dt());
+            ctx.set_scatter(*dot, &[curve(*time)])
+        },
+    )
 }
 ```
 
 <details>
-<summary>Use PlotQ in your own Rust project</summary>
+<summary><strong>Use PlotQ in your own Rust project</strong></summary>
 
-If your project sits next to the PlotQ checkout, add a path dependency to your project’s `Cargo.toml`.
+If your project sits next to the PlotQ checkout, add a local dependency to your project's `Cargo.toml`.
 
 ```toml
 [dependencies]
 plotq = { path = "../PlotQ/src-core/plotq" }
 ```
 
-Copy the [example](playground/examples/figure_eight.rs) into `src/main.rs`. Windows and offscreen canvases share the same drawing API. Enable the optional `video` feature to write MP4 files.
+Copy the code above into `src/main.rs` and run `cargo run --release`. The compiled window application runs without a Rust toolchain, Python or a browser.
 
 </details>
 
 ## Pick an example to change
 
-| Example | Try this | Source |
-| --- | --- | --- |
-| Pendulum | Change the starting angle and watch the bob swing | [pendulum.rs](playground/examples/pendulum.rs) |
-| Projectile | Explore how launch speed changes the trajectory | [projectile.rs](playground/examples/projectile.rs) |
-| Conic sections | Tilt the plane and export a silent MP4 | [conics](playground/examples/conics/main.rs) |
-| PlotQ banner | Change the number and colors of the cat’s contours | [brand.rs](playground/examples/brand.rs) |
+Replace `figure_eight` at the end of the command with any example name below.
 
-<a id="export"></a>
+| Window example | Try this |
+| --- | --- |
+| [`pendulum`](playground/examples/pendulum.rs) | Change the initial angle and watch the bob swing |
+| [`projectile`](playground/examples/projectile.rs) | Vary the launch speed and compare peak height and range |
+| [`collision`](playground/examples/collision.rs) | Drag the slider to explore how elasticity affects a collision |
+| [`optics`](playground/examples/optics.rs) | Drag the focal point and watch the rays change direction |
+| [`primitives`](playground/examples/primitives.rs) | Combine the drawing primitives into your own scene |
+
+## Updating a scene
+
+Your code controls the simulation, coordinates and clock. PlotQ keeps the objects you create. Use their handles to change data, styles and camera settings. Windows and offscreen canvases share ten drawing primitives.
+
+| Task | API guide (中文) |
+| --- | --- |
+| Respond to input and elapsed time | [`App` and window events](docs/plotq-api.md#对象生命周期与交互) |
+| Pick a time step and render frames offscreen | [`Canvas`](docs/plotq-api.md#不开窗口自己控制循环) |
+| Stream Y values at evenly spaced X coordinates | [`add_sampled_line` and `swap_line_y`](docs/plotq-api.md#交换折线数据) |
+| Edit a short section of a long curve | [`set_line_range` and partial uploads](docs/plotq-api.md#局部上传的边界) |
+| Rotate a 3D scene or change the viewpoint | [Camera controls](docs/plotq-api.md#三维相机) |
+
+The [Rust API guide](docs/plotq-api.md) covers [sample reuse for long curves](docs/plotq-api.md#自动复用长实线的采样结果) and the [experimental stroke filter](docs/plotq-api.md#实验性拐角筛选), which is disabled by default.
+
+## Export video
+
+Enable the `video` feature to capture frames with `VideoWriter` and write a silent H.264 MP4. The original [conic sections animation](playground/examples/conics/main.rs) runs for **26 seconds at 1080p and 60 fps**. The preview above plays at twice the original speed.
+
 <details>
-<summary>Export the conic sections animation</summary>
+<summary><strong>Render the conic sections video on Windows x64</strong></summary>
 
-The build needs Python, C++ build tools, and NASM. The commands below produce a 26-second, 1080p MP4 at 60 fps. Choose a new output path if the file already exists. The preview above plays at double speed.
+The build script requires Python, C++ build tools and NASM. Choose an output file that does not already exist.
 
 ```powershell
 python tools/build_plotq_video.py --example conics
 .\output\build\video-nasm\release\examples\conics.exe .\output\conics.mp4
 ```
 
-[Video build and encoding settings (中文)](docs/plotq-video.md)
+[Build and encoding settings (中文)](docs/plotq-video.md) · [Draw the PlotQ cat banner](playground/examples/brand.rs)
 
 </details>
 
-<details>
-<summary>From Matplotlib-GX to PlotQ</summary>
+## Platforms and status
 
-I’ve always admired Matplotlib’s publication-quality graphics and the way it organizes a figure through Artists. I started Matplotlib-GX to make existing figures more responsive to interaction. Eventually I took the Rust drawing layer in its own direction and called it PlotQ. My thanks to John Hunter and the Matplotlib contributors.
+**Developer preview** · PlotQ selects a GPU backend for both window and offscreen drawing at compile time. Build separately for each target.
 
-The main project now exposes the native Rust API. See the [migration notes](docs/native-transition.md) to recover the archived Matplotlib backend.
+| Platform | Backend | Verification |
+| --- | --- | --- |
+| Windows x64 | DX12 | Native windows previously verified on hardware |
+| macOS arm64 | Metal | Window app built and offscreen drawing verified. Window interaction pending |
+| Linux x64 | Vulkan | Cross-compilation checks passed. Runtime verification pending |
 
-</details>
+[Platform requirements](docs/plotq-api.md#gpu-平台与窗口) · [Engine structure](src-core/README.md) · [PlotQ Live design proposal](docs/plotq-live-plan.md)
 
-## License
+---
 
-Original code is available under your choice of [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE). Third-party code and fonts retain [their own licenses](THIRD_PARTY.md).
+**From Matplotlib-GX to PlotQ**　I started Matplotlib-GX to make interactive figures more responsive. The Rust drawing layer grew into PlotQ, an independent engine. My thanks to John Hunter and the Matplotlib contributors. The original backend is [available in the project history](docs/native-transition.md).
+
+**License**　Choose [MIT](LICENSE-MIT) or [Apache-2.0](LICENSE-APACHE) for original code. Third-party code and fonts retain [their own licenses](THIRD_PARTY.md).
