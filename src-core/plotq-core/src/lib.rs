@@ -1,15 +1,7 @@
-//! Experimental, Python-independent chart engine.
+//! Device-independent drawing models and optional GPU rendering for PlotQ.
 //!
-//! The initial API covers owned Line2D input, atomic per-line updates, the
-//! f64 linear transform, finite-run segmentation and an experimental
-//! linear-axis tick locator/formatter subset.
-//!
-//! The deleted CPU/lyon stroke tessellator has no product entry. The optional
-//! `gpu` feature compiles [`render::line`]: GPU stroke expansion, dash generation,
-//! curve flattening and direct render-target drawing, with CPU validation,
-//! topology preparation and resident-resource management. Without it the crate stays
-//! device-independent for model, solve and finite-run consumers. This crate
-//! provides no Matplotlib API compatibility yet.
+//! The `gpu` feature enables render targets, primitive preparation, GPU
+//! resource management and drawing. The `text` feature enables text services.
 
 pub mod draw;
 pub mod geometry;

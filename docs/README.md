@@ -2,6 +2,7 @@
 
 | 任务 | 入口 |
 | --- | --- |
+| 查看原生引擎边界、恢复旧 Matplotlib 后端 | [原生项目迁移记录](native-transition.md) |
 | 运行第一个交互窗口 | [快速开始](../README.md#快速开始) · [Quick start](../README.en.md#quick-start) |
 | 了解 AI 如何通过 CLI 持续修改同一张画布 | [PlotQ Live 产品与实施计划](plotq-live-plan.md) |
 | 修改已有场景 | [示例和源码](../playground/README.md) |

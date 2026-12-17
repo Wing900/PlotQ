@@ -98,14 +98,6 @@ path = "../../tests/unit/gx_t1_text.rs"
 required-features = ["text"]
 
 [[test]]
-name = "axis_ticks_contract"
-path = "../../tests/unit/axis_ticks.rs"
-
-[[test]]
-name = "c05_axes_contract"
-path = "../../tests/unit/c05_axes.rs"
-
-[[test]]
 name = "c06_text_primitives_contract"
 path = "../../tests/unit/c06_text_primitives.rs"
 required-features = ["gpu", "text"]
@@ -200,16 +192,6 @@ path = "../../tests/unit/gx_numeric_eligibility.rs"
 required-features = ["text"]
 
 [[test]]
-name = "gx_t2_layout_contract"
-path = "../../tests/unit/gx_t2_layout.rs"
-required-features = ["text"]
-
-[[test]]
-name = "c05_chart_layout_contract"
-path = "../../tests/unit/c05_chart_layout.rs"
-required-features = ["text"]
-
-[[test]]
 name = "gx_t3_text_render_contract"
 path = "../../tests/unit/gx_t3_text_render.rs"
 # The suite exercises the depth overlay unconditionally, so it needs the
@@ -246,11 +228,6 @@ required-features = ["gpu"]
 name = "depth_route_contract"
 path = "../../tests/unit/depth_route.rs"
 required-features = ["experimental-depth"]
-
-[[test]]
-name = "c06_chart_text_adapter_contract"
-path = "../../tests/unit/c06_chart_text_adapter.rs"
-required-features = ["gpu", "text"]
 
 [[test]]
 name = "surface_acquire_contract"

@@ -2,6 +2,8 @@
 
 示例使用 `use plotq::*;`。设计原则见 [API 总纲](plotq-api-spec-v0.1.md)。
 
+本手册面向 Rust `plotq`。2026-12-17 起，Matplotlib 后端、Python 绑定和旧内核自动刻度、布局接口已归档。应用显式提供坐标、刻度与标签。旧项目的恢复方式和移除的底层接口见[迁移记录](native-transition.md)。
+
 ## GPU 平台与窗口
 
 原生窗口和离屏画布共用内核的 GPU 初始化逻辑。使用默认的 `plotq` 依赖即可，应用无需指定后端或开启实验性折线筛选。同一份源代码需要为各目标分别构建。
@@ -303,7 +305,7 @@ limits 各轴跨度非零，aspect/zoom 为正；其他有效域由现有相机�
 
 首次绘制可见半透明网格时，渲染器按画布尺寸分配一张共享 RGBA16Float 纹理，各段依次清空复用。每个透明段增加一次累积绘制，前景绘制时完成合成。额外纹理约占 `宽 × 高 × 采样数 × 8` 字节（1080p、4× MSAA 约 63.3 MiB）。窗口尺寸变化或渲染器释放时回收。纯不透明场景不创建此纹理。
 
-本次改动覆盖 Rust `plotq` 的窗口、离屏和视频共用绘制路径。直接构造 `plotq_core::render::backends::scene3d::Scene3dChange::Mesh` 时新增必填 `alpha: u8`，旧的不透明调用填 `255`。Matplotlib 适配层仍提交不透明网格。
+本次改动覆盖 Rust `plotq` 的窗口、离屏和视频共用绘制路径。直接构造 `plotq_core::render::backends::scene3d::Scene3dChange::Mesh` 时新增必填 `alpha: u8`，旧的不透明调用填 `255`。
 
 ## 缓存静态二维背景
 

@@ -5,7 +5,7 @@
 新接口覆盖旧接口的实际需求时，优先迁移调用点、示例和文档，删除冗余入口。
 保留不同能力的接口时说明具体用途，尤其注意精度、阻塞、错误时序与资源成本。
 独立引擎方向涵盖已授权的绘制、窗口交互与视频输出，遵循现有原语总纲与模块边界。
-保留 Matplotlib 兼容路径；该路径继续由 Matplotlib 负责范围、刻度、布局等计算。
+2026-12-17 用户决定归档并剥离 Matplotlib 兼容层。主项目保留 Rust 原生入口和独立 Agg 对照工具，归档见 `docs/native-transition.md`。
 既有全面重写 Matplotlib 计算的原生迁移仍停止并归档，不因改名自动恢复。
 不启动子代理。不启动测试，除非用户明确要求。
 现有算法缺口见 reports/agg-rendering-gaps.md；该清单是源码审计，不表示已授权继续开发。
@@ -65,7 +65,7 @@ Canvas 复用已有 Scene/FrameCtx/Renderer，用户掌控循环；VideoWriter �
 README 记录 Matplotlib-GX 来历及对 John Hunter 和贡献者的敬意。改名前 tag 为
 `before-plotq-rename-20261204`；本轮先更新品牌文档，技术标识迁移见
 `docs/plotq-rename-plan.md`。用户随后明确要求完整改名，Rust API 为 `plotq`，内核为
-`plotq-core`，Python 命名空间为 `plotq`；目录与构建脚本同步迁移。
+`plotq-core`，原 Python 命名空间为 `plotq`，现已随兼容层归档。
 
 用户 2026-12-05 确定采用运行时 TeX 数学公式与文字混排，要求可解耦，先编写
 `docs/plotq-math-text-plan.md`。对外沿用同一种 Text 对象与 add_text/set_text；

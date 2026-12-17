@@ -47,7 +47,7 @@ The transaction file is about 540 physical lines: preflight, all participating
 resource lifecycles and their shared commit/abort stay together. Graphics
 encoding and native scene rollback have separate files and state owners.
 
-Python composition/registry now delegate here.
+The Rust scene submits window and offscreen frames through this transaction.
 Full window acceptance, cross-device validation and full-product performance
 acceptance remain pending.
 

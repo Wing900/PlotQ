@@ -35,7 +35,7 @@ pub mod primitives;
 /// Experimental resident 3D projection, prior to stroke integration.
 pub mod projection3d;
 
-/// Device-independent assembly from solved chart products to primitive
+/// Device-independent assembly of views and ordered primitive
 /// requests. It owns no target, encoder or queue submission.
 #[cfg(feature = "text")]
 pub mod chart;

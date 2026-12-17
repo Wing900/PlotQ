@@ -33,6 +33,4 @@ color is opaque, matching the current Figure frontend profile. A plan alone
 does not supply transactional uploads, isolate writable camera bindings, stage
 text, guarantee device-loss recovery or prove these backend obligations.
 
-Status: the Python bridge now consumes this protocol, and the native composition
-backend owns the shared transaction. Performance evidence is versioned in the
-mixed-Axes report; single-window/full-product acceptance remains outstanding.
+The native composition backend owns the shared transaction.

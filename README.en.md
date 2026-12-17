@@ -93,6 +93,8 @@ python tools/build_plotq_video.py --example conics
 
 I’ve always admired Matplotlib’s publication-quality graphics and the way it organizes a figure through Artists. I started Matplotlib-GX to make existing figures more responsive to interaction. Eventually I took the Rust drawing layer in its own direction and called it PlotQ. My thanks to John Hunter and the Matplotlib contributors.
 
+The main project now exposes the native Rust API. See the [migration notes](docs/native-transition.md) to recover the archived Matplotlib backend.
+
 </details>
 
 ## License

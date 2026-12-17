@@ -2,7 +2,6 @@
 members = [
     "src-core/plotq-core",
     "src-core/plotq",
-    "src-core/plotq-python",
     "acceptance/gpu-line",
     "tools/plotq-acceptance",
 ]

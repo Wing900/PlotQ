@@ -92,6 +92,8 @@ python tools/build_plotq_video.py --example conics
 
 我喜欢 Matplotlib 的出版级画质，也喜欢它用 Artist 组织图形的方式。最初，我想让已有的 Matplotlib 图形在交互时更流畅，于是动手写了 Matplotlib-GX。后来我把 Rust 绘制部分独立出来，取名 PlotQ。感谢 John Hunter 和 Matplotlib 的贡献者们。
 
+主项目现以 Rust 原语为入口。原 Matplotlib 后端已归档，旧项目可按[迁移记录](docs/native-transition.md)恢复。
+
 </details>
 
 ## 许可证

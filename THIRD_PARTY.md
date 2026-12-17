@@ -2,7 +2,7 @@
 
 PlotQ 的双许可适用于项目原创代码。第三方代码、字体及其他材料保留各自的许可与声明。
 
-下表列出仓库内随源码保留的主要第三方材料和来源说明。依赖版本分别见 [Cargo.lock](Cargo.lock)、[示例锁文件](playground/Cargo.lock) 和 [Python 配置](pyproject.toml)。
+下表列出仓库内随源码保留的主要第三方材料和来源说明。依赖版本分别见 [Cargo.lock](Cargo.lock)、[示例锁文件](playground/Cargo.lock) 和 [独立 Agg 对照环境](environments/baseline/requirements.lock)。
 
 | 内容 | 来源和说明 |
 |---|---|

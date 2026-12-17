@@ -6,23 +6,21 @@
 | --- | --- |
 | 用 Rust 创建图形/导出视频 | [PlotQ API 使用手册](../docs/plotq-api.md) |
 | 核对设计边界、7000 行约束 | [API 总纲](../docs/plotq-api-spec-v0.1.md) |
-| 从 Matplotlib 使用 PlotQ | [离屏示例](../examples/c07_offscreen_plot.py) |
+| 恢复历史 Matplotlib 后端 | [归档与迁移](../docs/native-transition.md) |
 
-## 三个 crate
+## 两个 crate
 
 ```text
-Rust 应用 ------ plotq -----------+
-                                  |
-Matplotlib ---- plotq-python --------+---> plotq-core ---> wgpu/GPU
+Rust 应用 → plotq → plotq-core → wgpu → Metal / DX12 / Vulkan
+             │         │
+             │         └─ 场景合成、显存管理、渲染与回读
+             ├─ App 窗口和输入
+             ├─ Canvas 离屏画布
+             └─ VideoWriter 可选视频输出
 ```
 
-- `plotq`：面向 Rust 应用的保留式外壳，场景、类型化 Handle、窗口和离屏 Canvas。
-  可选 video 模块读取 Canvas 当前画面，内嵌 OpenH264 编码与 MP4 封装。
-- `plotq-core`：底层数据模型、变更追踪、几何、文字、渲染和 GPU 资源。
-- `plotq-python`：Python/Rust 绑定，连接 Matplotlib 绘制入口。
-
-普通绘图应用使用 plotq；渲染能力和 GPU 缓冲的通用实现放入 plotq-core。
-Matplotlib 继续负责范围、刻度与布局计算，已有 solve 模块按现有使用边界复用。
+`plotq` 提供保留式场景、类型化句柄、窗口和画布。可选视频模块使用 OpenH264 编码并写入 MP4。
+`plotq-core` 负责模型、变更追踪、几何、文字与 GPU 资源。应用提供坐标范围与标签，内核保留显式变换与相机。
 
 ## plotq 文件职责
 

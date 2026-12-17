@@ -8,8 +8,8 @@
 //! # Pipeline
 //!
 //! ```text
-//! ChartLayout (C05)
-//!     │  integrator assigns TextLabelId per TickKey / Role
+//! Caller-supplied label anchors
+//!     │  integrator assigns TextLabelId per label
 //!     ▼
 //! AxisTextPlacement        ← anchor + alignment + shaped handle + id per label
 //!     │  into_batch_request (no allocation)
@@ -55,8 +55,6 @@ pub struct ClipRect {
 // ── Alignment ────────────────────────────────────────────────────────
 
 /// Horizontal alignment of a tick label.
-///
-/// Mirrors `solve::axes::HorizontalAlign` without importing the solve layer.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum TickHorizontalAlign {
     /// Text grows to the right of the anchor.
@@ -68,8 +66,6 @@ pub enum TickHorizontalAlign {
 }
 
 /// Vertical alignment of a tick label.
-///
-/// Mirrors `solve::axes::VerticalAlign` without importing the solve layer.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum TickVerticalAlign {
     /// Anchor is the top of the text box.
@@ -89,8 +85,7 @@ pub enum TickVerticalAlign {
 /// Resolve a display-space anchor plus alignment into the pen origin and
 /// baseline that `GlyphonPlacement::from_gx_baseline` consumes.
 ///
-/// Alignment is resolved against the measured ink bounds. This matches the
-/// box used by C05 for collision and margin solving, including glyph bearing.
+/// Alignment uses measured ink bounds, including glyph bearing.
 ///
 /// Vertical alignment converts the anchor into a baseline height:
 /// - `Top`: the ink top touches the anchor.
@@ -184,7 +179,7 @@ impl TextLabelSpec {
 
 /// Placement of one tick label in display space.
 ///
-/// The integrator assigns a stable [`TextLabelId`] per C05 `TickKey` and
+/// The integrator assigns a stable [`TextLabelId`] per tick and
 /// carries it here. `into_batch_request` does not allocate new ids.
 #[derive(Debug, Clone)]
 pub struct TickLabelPlacement {
@@ -241,11 +236,10 @@ pub struct NamedLabelPlacement {
     pub painter_rank: u32,
 }
 
-/// All text placements for one axes, derived from `ChartLayout`.
+/// Explicit text placements for one set of axes.
 ///
-/// The integrator builds this by reading C05's `LaidOutTick` anchors and
-/// shaped handles. Each label already carries its [`TextLabelId`]; C06
-/// converts placements to a [`TextBatchRequest`] without allocating new ids.
+/// The caller supplies anchors, shaped text and a [`TextLabelId`] for each
+/// label. Conversion to [`TextBatchRequest`] preserves these identities.
 #[derive(Debug, Clone, Default)]
 pub struct AxisTextPlacement {
     /// Tick labels in display order.

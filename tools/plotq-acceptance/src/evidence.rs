@@ -220,7 +220,7 @@ fn semantic_logs_establish_contracts(text: &str) -> bool {
     let normalized = text.replace('\\', "/");
     [
         "tests/unit/line2d.rs",
-        "tests/unit/axis_ticks.rs",
+        "tests/unit/c04_clip.rs",
         "tests/unit/gpu_line.rs",
         "tests/unit/gpu_curve.rs",
     ]
@@ -1321,7 +1321,7 @@ mod tests {
 
     const LOG: &str = r#"running 3 tests
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
-     Running ..\..\tests\unit\axis_ticks.rs (target\axis_ticks_contract.exe)
+     Running ..\..\tests\unit\c04_clip.rs (target\c04_clip_contract.exe)
 running 24 tests
 test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
      Running ..\..\tests\unit\gpu_curve.rs (target\gpu_curve_contract.exe)

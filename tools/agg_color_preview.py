@@ -1,4 +1,4 @@
-"""Identical transparent color scenes for the explicitly authorized Agg/PlotQ comparison."""
+"""Render reference color samples using Matplotlib Agg."""
 import argparse
 import hashlib
 import json
@@ -9,11 +9,11 @@ import matplotlib
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--backend', choices=['agg', 'gx'], required=True)
+    parser.add_argument('--backend', choices=['agg'], default='agg')
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--variant', choices=['basic', 'mixed'], default='basic')
     args = parser.parse_args()
-    matplotlib.use('Agg' if args.backend == 'agg' else 'module://plotq.frontend.backend', force=True)
+    matplotlib.use('Agg', force=True)
     from matplotlib import pyplot as plt
     from matplotlib.patches import Rectangle
     from PIL import Image
@@ -52,9 +52,6 @@ def main():
     np.save(args.output/(args.backend+'.npy'),pixels)
     result = dict(backend=args.backend,variant=args.variant,matplotlib=matplotlib.__version__,samples=samples,
                   preview_source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest())
-    if args.backend == 'gx':
-        from plotq import _native
-        result['native_sha256'] = hashlib.sha256(Path(_native.__file__).read_bytes()).hexdigest()
     (args.output/(args.backend+'.json')).write_text(json.dumps(result,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(result))
     plt.close(fig)

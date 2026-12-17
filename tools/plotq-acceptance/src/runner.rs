@@ -78,7 +78,7 @@ fn fixed(id: &str) -> Option<Vec<&'static str>> {
             "--test",
             "line2d_contract",
             "--test",
-            "axis_ticks_contract",
+            "c04_clip_contract",
             "--test",
             "gpu_line_contract",
             "--test",
